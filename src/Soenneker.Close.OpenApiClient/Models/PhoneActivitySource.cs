@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Close.OpenApiClient.Models
 {
-    /// <summary>Source of a phone activity. Describes whether the phone activity (such as a call or an SMS) was handled by Close&apos;s telephony provider or handled externally by a 3rd party and is merely logged in Close.</summary>
+    /// <summary>Whether the call was made through Close or logged.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PhoneActivitySource
     {

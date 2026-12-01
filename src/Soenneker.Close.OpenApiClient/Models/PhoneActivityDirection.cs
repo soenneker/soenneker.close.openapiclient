@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Close.OpenApiClient.Models
 {
-    /// <summary>Direction of a phone activity, such as a call or an SMS message.</summary>
+    /// <summary>Whether the call was inbound or outbound.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PhoneActivityDirection
     {

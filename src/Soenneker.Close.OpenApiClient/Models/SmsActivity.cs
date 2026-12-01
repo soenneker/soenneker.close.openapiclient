@@ -61,6 +61,8 @@ namespace Soenneker.Close.OpenApiClient.Models
             else if (parseNode.GetChildNode("local_phone") is { } nullNodeLocalPhone && nullNodeLocalPhone.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalPhone = null;
             if (parseNode.GetChildNode("local_phone_formatted") is null) { _explicitNullValueLocalPhoneFormatted = default!; _explicitNullProperties?.Remove("local_phone_formatted"); }
             else if (parseNode.GetChildNode("local_phone_formatted") is { } nullNodeLocalPhoneFormatted && nullNodeLocalPhoneFormatted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LocalPhoneFormatted = null;
+            if (parseNode.GetChildNode("opt_out_language_appended") is null) { _explicitNullValueOptOutLanguageAppended = default!; _explicitNullProperties?.Remove("opt_out_language_appended"); }
+            else if (parseNode.GetChildNode("opt_out_language_appended") is { } nullNodeOptOutLanguageAppended && nullNodeOptOutLanguageAppended.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OptOutLanguageAppended = null;
             if (parseNode.GetChildNode("organization_id") is null) { _explicitNullValueOrganizationId = default!; _explicitNullProperties?.Remove("organization_id"); }
             else if (parseNode.GetChildNode("organization_id") is { } nullNodeOrganizationId && nullNodeOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationId = null;
             if (parseNode.GetChildNode("remote_country_iso") is null) { _explicitNullValueRemoteCountryIso = default!; _explicitNullProperties?.Remove("remote_country_iso"); }
@@ -262,6 +264,9 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string LocalPhoneFormatted { get => _explicitNullValueLocalPhoneFormatted; set { _explicitNullValueLocalPhoneFormatted = value; AdditionalData?.Remove("local_phone_formatted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("local_phone_formatted"); else _explicitNullProperties?.Remove("local_phone_formatted"); } }
         private string _explicitNullValueLocalPhoneFormatted = default!;
 #endif
+        /// <summary>Whether `text` holds opt-out language that Close appended before it sent the SMS.</summary>
+        public bool? OptOutLanguageAppended { get => _explicitNullValueOptOutLanguageAppended; set { _explicitNullValueOptOutLanguageAppended = value; AdditionalData?.Remove("opt_out_language_appended"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opt_out_language_appended"); else _explicitNullProperties?.Remove("opt_out_language_appended"); } }
+        private bool? _explicitNullValueOptOutLanguageAppended = default!;
         /// <summary>ID of the organization the activity belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -431,7 +436,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(38)
+            return new Dictionary<string, Action<IParseNode>>(39)
             {
                 { "activity_at", n => { ActivityAt = n.GetDateTimeOffsetValue(); } },
                 { "agent_action_reason", n => { AgentActionReason = n.GetStringValue(); } },
@@ -455,6 +460,7 @@ namespace Soenneker.Close.OpenApiClient.Models
                 { "local_country_iso", n => { LocalCountryIso = n.GetStringValue(); } },
                 { "local_phone", n => { LocalPhone = n.GetStringValue(); } },
                 { "local_phone_formatted", n => { LocalPhoneFormatted = n.GetStringValue(); } },
+                { "opt_out_language_appended", n => { OptOutLanguageAppended = n.GetBoolValue(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "remote_country_iso", n => { RemoteCountryIso = n.GetStringValue(); } },
                 { "remote_phone", n => { RemotePhone = n.GetStringValue(); } },
@@ -502,6 +508,7 @@ namespace Soenneker.Close.OpenApiClient.Models
             writer.WriteStringValue("local_country_iso", LocalCountryIso);
             writer.WriteStringValue("local_phone", LocalPhone);
             writer.WriteStringValue("local_phone_formatted", LocalPhoneFormatted);
+            writer.WriteBoolValue("opt_out_language_appended", OptOutLanguageAppended);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("remote_country_iso", RemoteCountryIso);
             writer.WriteStringValue("remote_phone", RemotePhone);

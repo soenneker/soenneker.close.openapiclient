@@ -887,10 +887,16 @@
                     {
                       "_type": "Call",
                       "activity_at": "2013-02-01T00:51:33+00:00",
+                      "agent_config_id": null,
                       "call_method": "regular",
+                      "caller_id_reason": null,
                       "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                      "conversation_type_id": null,
+                      "conversation_type_reason": null,
                       "cost": "2",
                       "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "date_answered": "2013-02-01T00:51:23+00:00",
                       "date_created": "2013-02-20T06:34:33.637000+00:00",
                       "date_updated": "2013-02-20T06:34:35.656000+00:00",
                       "dialer_id": null,
@@ -898,26 +904,51 @@
                       "direction": "outbound",
                       "disposition": "answered",
                       "duration": 10,
+                      "forwarded_to": null,
+                      "has_recording": true,
                       "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                      "is_forwarded": false,
+                      "is_joinable": false,
+                      "is_to_group_number": false,
                       "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
                       "local_country_iso": "US",
                       "local_phone": "+16505556666",
                       "local_phone_formatted": "+1 650-555-6666",
                       "note": "",
+                      "note_date_updated": null,
                       "note_html": "<body><p></p></body>",
+                      "note_mentions": [],
+                      "notetaker_id": null,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "outcome_autofill_confidence": null,
+                      "outcome_autofill_reasoning": null,
                       "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                      "outcome_reason": "user-selected",
+                      "parent_meeting_id": null,
                       "phone": "+16503334444",
+                      "playbook_id": null,
+                      "playbook_reason": null,
+                      "recording_duration": 9.4,
+                      "recording_expires_at": null,
+                      "recording_history": [
+                        {
+                          "action": "auto-started",
+                          "timestamp": "2013-02-01T00:51:24+00:00"
+                        }
+                      ],
                       "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
                       "remote_country_iso": "US",
                       "remote_phone": "+16503334444",
                       "remote_phone_formatted": "+1 650-333-4444",
                       "source": "Close.io",
                       "status": "completed",
+                      "transferred_from": null,
+                      "transferred_to": null,
                       "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
                       "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
                       "users": [],
-                      "voicemail_duration": null,
+                      "voicemail_duration": 0,
                       "voicemail_url": null
                     }
                   ],
@@ -996,11 +1027,17 @@
                 "example": {
                   "_type": "Call",
                   "activity_at": "2013-02-01T00:51:33+00:00",
+                  "agent_config_id": null,
                   "call_method": "external",
+                  "caller_id_reason": null,
                   "contact_id": "cont_bulY73zoaAwTCLdjHrKzGkzZ942OwtEelJR7kNku9RK",
-                  "cost": "0",
+                  "conversation_type_id": null,
+                  "conversation_type_reason": null,
+                  "cost": null,
                   "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "created_by_agent_id": null,
                   "created_by_name": "Stefan W\u00f3jcik",
+                  "date_answered": null,
                   "date_created": "2014-05-22T17:39:04.509000+00:00",
                   "date_updated": "2014-05-22T17:39:04.509000+00:00",
                   "dialer_id": null,
@@ -1008,25 +1045,48 @@
                   "direction": "outbound",
                   "disposition": "answered",
                   "duration": 153,
+                  "forwarded_to": null,
+                  "has_recording": false,
                   "id": "acti_wJGiBIXXBCpBAQacZ7axeOhgTS7TWxyU7ml4WqAswOb",
+                  "is_forwarded": false,
+                  "is_joinable": false,
+                  "is_to_group_number": false,
                   "lead_id": "lead_fioU1Nk5LC0H0iei9XBGHW2CFZU0yeP2zZCJQP9pC4m",
                   "local_country_iso": "US",
+                  "local_phone": null,
+                  "local_phone_formatted": null,
                   "note": "call notes go here",
+                  "note_date_updated": null,
                   "note_html": "<body><p>call notes go here</p></body>",
+                  "note_mentions": [],
+                  "notetaker_id": null,
                   "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                  "outcome_autofill_confidence": null,
+                  "outcome_autofill_reasoning": null,
                   "outcome_id": null,
+                  "outcome_reason": null,
+                  "parent_meeting_id": null,
                   "phone": "+16505551234",
+                  "playbook_id": null,
+                  "playbook_reason": null,
+                  "recording_duration": null,
+                  "recording_expires_at": null,
+                  "recording_history": [],
                   "recording_url": null,
                   "remote_country_iso": "US",
                   "remote_phone": "+16505551234",
                   "remote_phone_formatted": "+1 650-555-1234",
                   "source": "External",
                   "status": "completed",
+                  "transferred_from": null,
+                  "transferred_to": null,
                   "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "updated_by_agent_id": null,
                   "updated_by_name": "Phil Freo",
                   "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
                   "user_name": "Stefan W\u00f3jcik",
                   "users": [],
+                  "voicemail_duration": 0,
                   "voicemail_url": null
                 },
                 "schema": {
@@ -1080,10 +1140,16 @@
                 "example": {
                   "_type": "Call",
                   "activity_at": "2013-02-01T00:51:33+00:00",
+                  "agent_config_id": null,
                   "call_method": "regular",
+                  "caller_id_reason": null,
                   "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                  "conversation_type_id": null,
+                  "conversation_type_reason": null,
                   "cost": "2",
                   "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "created_by_agent_id": null,
+                  "date_answered": "2013-02-01T00:51:23+00:00",
                   "date_created": "2013-02-20T06:34:33.637000+00:00",
                   "date_updated": "2013-02-20T06:34:35.656000+00:00",
                   "dialer_id": null,
@@ -1091,26 +1157,51 @@
                   "direction": "outbound",
                   "disposition": "answered",
                   "duration": 10,
+                  "forwarded_to": null,
+                  "has_recording": true,
                   "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                  "is_forwarded": false,
+                  "is_joinable": false,
+                  "is_to_group_number": false,
                   "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
                   "local_country_iso": "US",
                   "local_phone": "+16505556666",
                   "local_phone_formatted": "+1 650-555-6666",
                   "note": "",
+                  "note_date_updated": null,
                   "note_html": "<body><p></p></body>",
+                  "note_mentions": [],
+                  "notetaker_id": null,
                   "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                  "outcome_autofill_confidence": null,
+                  "outcome_autofill_reasoning": null,
                   "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                  "outcome_reason": "user-selected",
+                  "parent_meeting_id": null,
                   "phone": "+16503334444",
+                  "playbook_id": null,
+                  "playbook_reason": null,
+                  "recording_duration": 9.4,
+                  "recording_expires_at": null,
+                  "recording_history": [
+                    {
+                      "action": "auto-started",
+                      "timestamp": "2013-02-01T00:51:24+00:00"
+                    }
+                  ],
                   "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
                   "remote_country_iso": "US",
                   "remote_phone": "+16503334444",
                   "remote_phone_formatted": "+1 650-333-4444",
                   "source": "Close.io",
                   "status": "completed",
+                  "transferred_from": null,
+                  "transferred_to": null,
                   "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "updated_by_agent_id": null,
                   "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
                   "users": [],
-                  "voicemail_duration": null,
+                  "voicemail_duration": 0,
                   "voicemail_url": null
                 },
                 "schema": {
@@ -1175,10 +1266,16 @@
                 "example": {
                   "_type": "Call",
                   "activity_at": "2013-02-01T00:51:33+00:00",
+                  "agent_config_id": null,
                   "call_method": "regular",
+                  "caller_id_reason": null,
                   "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                  "conversation_type_id": null,
+                  "conversation_type_reason": null,
                   "cost": "2",
                   "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "created_by_agent_id": null,
+                  "date_answered": "2013-02-01T00:51:23+00:00",
                   "date_created": "2013-02-20T06:34:33.637000+00:00",
                   "date_updated": "2013-02-20T06:34:35.656000+00:00",
                   "dialer_id": null,
@@ -1186,26 +1283,51 @@
                   "direction": "outbound",
                   "disposition": "answered",
                   "duration": 10,
+                  "forwarded_to": null,
+                  "has_recording": true,
                   "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                  "is_forwarded": false,
+                  "is_joinable": false,
+                  "is_to_group_number": false,
                   "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
                   "local_country_iso": "US",
                   "local_phone": "+16505556666",
                   "local_phone_formatted": "+1 650-555-6666",
                   "note": "This is some new call note.",
+                  "note_date_updated": null,
                   "note_html": "<body><p>This is some new call note.</p></body>",
+                  "note_mentions": [],
+                  "notetaker_id": null,
                   "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                  "outcome_autofill_confidence": null,
+                  "outcome_autofill_reasoning": null,
                   "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                  "outcome_reason": "user-selected",
+                  "parent_meeting_id": null,
                   "phone": "+16503334444",
+                  "playbook_id": null,
+                  "playbook_reason": null,
+                  "recording_duration": 9.4,
+                  "recording_expires_at": null,
+                  "recording_history": [
+                    {
+                      "action": "auto-started",
+                      "timestamp": "2013-02-01T00:51:24+00:00"
+                    }
+                  ],
                   "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
                   "remote_country_iso": "US",
                   "remote_phone": "+16503334444",
                   "remote_phone_formatted": "+1 650-333-4444",
                   "source": "Close.io",
                   "status": "completed",
+                  "transferred_from": null,
+                  "transferred_to": null,
                   "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                  "updated_by_agent_id": null,
                   "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
                   "users": [],
-                  "voicemail_duration": null,
+                  "voicemail_duration": 0,
                   "voicemail_url": null
                 },
                 "schema": {
@@ -6191,6 +6313,7 @@
                       "local_country_iso": "US",
                       "local_phone": "+16503334444",
                       "local_phone_formatted": "+1 650-333-4444",
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183004000",
@@ -6356,6 +6479,7 @@
                       "local_country_iso": "US",
                       "local_phone": "+14154445555",
                       "local_phone_formatted": "+1 415-444-5555",
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183334444",
@@ -6399,6 +6523,7 @@
                       "local_country_iso": null,
                       "local_phone": null,
                       "local_phone_formatted": null,
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183334444",
@@ -6451,6 +6576,7 @@
                       "local_country_iso": "US",
                       "local_phone": "+14154445555",
                       "local_phone_formatted": "+1 415-444-5555",
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183334444",
@@ -6550,6 +6676,7 @@
                   "local_country_iso": "US",
                   "local_phone": "+16503334444",
                   "local_phone_formatted": "+1 650-333-4444",
+                  "opt_out_language_appended": false,
                   "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                   "remote_country_iso": "US",
                   "remote_phone": "+18183004000",
@@ -6667,6 +6794,7 @@
                       "local_country_iso": "US",
                       "local_phone": "+14154445555",
                       "local_phone_formatted": "+1 415-444-5555",
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183334444",
@@ -6710,6 +6838,7 @@
                       "local_country_iso": "US",
                       "local_phone": "+14154445555",
                       "local_phone_formatted": "+1 415-444-5555",
+                      "opt_out_language_appended": false,
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "remote_country_iso": "US",
                       "remote_phone": "+18183334444",
@@ -34816,6 +34945,42 @@
               }
             ]
           },
+          "agent_config_id": {
+            "title": "Agent Config ID",
+            "description": "Deprecated. Use `created_by_agent_id` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "call_method": {
+            "description": "How the call was made, e.g. by a dialer.",
+            "$ref": "#/components/schemas/CallMethod"
+          },
+          "caller_id_reason": {
+            "description": "Why Close chose `local_phone` for an outbound call, or `null` if Close didn't choose it.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallerIdReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coach_legs": {
+            "title": "Coach Legs",
+            "description": "Users who coached the call, e.g. by listening in.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallCoachLeg"
+            }
+          },
           "contact_id": {
             "title": "Contact ID",
             "description": "ID of the Contact the activity is with, or `null` if it isn't with a particular Contact.",
@@ -34828,9 +34993,58 @@
               }
             ]
           },
+          "conversation_type_id": {
+            "title": "Conversation Type ID",
+            "description": "Deprecated. Use `playbook_id` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_type_reason": {
+            "description": "Deprecated. Use `playbook_reason` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaybookReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "title": "Cost",
+            "description": "What Close charges for the call, in cents, as a decimal string, e.g. `\"2\"`, or `null` if there's no charge.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_by": {
             "title": "Created By",
             "description": "ID of the user who created the activity, or `null` if it wasn't created by a user.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "created_by_agent_id": {
+            "title": "Created By Agent ID",
+            "description": "ID of the agent that created the call, or `null` if no agent created it.",
             "anyOf": [
               {
                 "type": "string"
@@ -34853,6 +35067,19 @@
               }
             ]
           },
+          "date_answered": {
+            "title": "Date Answered",
+            "description": "When the call was answered, or `null` if it wasn't. A call that went to voicemail doesn't count as answered.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "date_created": {
             "title": "Date Created",
             "description": "When the activity was created.",
@@ -34865,14 +35092,187 @@
             "type": "string",
             "format": "date-time"
           },
+          "dialer_id": {
+            "title": "Dialer ID",
+            "description": "ID of the Power Dialer or Predictive Dialer session that made the call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dialer_saved_search_id": {
+            "title": "Dialer Saved Search ID",
+            "description": "ID of the Smart View that the dialer called through, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direction": {
+            "description": "Whether the call was inbound or outbound.",
+            "$ref": "#/components/schemas/PhoneActivityDirection"
+          },
+          "disposition": {
+            "description": "How the call ended, or `null` if it hasn't ended.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallDisposition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "title": "Duration",
+            "description": "Length of the call in seconds.",
+            "type": "integer"
+          },
+          "forwarded_to": {
+            "title": "Forwarded To",
+            "description": "Phone number an inbound call was forwarded to, or `null` if it wasn't forwarded.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_recording": {
+            "title": "Has Recording",
+            "description": "Whether the call has a recording that hasn't expired. See `recording_url`.",
+            "type": "boolean"
+          },
           "id": {
             "title": "ID",
             "description": "ID of the activity, e.g. `acti_abc123`.",
             "type": "string"
           },
+          "is_forwarded": {
+            "title": "Is Forwarded",
+            "description": "Whether the call was forwarded to `forwarded_to`.",
+            "type": "boolean"
+          },
+          "is_joinable": {
+            "title": "Is Joinable",
+            "description": "Whether another user can join the call now. Only outbound calls in progress through Close can be joined.",
+            "type": "boolean"
+          },
+          "is_to_group_number": {
+            "title": "Is To Group Number",
+            "description": "Whether the inbound call was to a group number.",
+            "type": "boolean"
+          },
           "lead_id": {
             "title": "Lead ID",
             "description": "ID of the Lead the activity is on. Can be `null` for Calls and SMS with phone numbers that don't match any Contact.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_country_iso": {
+            "title": "Local Country ISO",
+            "description": "ISO 3166-1 alpha-2 country code of `local_phone`, or an empty string or `null` if unknown.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_phone": {
+            "title": "Local Phone",
+            "description": "Your phone number used for the call in E.164 format, or `null` for some calls logged through the API.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_phone_formatted": {
+            "title": "Local Phone Formatted",
+            "description": "`local_phone` formatted for display.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "description": "Plain-text note on the call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_date_updated": {
+            "title": "Note Date Updated",
+            "description": "When the note was last changed, or `null`.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_html": {
+            "title": "Note HTML",
+            "description": "Rich-text note on the call as HTML, or `null`. Setting `note` or `note_html` updates both.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_mentions": {
+            "title": "Note Mentions",
+            "description": "IDs of the users and groups mentioned in `note_html`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notetaker_id": {
+            "title": "Notetaker ID",
+            "description": "ID of the user who last updated the note, or `null`.",
             "anyOf": [
               {
                 "type": "string"
@@ -34887,8 +35287,20 @@
             "description": "ID of the organization the activity belongs to.",
             "type": "string"
           },
-          "outcome_id": {
-            "title": "Outcome ID",
+          "outcome_autofill_confidence": {
+            "description": "How confident AI was in the Outcome, if it autofilled it, or `null`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutcomeAutofillConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome_autofill_reasoning": {
+            "title": "Outcome Autofill Reasoning",
+            "description": "Why AI chose the Outcome, if it autofilled it, or `null`.",
             "anyOf": [
               {
                 "type": "string"
@@ -34898,9 +35310,164 @@
               }
             ]
           },
+          "outcome_id": {
+            "title": "Outcome ID",
+            "description": "ID of the call's Outcome, e.g. `outcome_abc123`, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome_reason": {
+            "description": "How the Outcome was set, or `null` if there's none.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutcomeReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parent_meeting_id": {
+            "title": "Parent Meeting ID",
+            "description": "ID of the Meeting that the call is part of, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phone": {
+            "title": "Phone",
+            "description": "Phone number of the other party in E.164 format, or `null` if the caller ID was hidden.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "playbook_id": {
+            "title": "Playbook ID",
+            "description": "ID of the call's playbook, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "playbook_reason": {
+            "description": "How the playbook was set, or `null` if there's none.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaybookReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_duration": {
+            "title": "Recording Duration",
+            "description": "Length of the recording in seconds, or `null`.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_expires_at": {
+            "title": "Recording Expires At",
+            "description": "When the recording expires and stops being available, or `null` if it doesn't expire.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_history": {
+            "title": "Recording History",
+            "description": "When recording started, paused and resumed during the call, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallRecordingHistoryEntry"
+            }
+          },
+          "recording_transcript": {
+            "title": "Recording Transcript",
+            "description": "Transcript of the call recording, or `null`. Only included when requested in `_fields`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallTranscript"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "recording_url": {
             "title": "Recording URL",
             "description": "URL of the call recording, or `null` if the call has no recording or the recording expired. A `GET` request to this URL needs the same authentication as other API requests. The response is a redirect to the audio file. For a call that you logged through the API, the redirect goes to the recording URL that you sent.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_country_iso": {
+            "title": "Remote Country ISO",
+            "description": "ISO 3166-1 alpha-2 country code of `remote_phone`, or an empty string or `null` if unknown.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_phone": {
+            "title": "Remote Phone",
+            "description": "Phone number of the other party in E.164 format.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_phone_formatted": {
+            "title": "Remote Phone Formatted",
+            "description": "`remote_phone` formatted for display.",
             "anyOf": [
               {
                 "type": "string"
@@ -34950,14 +35517,76 @@
             ]
           },
           "source": {
+            "description": "Whether the call was made through Close or logged.",
             "$ref": "#/components/schemas/PhoneActivitySource"
           },
           "status": {
+            "description": "Status of the call.",
             "$ref": "#/components/schemas/CallStatus"
+          },
+          "transferred_from": {
+            "title": "Transferred From",
+            "description": "ID of the call that was transferred to this call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_from_user_id": {
+            "title": "Transferred From User ID",
+            "description": "ID of the user on the `transferred_from` call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_to": {
+            "title": "Transferred To",
+            "description": "ID of the call that this call was transferred to, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_to_user_id": {
+            "title": "Transferred To User ID",
+            "description": "ID of the user on the `transferred_to` call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "updated_by": {
             "title": "Updated By",
             "description": "ID of the user who last updated the activity, or `null` if it wasn't updated by a user.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_by_agent_id": {
+            "title": "Updated By Agent ID",
+            "description": "ID of the agent that last updated the call, or `null` if the last update wasn't made by an agent.",
             "anyOf": [
               {
                 "type": "string"
@@ -35013,6 +35642,23 @@
               "type": "string"
             }
           },
+          "voicemail_duration": {
+            "title": "Voicemail Duration",
+            "description": "Length of the voicemail in seconds, or `0` if none.",
+            "type": "integer"
+          },
+          "voicemail_transcript": {
+            "title": "Voicemail Transcript",
+            "description": "Transcript of the voicemail, or `null`. Only included when requested in `_fields`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallTranscript"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "voicemail_url": {
             "title": "Voicemail URL",
             "description": "URL of the voicemail that the caller left on an inbound call, or `null` if the call has no voicemail. A `GET` request to this URL needs the same authentication as other API requests. The response is a redirect to the audio file. For a call that you logged through the API, the redirect goes to the voicemail URL that you sent.",
@@ -35029,25 +35675,251 @@
         "required": [
           "_type",
           "activity_at",
+          "agent_config_id",
+          "call_method",
+          "caller_id_reason",
           "contact_id",
+          "conversation_type_id",
+          "conversation_type_reason",
+          "cost",
           "created_by",
+          "created_by_agent_id",
+          "date_answered",
           "date_created",
           "date_updated",
+          "dialer_id",
+          "dialer_saved_search_id",
+          "direction",
+          "disposition",
+          "duration",
+          "forwarded_to",
+          "has_recording",
           "id",
+          "is_forwarded",
+          "is_joinable",
+          "is_to_group_number",
           "lead_id",
+          "local_country_iso",
+          "local_phone",
+          "local_phone_formatted",
+          "note",
+          "note_date_updated",
+          "note_html",
+          "note_mentions",
+          "notetaker_id",
           "organization_id",
+          "outcome_autofill_confidence",
+          "outcome_autofill_reasoning",
           "outcome_id",
+          "outcome_reason",
+          "parent_meeting_id",
+          "phone",
+          "playbook_id",
+          "playbook_reason",
+          "recording_duration",
+          "recording_expires_at",
+          "recording_history",
+          "remote_country_iso",
+          "remote_phone",
+          "remote_phone_formatted",
           "source",
           "status",
+          "transferred_from",
+          "transferred_to",
           "updated_by",
+          "updated_by_agent_id",
           "user_id",
-          "users"
+          "users",
+          "voicemail_duration"
         ],
         "patternProperties": {
           "^custom\\.(cf|lcf|ccf|acf|gcf|scf)_[A-Za-z0-9]+$": {
             "description": "Value of the custom field with ID `custom_field_id`, keyed as `custom.{custom_field_id}` (e.g. `custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c`). The shape depends on the field's type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value."
           }
         }
+      },
+      "CallCoachLeg": {
+        "title": "CallCoachLeg",
+        "type": "object",
+        "properties": {
+          "date_connected": {
+            "title": "Date Connected",
+            "description": "When the coach joined, or `null` if they didn't.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_created": {
+            "title": "Date Created",
+            "description": "When the coach started joining the call.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "date_done": {
+            "title": "Date Done",
+            "description": "When the coach left, or `null` if they're still on.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "participation_history": {
+            "title": "Participation History",
+            "description": "How the coach took part in the call, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallCoachParticipation"
+            }
+          },
+          "status": {
+            "description": "Status of the coach on the call.",
+            "$ref": "#/components/schemas/CoachLegStatus"
+          },
+          "user_id": {
+            "title": "User ID",
+            "description": "ID of the user who coached the call.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "date_connected",
+          "date_created",
+          "date_done",
+          "participation_history",
+          "status",
+          "user_id"
+        ]
+      },
+      "CallCoachParticipation": {
+        "title": "CallCoachParticipation",
+        "type": "object",
+        "properties": {
+          "date_ended": {
+            "title": "Date Ended",
+            "description": "When the coach stopped, or `null` if they still are.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_started": {
+            "title": "Date Started",
+            "description": "When the coach started in this mode.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "mode": {
+            "description": "How the coach took part.",
+            "$ref": "#/components/schemas/CoachParticipationMode"
+          }
+        },
+        "required": [
+          "date_ended",
+          "date_started",
+          "mode"
+        ]
+      },
+      "CallDisposition": {
+        "title": "CallDisposition",
+        "description": "How a call ended, or `null` if it hasn't ended yet.",
+        "type": "string",
+        "enum": [
+          "no-answer",
+          "answered",
+          "vm-answer",
+          "vm-left",
+          "busy",
+          "blocked",
+          "error",
+          "abandoned"
+        ],
+        "x-fern-enum": {
+          "abandoned": {
+            "description": "The Predictive Dialer hung up on the call."
+          },
+          "answered": {
+            "description": "The other party answered. An outbound call that reached voicemail also counts as answered."
+          },
+          "blocked": {
+            "description": "Close didn't allow the call, e.g. because the number is restricted or the calling budget ran out."
+          },
+          "busy": {
+            "description": "The call was rejected as busy."
+          },
+          "error": {
+            "description": "An error stopped the call."
+          },
+          "no-answer": {
+            "description": "The other party didn't answer or rejected the call."
+          },
+          "vm-answer": {
+            "description": "An inbound call went to voicemail, but the caller didn't leave a message."
+          },
+          "vm-left": {
+            "description": "A voicemail was left, by the caller or with a voicemail drop."
+          }
+        }
+      },
+      "CallMethod": {
+        "title": "CallMethod",
+        "description": "\nThe method a call was initiated (or received) with.\n\nA call may be made via the dialer, in which case its type will be one of\nthe dialer types.\n",
+        "type": "string",
+        "enum": [
+          "regular",
+          "external",
+          "power",
+          "predictive"
+        ],
+        "x-fern-enum": {
+          "external": {
+            "description": "Made outside of Close and logged in Close."
+          },
+          "power": {
+            "description": "Made by the Power Dialer."
+          },
+          "predictive": {
+            "description": "Made by the Predictive Dialer."
+          },
+          "regular": {
+            "description": "Made or received in Close without a dialer."
+          }
+        }
+      },
+      "CallRecordingHistoryEntry": {
+        "title": "CallRecordingHistoryEntry",
+        "type": "object",
+        "properties": {
+          "action": {
+            "description": "What happened to the recording.",
+            "$ref": "#/components/schemas/RecordingHistoryAction"
+          },
+          "timestamp": {
+            "title": "Timestamp",
+            "description": "When the action happened.",
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "action",
+          "timestamp"
+        ]
       },
       "CallSearchResult": {
         "title": "CallSearchResult",
@@ -35081,9 +35953,85 @@
               }
             ]
           },
+          "agent_config_id": {
+            "title": "Agent Config ID",
+            "description": "Deprecated. Use `created_by_agent_id` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "call_method": {
+            "title": "Call Method",
+            "description": "How the call was made, e.g. by a dialer.",
+            "$ref": "#/components/schemas/CallMethod"
+          },
+          "caller_id_reason": {
+            "title": "Caller ID Reason",
+            "description": "Why Close chose `local_phone` for an outbound call, or `null` if Close didn't choose it.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallerIdReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "coach_legs": {
+            "title": "Coach Legs",
+            "description": "Users who coached the call, e.g. by listening in.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallCoachLeg"
+            }
+          },
           "contact_id": {
             "title": "Contact ID",
             "description": "ID of the Contact the activity is with, or `null` if it isn't with a particular Contact.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_type_id": {
+            "title": "Conversation Type ID",
+            "description": "Deprecated. Use `playbook_id` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "conversation_type_reason": {
+            "title": "Conversation Type Reason",
+            "description": "Deprecated. Use `playbook_reason` instead.",
+            "deprecated": true,
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaybookReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "title": "Cost",
+            "description": "What Close charges for the call, in cents, as a decimal string, e.g. `\"2\"`, or `null` if there's no charge.",
             "anyOf": [
               {
                 "type": "string"
@@ -35105,12 +36053,37 @@
               }
             ]
           },
+          "created_by_agent_id": {
+            "title": "Created By Agent ID",
+            "description": "ID of the agent that created the call, or `null` if no agent created it.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "created_by_name": {
             "title": "Created By Name",
             "description": "Name of the user in `created_by`.",
             "anyOf": [
               {
                 "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "date_answered": {
+            "title": "Date Answered",
+            "description": "When the call was answered, or `null` if it wasn't. A call that went to voicemail doesn't count as answered.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
               },
               {
                 "type": "null"
@@ -35129,14 +36102,189 @@
             "type": "string",
             "format": "date-time"
           },
+          "dialer_id": {
+            "title": "Dialer ID",
+            "description": "ID of the Power Dialer or Predictive Dialer session that made the call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dialer_saved_search_id": {
+            "title": "Dialer Saved Search ID",
+            "description": "ID of the Smart View that the dialer called through, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "direction": {
+            "title": "Direction",
+            "description": "Whether the call was inbound or outbound.",
+            "$ref": "#/components/schemas/PhoneActivityDirection"
+          },
+          "disposition": {
+            "title": "Disposition",
+            "description": "How the call ended, or `null` if it hasn't ended.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallDisposition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "title": "Duration",
+            "description": "Length of the call in seconds.",
+            "type": "integer"
+          },
+          "forwarded_to": {
+            "title": "Forwarded To",
+            "description": "Phone number an inbound call was forwarded to, or `null` if it wasn't forwarded.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_recording": {
+            "title": "Has Recording",
+            "description": "Whether the call has a recording that hasn't expired. See `recording_url`.",
+            "type": "boolean"
+          },
           "id": {
             "title": "ID",
             "description": "ID of the activity, e.g. `acti_abc123`.",
             "type": "string"
           },
+          "is_forwarded": {
+            "title": "Is Forwarded",
+            "description": "Whether the call was forwarded to `forwarded_to`.",
+            "type": "boolean"
+          },
+          "is_joinable": {
+            "title": "Is Joinable",
+            "description": "Whether another user can join the call now. Only outbound calls in progress through Close can be joined.",
+            "type": "boolean"
+          },
+          "is_to_group_number": {
+            "title": "Is To Group Number",
+            "description": "Whether the inbound call was to a group number.",
+            "type": "boolean"
+          },
           "lead_id": {
             "title": "Lead ID",
             "description": "ID of the Lead the activity is on. Can be `null` for Calls and SMS with phone numbers that don't match any Contact.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_country_iso": {
+            "title": "Local Country ISO",
+            "description": "ISO 3166-1 alpha-2 country code of `local_phone`, or an empty string or `null` if unknown.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_phone": {
+            "title": "Local Phone",
+            "description": "Your phone number used for the call in E.164 format, or `null` for some calls logged through the API.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_phone_formatted": {
+            "title": "Local Phone Formatted",
+            "description": "`local_phone` formatted for display.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "title": "Note",
+            "description": "Plain-text note on the call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_date_updated": {
+            "title": "Note Date Updated",
+            "description": "When the note was last changed, or `null`.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_html": {
+            "title": "Note HTML",
+            "description": "Rich-text note on the call as HTML, or `null`. Setting `note` or `note_html` updates both.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note_mentions": {
+            "title": "Note Mentions",
+            "description": "IDs of the users and groups mentioned in `note_html`.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notetaker_id": {
+            "title": "Notetaker ID",
+            "description": "ID of the user who last updated the note, or `null`.",
             "anyOf": [
               {
                 "type": "string"
@@ -35151,8 +36299,21 @@
             "description": "ID of the organization the activity belongs to.",
             "type": "string"
           },
-          "outcome_id": {
-            "title": "Outcome ID",
+          "outcome_autofill_confidence": {
+            "title": "Outcome Autofill Confidence",
+            "description": "How confident AI was in the Outcome, if it autofilled it, or `null`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutcomeAutofillConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome_autofill_reasoning": {
+            "title": "Outcome Autofill Reasoning",
+            "description": "Why AI chose the Outcome, if it autofilled it, or `null`.",
             "anyOf": [
               {
                 "type": "string"
@@ -35162,9 +36323,166 @@
               }
             ]
           },
+          "outcome_id": {
+            "title": "Outcome ID",
+            "description": "ID of the call's Outcome, e.g. `outcome_abc123`, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome_reason": {
+            "title": "Outcome Reason",
+            "description": "How the Outcome was set, or `null` if there's none.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OutcomeReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parent_meeting_id": {
+            "title": "Parent Meeting ID",
+            "description": "ID of the Meeting that the call is part of, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "phone": {
+            "title": "Phone",
+            "description": "Phone number of the other party in E.164 format, or `null` if the caller ID was hidden.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "playbook_id": {
+            "title": "Playbook ID",
+            "description": "ID of the call's playbook, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "playbook_reason": {
+            "title": "Playbook Reason",
+            "description": "How the playbook was set, or `null` if there's none.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlaybookReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_duration": {
+            "title": "Recording Duration",
+            "description": "Length of the recording in seconds, or `null`.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_expires_at": {
+            "title": "Recording Expires At",
+            "description": "When the recording expires and stops being available, or `null` if it doesn't expire.",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recording_history": {
+            "title": "Recording History",
+            "description": "When recording started, paused and resumed during the call, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallRecordingHistoryEntry"
+            }
+          },
+          "recording_transcript": {
+            "title": "Recording Transcript",
+            "description": "Transcript of the call recording, or `null`. Only included when requested in `_fields`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallTranscript"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "recording_url": {
             "title": "Recording URL",
             "description": "URL of the call recording, or `null` if the call has no recording or the recording expired. A `GET` request to this URL needs the same authentication as other API requests. The response is a redirect to the audio file. For a call that you logged through the API, the redirect goes to the recording URL that you sent.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_country_iso": {
+            "title": "Remote Country ISO",
+            "description": "ISO 3166-1 alpha-2 country code of `remote_phone`, or an empty string or `null` if unknown.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_phone": {
+            "title": "Remote Phone",
+            "description": "Phone number of the other party in E.164 format.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remote_phone_formatted": {
+            "title": "Remote Phone Formatted",
+            "description": "`remote_phone` formatted for display.",
             "anyOf": [
               {
                 "type": "string"
@@ -35212,15 +36530,77 @@
           },
           "source": {
             "title": "Source",
+            "description": "Whether the call was made through Close or logged.",
             "$ref": "#/components/schemas/PhoneActivitySource"
           },
           "status": {
             "title": "Status",
+            "description": "Status of the call.",
             "$ref": "#/components/schemas/CallStatus"
+          },
+          "transferred_from": {
+            "title": "Transferred From",
+            "description": "ID of the call that was transferred to this call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_from_user_id": {
+            "title": "Transferred From User ID",
+            "description": "ID of the user on the `transferred_from` call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_to": {
+            "title": "Transferred To",
+            "description": "ID of the call that this call was transferred to, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transferred_to_user_id": {
+            "title": "Transferred To User ID",
+            "description": "ID of the user on the `transferred_to` call, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "updated_by": {
             "title": "Updated By",
             "description": "ID of the user who last updated the activity, or `null` if it wasn't updated by a user.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_by_agent_id": {
+            "title": "Updated By Agent ID",
+            "description": "ID of the agent that last updated the call, or `null` if the last update wasn't made by an agent.",
             "anyOf": [
               {
                 "type": "string"
@@ -35274,6 +36654,23 @@
               "type": "string"
             }
           },
+          "voicemail_duration": {
+            "title": "Voicemail Duration",
+            "description": "Length of the voicemail in seconds, or `0` if none.",
+            "type": "integer"
+          },
+          "voicemail_transcript": {
+            "title": "Voicemail Transcript",
+            "description": "Transcript of the voicemail, or `null`. Only included when requested in `_fields`.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CallTranscript"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "voicemail_url": {
             "title": "Voicemail URL",
             "description": "URL of the voicemail that the caller left on an inbound call, or `null` if the call has no voicemail. A `GET` request to this URL needs the same authentication as other API requests. The response is a redirect to the audio file. For a call that you logged through the API, the redirect goes to the voicemail URL that you sent.",
@@ -35310,6 +36707,227 @@
           "busy",
           "failed",
           "timeout"
+        ],
+        "x-fern-enum": {
+          "busy": {
+            "description": "The caller got a busy signal."
+          },
+          "cancel": {
+            "description": "The caller hung up before the call was answered."
+          },
+          "completed": {
+            "description": "The call was answered and ended normally."
+          },
+          "created": {
+            "description": "The call was created and hasn't been answered or ended yet. New calls start with this status."
+          },
+          "failed": {
+            "description": "The call couldn't be connected, e.g. because the phone number doesn't exist."
+          },
+          "in-progress": {
+            "description": "The call was answered and is in progress."
+          },
+          "no-answer": {
+            "description": "The call wasn't answered."
+          },
+          "timeout": {
+            "description": "An outbound call made through Close didn't progress, so Close ended it."
+          }
+        }
+      },
+      "CallTranscript": {
+        "title": "CallTranscript",
+        "type": "object",
+        "properties": {
+          "has_speaker_labels": {
+            "title": "Has Speaker Labels",
+            "description": "Whether every utterance has a `speaker_side`.",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "ID",
+            "description": "ID of the transcript.",
+            "type": "string"
+          },
+          "speakers": {
+            "title": "Speakers",
+            "description": "Each speaker on the call, with their talk time.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallTranscriptSpeaker"
+            }
+          },
+          "summary_html": {
+            "title": "Summary HTML",
+            "description": "AI summary of the call as HTML, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "summary_text": {
+            "title": "Summary Text",
+            "description": "AI summary of the call as plain text, or `null`.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "utterances": {
+            "title": "Utterances",
+            "description": "What was said, in order.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallTranscriptUtterance"
+            }
+          }
+        },
+        "required": [
+          "has_speaker_labels",
+          "id",
+          "speakers",
+          "summary_html",
+          "summary_text",
+          "utterances"
+        ]
+      },
+      "CallTranscriptSpeaker": {
+        "title": "CallTranscriptSpeaker",
+        "type": "object",
+        "properties": {
+          "speaker_label": {
+            "title": "Speaker Label",
+            "description": "Label of the speaker.",
+            "type": "string"
+          },
+          "speaker_side": {
+            "description": "Who the speaker is, or `null` if unknown.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpeakerSide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "talk_percentage": {
+            "title": "Talk Percentage",
+            "description": "Share of the total talk time, from `0` to `1`, e.g. `0.25` for a quarter.",
+            "type": "number"
+          },
+          "talk_time": {
+            "title": "Talk Time",
+            "description": "How long the speaker talked, in seconds.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "speaker_label",
+          "speaker_side",
+          "talk_percentage",
+          "talk_time"
+        ]
+      },
+      "CallTranscriptUtterance": {
+        "title": "CallTranscriptUtterance",
+        "type": "object",
+        "properties": {
+          "end": {
+            "title": "End",
+            "description": "When the utterance ends, in seconds from the start.",
+            "type": "number"
+          },
+          "speaker_label": {
+            "title": "Speaker Label",
+            "description": "Label of the speaker, matching a `speakers` entry.",
+            "type": "string"
+          },
+          "speaker_side": {
+            "description": "Who the speaker is, or `null` if unknown.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SpeakerSide"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "title": "Start",
+            "description": "When the utterance starts, in seconds from the start.",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "description": "What the speaker said.",
+            "type": "string"
+          },
+          "words": {
+            "title": "Words",
+            "description": "Each word of the utterance, with its timing.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallTranscriptWord"
+            }
+          }
+        },
+        "required": [
+          "end",
+          "speaker_label",
+          "speaker_side",
+          "start",
+          "text",
+          "words"
+        ]
+      },
+      "CallTranscriptWord": {
+        "title": "CallTranscriptWord",
+        "type": "object",
+        "properties": {
+          "end": {
+            "title": "End",
+            "description": "When the word ends, in seconds from the start.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "title": "Start",
+            "description": "When the word starts, in seconds from the start.",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "title": "Text",
+            "description": "The word.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "end",
+          "start",
+          "text"
         ]
       },
       "CallerIdMode": {
@@ -35364,6 +36982,56 @@
           "tollfree",
           "shortcode"
         ]
+      },
+      "CoachLegStatus": {
+        "title": "CoachLegStatus",
+        "description": "Within the context of call coaching, this enum describes the current state of a given Coach Leg.",
+        "type": "string",
+        "enum": [
+          "created",
+          "in-progress",
+          "completed",
+          "canceled",
+          "failed"
+        ],
+        "x-fern-enum": {
+          "canceled": {
+            "description": "The coach stopped joining before they joined."
+          },
+          "completed": {
+            "description": "The coach left the call."
+          },
+          "created": {
+            "description": "The coach is joining the call."
+          },
+          "failed": {
+            "description": "The coach couldn't join because of an error."
+          },
+          "in-progress": {
+            "description": "The coach is on the call."
+          }
+        }
+      },
+      "CoachParticipationMode": {
+        "title": "CoachParticipationMode",
+        "description": "Within the context of call coaching, this enum describes the mode in which a given coach participates in a call conference.",
+        "type": "string",
+        "enum": [
+          "listen",
+          "whisper",
+          "barge"
+        ],
+        "x-fern-enum": {
+          "barge": {
+            "description": "The coach hears everyone, and everyone hears them."
+          },
+          "listen": {
+            "description": "The coach hears everyone, and no one hears the coach."
+          },
+          "whisper": {
+            "description": "The coach hears everyone, and only the user hears them."
+          }
+        }
       },
       "CommentSearchField": {
         "title": "CommentSearchField",
@@ -52321,7 +53989,18 @@
           "low",
           "medium",
           "high"
-        ]
+        ],
+        "x-fern-enum": {
+          "high": {
+            "description": "AI was very confident in the Outcome."
+          },
+          "low": {
+            "description": "AI wasn't confident in the Outcome."
+          },
+          "medium": {
+            "description": "AI was fairly confident in the Outcome."
+          }
+        }
       },
       "OutcomeReason": {
         "title": "OutcomeReason",
@@ -52331,7 +54010,18 @@
           "autofilled",
           "user-selected",
           "voicemail-dropped"
-        ]
+        ],
+        "x-fern-enum": {
+          "autofilled": {
+            "description": "AI chose the Outcome."
+          },
+          "user-selected": {
+            "description": "A user chose the Outcome."
+          },
+          "voicemail-dropped": {
+            "description": "Set automatically after a voicemail drop."
+          }
+        }
       },
       "OutcomeType": {
         "title": "OutcomeType",
@@ -52945,7 +54635,15 @@
         "enum": [
           "user-selected",
           "autodetected"
-        ]
+        ],
+        "x-fern-enum": {
+          "autodetected": {
+            "description": "AI chose the value."
+          },
+          "user-selected": {
+            "description": "A user chose the value."
+          }
+        }
       },
       "PredefinedRelativeDatetimeRange": {
         "title": "PredefinedRelativeDatetimeRange",
@@ -53132,6 +54830,47 @@
         "required": [
           "error"
         ]
+      },
+      "RecordingHistoryAction": {
+        "title": "RecordingHistoryAction",
+        "description": "A change in the recording of a call.",
+        "type": "string",
+        "enum": [
+          "auto-start-initializing",
+          "auto-started",
+          "auto-start-skipped",
+          "started",
+          "paused",
+          "stopped",
+          "pause-requested",
+          "resumed"
+        ],
+        "x-fern-enum": {
+          "auto-start-initializing": {
+            "description": "Recording is set up to start automatically."
+          },
+          "auto-start-skipped": {
+            "description": "Recording didn't start automatically, because the user who took the call has automatic recording turned off."
+          },
+          "auto-started": {
+            "description": "Recording started automatically."
+          },
+          "pause-requested": {
+            "description": "A user asked to pause recording before it started."
+          },
+          "paused": {
+            "description": "A user paused recording."
+          },
+          "resumed": {
+            "description": "A user resumed recording."
+          },
+          "started": {
+            "description": "A user started recording."
+          },
+          "stopped": {
+            "description": "Recording stopped, e.g. because the call was transferred."
+          }
+        }
       },
       "ReferenceCondition": {
         "title": "ReferenceCondition",
@@ -53797,6 +55536,11 @@
               }
             ]
           },
+          "opt_out_language_appended": {
+            "title": "Opt Out Language Appended",
+            "description": "Whether `text` holds opt-out language that Close appended before it sent the SMS.",
+            "type": "boolean"
+          },
           "organization_id": {
             "title": "Organization ID",
             "description": "ID of the organization the activity belongs to.",
@@ -53980,6 +55724,7 @@
           "local_country_iso",
           "local_phone",
           "local_phone_formatted",
+          "opt_out_language_appended",
           "organization_id",
           "remote_country_iso",
           "remote_phone",
@@ -54495,6 +56240,11 @@
                 "type": "null"
               }
             ]
+          },
+          "opt_out_language_appended": {
+            "title": "Opt Out Language Appended",
+            "description": "Whether `text` holds opt-out language that Close appended before it sent the SMS.",
+            "type": "boolean"
           },
           "organization_id": {
             "title": "Organization ID",
