@@ -34,7 +34,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
         {
         }
         /// <summary>
-        /// Deletion is only allowed if the Pipeline doesn&apos;t contain any Opportunity Statuses. Delete all statuses first or move them to another pipeline.
+        /// Delete a Pipeline. Returns an empty response on success.Returns 400 if the Pipeline still has Opportunity Statuses, so delete them or move them to another Pipeline first. Also returns 400 if this is your organization&apos;s last Pipeline. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,7 +66,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Fetch a single Pipeline
+        /// Fetch a single Pipeline by its ID, with its Opportunity Statuses in the order shown in Close. Returns 404 if no Pipeline in your organization has that ID.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Pipeline"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -99,7 +99,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.Pipeline>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.Pipeline.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// You can use this endpoint to:* Rename a Pipeline.* Reorder Opportunity Statuses within a Pipeline.* Move an Opportunity Status from a different Pipeline into this one.    * To do so, include `{&quot;id&quot;: &quot;id_of_the_status_from_another_pipeline&quot;}` in the `statuses` list.
+        /// Rename a Pipeline, reorder its Opportunity Statuses, or move a status here from another Pipeline by including the status&apos;s ID in `statuses`. This endpoint never removes a status: any current statuses you don&apos;t include are kept and placed after the ones you list.Returns 400 if the name is only whitespace or already used, if a status ID doesn&apos;t exist, if two statuses would share a label, or if `statuses` has more than 250 items. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Pipeline"/></returns>
         /// <param name="body">The request body</param>
@@ -134,7 +134,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.Pipeline>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.Pipeline.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletion is only allowed if the Pipeline doesn&apos;t contain any Opportunity Statuses. Delete all statuses first or move them to another pipeline.
+        /// Delete a Pipeline. Returns an empty response on success.Returns 400 if the Pipeline still has Opportunity Statuses, so delete them or move them to another Pipeline first. Also returns 400 if this is your organization&apos;s last Pipeline. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -153,7 +153,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
             return requestInfo;
         }
         /// <summary>
-        /// Fetch a single Pipeline
+        /// Fetch a single Pipeline by its ID, with its Opportunity Statuses in the order shown in Close. Returns 404 if no Pipeline in your organization has that ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -172,7 +172,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline.Item
             return requestInfo;
         }
         /// <summary>
-        /// You can use this endpoint to:* Rename a Pipeline.* Reorder Opportunity Statuses within a Pipeline.* Move an Opportunity Status from a different Pipeline into this one.    * To do so, include `{&quot;id&quot;: &quot;id_of_the_status_from_another_pipeline&quot;}` in the `statuses` list.
+        /// Rename a Pipeline, reorder its Opportunity Statuses, or move a status here from another Pipeline by including the status&apos;s ID in `statuses`. This endpoint never removes a status: any current statuses you don&apos;t include are kept and placed after the ones you list.Returns 400 if the name is only whitespace or already used, if a status ID doesn&apos;t exist, if two statuses would share a label, or if `statuses` has more than 250 items. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

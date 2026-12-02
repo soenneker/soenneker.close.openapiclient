@@ -100,7 +100,7 @@ namespace Soenneker.Close.OpenApiClient.Opportunity.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.Opportunity>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.Opportunity.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an opportunity. Only the fields you send are changed.Returns `404` if the opportunity doesn&apos;t exist. Returns `403` if you don&apos;t have access to its lead, or if another user owns it and you don&apos;t have permission to manage other users&apos; opportunities.`lead_id`, `created_by` and `date_created` can&apos;t be changed: sending a different value returns `400`.Moving the opportunity to a status with type `won` sets `date_won` to today&apos;s date if it isn&apos;t already set or sent in the request.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: null }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// Update an opportunity. Only the fields you send are changed. Returns the updated opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.Returns `404` if the opportunity doesn&apos;t exist. Returns `403` if you don&apos;t have access to its lead, or if another user owns it and you don&apos;t have permission to manage other users&apos; opportunities.`lead_id`, `created_by` and `date_created` can&apos;t be changed: sending a different value returns `400`.Moving the opportunity to a status with type `won` sets `date_won` to today&apos;s date if it isn&apos;t already set or sent in the request.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: null }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Opportunity"/></returns>
         /// <param name="body">The request body</param>
@@ -113,11 +113,11 @@ namespace Soenneker.Close.OpenApiClient.Opportunity.Item
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity?> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity?> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -173,18 +173,18 @@ namespace Soenneker.Close.OpenApiClient.Opportunity.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an opportunity. Only the fields you send are changed.Returns `404` if the opportunity doesn&apos;t exist. Returns `403` if you don&apos;t have access to its lead, or if another user owns it and you don&apos;t have permission to manage other users&apos; opportunities.`lead_id`, `created_by` and `date_created` can&apos;t be changed: sending a different value returns `400`.Moving the opportunity to a status with type `won` sets `date_won` to today&apos;s date if it isn&apos;t already set or sent in the request.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: null }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// Update an opportunity. Only the fields you send are changed. Returns the updated opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.Returns `404` if the opportunity doesn&apos;t exist. Returns `403` if you don&apos;t have access to its lead, or if another user owns it and you don&apos;t have permission to manage other users&apos; opportunities.`lead_id`, `created_by` and `date_created` can&apos;t be changed: sending a different value returns `400`.Moving the opportunity to a status with type `won` sets `date_won` to today&apos;s date if it isn&apos;t already set or sent in the request.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: null }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -208,6 +208,23 @@ namespace Soenneker.Close.OpenApiClient.Opportunity.Item
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EmptyPathSegmentRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Comma-separated list of fields to include in the response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("_fields")]
+            public string? Fields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("_fields")]
+            public string Fields { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Update an opportunity. Only the fields you send are changed. Returns the updated opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.Returns `404` if the opportunity doesn&apos;t exist. Returns `403` if you don&apos;t have access to its lead, or if another user owns it and you don&apos;t have permission to manage other users&apos; opportunities.`lead_id`, `created_by` and `date_created` can&apos;t be changed: sending a different value returns `400`.Moving the opportunity to a status with type `won` sets `date_won` to today&apos;s date if it isn&apos;t already set or sent in the request.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: null }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmptyPathSegmentRequestBuilderPutQueryParameters 
         {
             /// <summary>Comma-separated list of fields to include in the response.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -67,5 +67,9 @@ namespace Soenneker.Close.OpenApiClient.Models
         #pragma warning disable CS1591
         OpportunitiesAwaitingActionNotification,
         #pragma warning restore CS1591
+        [EnumMember(Value = "agent_handled_call")]
+        #pragma warning disable CS1591
+        AgentHandledCall,
+        #pragma warning restore CS1591
     }
 }

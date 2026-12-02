@@ -65,7 +65,7 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.OpportunitiesList200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.OpportunitiesList200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create an opportunity. It&apos;s added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.Returns the created opportunity.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// Create an opportunity. It&apos;s added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.Returns the created opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Opportunity"/></returns>
         /// <param name="body">The request body</param>
@@ -77,11 +77,11 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.Opportunity> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -117,18 +117,18 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
             return requestInfo;
         }
         /// <summary>
-        /// Create an opportunity. It&apos;s added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.Returns the created opportunity.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// Create an opportunity. It&apos;s added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.Returns the created opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Opportunity.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -478,6 +478,23 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
 #else
             [QueryParameter("value_period__in")]
             public string ValuePeriodIn { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Create an opportunity. It&apos;s added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.Returns the created opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmptyPathSegmentRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Comma-separated list of fields to include in the response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("_fields")]
+            public string? Fields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("_fields")]
+            public string Fields { get; set; }
 #endif
         }
     }

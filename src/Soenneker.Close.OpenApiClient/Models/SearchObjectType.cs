@@ -111,6 +111,10 @@ namespace Soenneker.Close.OpenApiClient.Models
         #pragma warning disable CS1591
         StatusOpportunity,
         #pragma warning restore CS1591
+        [EnumMember(Value = "task.agent_handled_call")]
+        #pragma warning disable CS1591
+        TaskAgentHandledCall,
+        #pragma warning restore CS1591
         [EnumMember(Value = "task.answered_detached_call")]
         #pragma warning disable CS1591
         TaskAnsweredDetachedCall,

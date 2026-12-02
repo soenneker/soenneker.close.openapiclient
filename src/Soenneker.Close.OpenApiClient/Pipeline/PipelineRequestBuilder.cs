@@ -21,7 +21,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
             get => new global::Soenneker.Close.OpenApiClient.Pipeline.EmptyPathSegmentRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Close.OpenApiClient.pipeline.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">ID of the Pipeline.</param>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Pipeline.Item.PipelineItemRequestBuilder"/></returns>
         public global::Soenneker.Close.OpenApiClient.Pipeline.Item.PipelineItemRequestBuilder this[string position]
         {

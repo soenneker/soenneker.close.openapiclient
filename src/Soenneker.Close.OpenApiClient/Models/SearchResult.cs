@@ -85,6 +85,7 @@ namespace Soenneker.Close.OpenApiClient.Models
                 "status.lead" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
                 "status.opportunity" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
                 "subscription_history" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
+                "task.agent_handled_call" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
                 "task.answered_detached_call" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
                 "task.draft_email" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),
                 "task.draft_sms" => new global::Soenneker.Close.OpenApiClient.Models.SearchResultOtherSearchResult(),

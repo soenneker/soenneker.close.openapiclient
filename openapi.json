@@ -21271,7 +21271,12 @@
           "opportunities"
         ],
         "summary": "Create an opportunity",
-        "description": "Create an opportunity. It's added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.\n\nReturns the created opportunity.\n\n**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\": \"value\", \"custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F\": \"other value\" }\n```\n\nFor a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[\"A\", \"B\", \"C\"]`.\n\nSee [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.",
+        "description": "Create an opportunity. It's added to the lead given in `lead_id`, or to the lead of `contact_id`, or to a new lead if neither is given. A lead can have at most 300 opportunities.\n\nReturns the created opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.\n\n**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\": \"value\", \"custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F\": \"other value\" }\n```\n\nFor a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[\"A\", \"B\", \"C\"]`.\n\nSee [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/FieldsParam"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -21530,7 +21535,7 @@
           "opportunities"
         ],
         "summary": "Update an opportunity",
-        "description": "Update an opportunity. Only the fields you send are changed.\n\nReturns `404` if the opportunity doesn't exist. Returns `403` if you don't have access to its lead, or if another user owns it and you don't have permission to manage other users' opportunities.\n\n`lead_id`, `created_by` and `date_created` can't be changed: sending a different value returns `400`.\n\nMoving the opportunity to a status with type `won` sets `date_won` to today's date if it isn't already set or sent in the request.\n\n**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\": \"value\", \"custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F\": null }\n```\n\nFor a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add\": \"Wednesday\" }\n```\n\nSee [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.",
+        "description": "Update an opportunity. Only the fields you send are changed. Returns the updated opportunity. Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields.\n\nReturns `404` if the opportunity doesn't exist. Returns `403` if you don't have access to its lead, or if another user owns it and you don't have permission to manage other users' opportunities.\n\n`lead_id`, `created_by` and `date_created` can't be changed: sending a different value returns `400`.\n\nMoving the opportunity to a status with type `won` sets `date_won` to today's date if it isn't already set or sent in the request.\n\n**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, or to `null` to clear it, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\": \"value\", \"custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F\": null }\n```\n\nFor a custom field with `accepts_multiple_values: true`, pass the full list of values, or add or remove a single value by appending `.add` or `.remove` to the key, e.g.:\n\n```json\n{ \"custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add\": \"Wednesday\" }\n```\n\nSee [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.",
         "parameters": [
           {
             "in": "path",
@@ -21539,6 +21544,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/FieldsParam"
           }
         ],
         "requestBody": {
@@ -23011,6 +23019,7 @@
           "pipelines"
         ],
         "summary": "List Pipelines for your organization",
+        "description": "List every Pipeline in your organization, oldest first, with its Opportunity Statuses in the order shown in Close. The list isn't paginated, so every Pipeline is returned in one response and `has_more` is always false.",
         "responses": {
           "200": {
             "content": {
@@ -23090,11 +23099,36 @@
           "pipelines"
         ],
         "summary": "Create a Pipeline",
+        "description": "Create a Pipeline. You can also create its Opportunity Statuses in the same request by passing `statuses`. Each new status has a `type` of `active` unless you set one.\n\nReturns 400 if the name is blank or already used, if two statuses share a label, or if you pass more than 250 statuses. Returns 402 if your plan doesn't allow more Pipelines. Requires the Manage Customizations permission, otherwise returns 403.",
         "requestBody": {
           "content": {
             "application/json": {
-              "example": {
-                "name": "Success"
+              "examples": {
+                "default": {
+                  "summary": "Create an empty Pipeline",
+                  "value": {
+                    "name": "Success"
+                  }
+                },
+                "with_statuses": {
+                  "summary": "Create a Pipeline with its Opportunity Statuses",
+                  "value": {
+                    "name": "Renewals",
+                    "statuses": [
+                      {
+                        "label": "Renewal due"
+                      },
+                      {
+                        "label": "Renewed",
+                        "type": "won"
+                      },
+                      {
+                        "label": "Churned",
+                        "type": "lost"
+                      }
+                    ]
+                  }
+                }
               },
               "schema": {
                 "$ref": "#/components/schemas/CreatePipeline"
@@ -23107,15 +23141,49 @@
           "201": {
             "content": {
               "application/json": {
-                "example": {
-                  "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "date_created": "2019-11-04T11:04:13.014979",
-                  "date_updated": "2019-11-13T14:12:13.051542",
-                  "id": "pipe_6gV01if4wo7r2YTVQDWP2j",
-                  "name": "Success",
-                  "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                  "statuses": [],
-                  "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                "examples": {
+                  "default": {
+                    "summary": "Create an empty Pipeline",
+                    "value": {
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "date_created": "2019-11-04T11:04:13.014979",
+                      "date_updated": "2019-11-13T14:12:13.051542",
+                      "id": "pipe_6gV01if4wo7r2YTVQDWP2j",
+                      "name": "Success",
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "statuses": [],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                    }
+                  },
+                  "with_statuses": {
+                    "summary": "Create a Pipeline with its Opportunity Statuses",
+                    "value": {
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "date_created": "2019-11-04T11:04:13.014979",
+                      "date_updated": "2019-11-04T11:04:13.014979",
+                      "id": "pipe_4XtkqNbsx3ytrQk2gNhVxM",
+                      "name": "Renewals",
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "statuses": [
+                        {
+                          "id": "stat_7kq1CVwZ0gSm4Uo2a9VhB3Pd7cR5yTqLx1nE8fWjK2m",
+                          "label": "Renewal due",
+                          "type": "active"
+                        },
+                        {
+                          "id": "stat_2bH8nRtYcLp0QwX5vZ3mJ9sK1dF6gA4eU7iO2yT8rNc",
+                          "label": "Renewed",
+                          "type": "won"
+                        },
+                        {
+                          "id": "stat_9fD3kL7pQ2wE5rT8yU1iO4aS6gH0jZ3xC5vB7nM9qWe",
+                          "label": "Churned",
+                          "type": "lost"
+                        }
+                      ],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                    }
+                  }
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Pipeline"
@@ -23129,6 +23197,16 @@
           },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "402": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            },
+            "description": "Your plan doesn't allow more Pipelines."
           },
           "403": {
             "$ref": "#/components/responses/Forbidden"
@@ -23146,11 +23224,13 @@
           "pipelines"
         ],
         "summary": "Fetch a single Pipeline",
+        "description": "Fetch a single Pipeline by its ID, with its Opportunity Statuses in the order shown in Close. Returns 404 if no Pipeline in your organization has that ID.",
         "parameters": [
           {
             "in": "path",
             "name": "id",
             "required": true,
+            "description": "ID of the Pipeline.",
             "schema": {
               "type": "string"
             }
@@ -23216,12 +23296,13 @@
           "pipelines"
         ],
         "summary": "Update a Pipeline",
-        "description": "You can use this endpoint to:\n\n* Rename a Pipeline.\n* Reorder Opportunity Statuses within a Pipeline.\n* Move an Opportunity Status from a different Pipeline into this one.\n    * To do so, include `{\"id\": \"id_of_the_status_from_another_pipeline\"}` in the `statuses` list.",
+        "description": "Rename a Pipeline, reorder its Opportunity Statuses, or move a status here from another Pipeline by including the status's ID in `statuses`. This endpoint never removes a status: any current statuses you don't include are kept and placed after the ones you list.\n\nReturns 400 if the name is only whitespace or already used, if a status ID doesn't exist, if two statuses would share a label, or if `statuses` has more than 250 items. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.",
         "parameters": [
           {
             "in": "path",
             "name": "id",
             "required": true,
+            "description": "ID of the Pipeline.",
             "schema": {
               "type": "string"
             }
@@ -23230,19 +23311,37 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "example": {
-                "name": "Updated Name",
-                "statuses": [
-                  {
-                    "id": "stat_3mmBOyMmaG8yc4DmAPp9WmgbjhVctVLlnd9gmvWxBe2"
-                  },
-                  {
-                    "id": "stat_IOCtLYbAclJ8XAcb3yLUhQA3zlmjtXz8JMBLyXnNMF8"
-                  },
-                  {
-                    "id": "stat_3PB2sedHBCjwuBImAEwgHOo858f2j41lpROkcl51Fzp"
+              "examples": {
+                "default": {
+                  "summary": "Rename a Pipeline and reorder its statuses",
+                  "value": {
+                    "name": "Updated Name",
+                    "statuses": [
+                      {
+                        "id": "stat_3mmBOyMmaG8yc4DmAPp9WmgbjhVctVLlnd9gmvWxBe2"
+                      },
+                      {
+                        "id": "stat_IOCtLYbAclJ8XAcb3yLUhQA3zlmjtXz8JMBLyXnNMF8"
+                      },
+                      {
+                        "id": "stat_3PB2sedHBCjwuBImAEwgHOo858f2j41lpROkcl51Fzp"
+                      }
+                    ]
                   }
-                ]
+                },
+                "move_status": {
+                  "summary": "Move a status here from another Pipeline",
+                  "value": {
+                    "statuses": [
+                      {
+                        "id": "stat_8rTgW2nYqLk5HcVbXm1Zp9Df3sJ7eQaU4oN6iR0yKtE"
+                      },
+                      {
+                        "id": "stat_5ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk"
+                      }
+                    ]
+                  }
+                }
               },
               "schema": {
                 "$ref": "#/components/schemas/UpdatePipeline"
@@ -23255,31 +23354,65 @@
           "200": {
             "content": {
               "application/json": {
-                "example": {
-                  "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "date_created": "2019-11-04T11:04:13.014979",
-                  "date_updated": "2019-11-15T14:12:13.051542",
-                  "id": "pipe_6gV01if4wo7r2YTVQDWP2j",
-                  "name": "Updated Name",
-                  "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                  "statuses": [
-                    {
-                      "id": "stat_3mmBOyMmaG8yc4DmAPp9WmgbjhVctVLlnd9gmvWxBe2",
-                      "label": "Lost",
-                      "type": "lost"
-                    },
-                    {
-                      "id": "stat_IOCtLYbAclJ8XAcb3yLUhQA3zlmjtXz8JMBLyXnNMF8",
-                      "label": "Won",
-                      "type": "won"
-                    },
-                    {
-                      "id": "stat_3PB2sedHBCjwuBImAEwgHOo858f2j41lpROkcl51Fzp",
-                      "label": "Active",
-                      "type": "active"
+                "examples": {
+                  "default": {
+                    "summary": "Rename a Pipeline and reorder its statuses",
+                    "value": {
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "date_created": "2019-11-04T11:04:13.014979",
+                      "date_updated": "2019-11-15T14:12:13.051542",
+                      "id": "pipe_6gV01if4wo7r2YTVQDWP2j",
+                      "name": "Updated Name",
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "statuses": [
+                        {
+                          "id": "stat_3mmBOyMmaG8yc4DmAPp9WmgbjhVctVLlnd9gmvWxBe2",
+                          "label": "Lost",
+                          "type": "lost"
+                        },
+                        {
+                          "id": "stat_IOCtLYbAclJ8XAcb3yLUhQA3zlmjtXz8JMBLyXnNMF8",
+                          "label": "Won",
+                          "type": "won"
+                        },
+                        {
+                          "id": "stat_3PB2sedHBCjwuBImAEwgHOo858f2j41lpROkcl51Fzp",
+                          "label": "Active",
+                          "type": "active"
+                        }
+                      ],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
                     }
-                  ],
-                  "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                  },
+                  "move_status": {
+                    "summary": "Move a status here from another Pipeline",
+                    "value": {
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "date_created": "2019-11-04T11:04:13.014979",
+                      "date_updated": "2019-11-15T14:12:13.051542",
+                      "id": "pipe_2nKfR8sVxQ1mYc7TbLd4Wp",
+                      "name": "Enterprise",
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "statuses": [
+                        {
+                          "id": "stat_8rTgW2nYqLk5HcVbXm1Zp9Df3sJ7eQaU4oN6iR0yKtE",
+                          "label": "Discovery",
+                          "type": "active"
+                        },
+                        {
+                          "id": "stat_5ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                          "label": "Contract signed",
+                          "type": "won"
+                        },
+                        {
+                          "id": "stat_6hKw3PzRm9QtXb2LsVn8cYj4FdG1uA7oE5iT0eWqZrN",
+                          "label": "Closed lost",
+                          "type": "lost"
+                        }
+                      ],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                    }
+                  }
                 },
                 "schema": {
                   "$ref": "#/components/schemas/Pipeline"
@@ -23311,12 +23444,13 @@
           "pipelines"
         ],
         "summary": "Delete a Pipeline",
-        "description": "Deletion is only allowed if the Pipeline doesn't contain any Opportunity Statuses. Delete all statuses first or move them to another pipeline.",
+        "description": "Delete a Pipeline. Returns an empty response on success.\n\nReturns 400 if the Pipeline still has Opportunity Statuses, so delete them or move them to another Pipeline first. Also returns 400 if this is your organization's last Pipeline. Returns 404 if no Pipeline in your organization has that ID. Requires the Manage Customizations permission, otherwise returns 403.",
         "parameters": [
           {
             "in": "path",
             "name": "id",
             "required": true,
+            "description": "ID of the Pipeline.",
             "schema": {
               "type": "string"
             }
@@ -30105,6 +30239,33 @@
                       "view": "inbox",
                       "voicemail_duration": 21,
                       "voicemail_url": "https://s3.amazonaws.com/plivocloud/aaa-bbb-ccc.mp3"
+                    },
+                    {
+                      "_type": "agent_handled_call",
+                      "assigned_to": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "assigned_to_name": "John Doe",
+                      "contact_id": "cont_73beDdTK5JOR7TMd5ervPFCwJ2jbXCPLtBfVY0yeg9X",
+                      "contact_name": "Jane Smith",
+                      "created_by": null,
+                      "created_by_name": null,
+                      "date": "2015-03-04T16:42:10.204000+00:00",
+                      "date_created": "2015-03-04T16:42:10.204000+00:00",
+                      "date_updated": "2015-03-04T16:42:10.206000+00:00",
+                      "duration": 134,
+                      "id": "noti_9qCvT3fXyLm1Rw2KpZsJ8dNbHuE4oYgA6iVt0QxWjPe",
+                      "is_complete": false,
+                      "lead_id": "lead_098324SXepf2mAk33WOIOvJYlis9dvRKJJe0wt1AwFE",
+                      "lead_name": "Lead Name",
+                      "local_phone": "+19193332031",
+                      "object_id": "acti_4hGkS7nWpR2xYcV9mLbT1qZeJ6uDfA3oK8iN0sXwEyM",
+                      "object_type": "call",
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "phone": "+16503334444",
+                      "phone_formatted": "+1 650-333-4444",
+                      "phone_number_description": "California",
+                      "updated_by": null,
+                      "updated_by_name": null,
+                      "view": "inbox"
                     },
                     {
                       "_type": "incoming_email",
@@ -36959,7 +37120,7 @@
         ],
         "x-fern-enum": {
           "context": {
-            "description": "The number used for an earlier call or message with the same contact."
+            "description": "The number of an earlier exchange with the same contact: a call or SMS from the contact, or a call of at least one minute that the contact answered."
           },
           "fallback": {
             "description": "No better match, so the default Caller ID or the oldest available number."
@@ -39759,6 +39920,7 @@
         "properties": {
           "name": {
             "title": "Name",
+            "description": "Name of the Pipeline. Must be unique within your organization, ignoring case, and at most 200 characters long.",
             "type": "string"
           },
           "statuses": {
@@ -51111,10 +51273,12 @@
         "properties": {
           "label": {
             "title": "Label",
+            "description": "Label of the new Opportunity Status. Must be unique within the Pipeline, ignoring case.",
             "type": "string",
             "minLength": 1
           },
           "type": {
+            "description": "Type of the new Opportunity Status.",
             "default": "active",
             "$ref": "#/components/schemas/OpportunityStatusType"
           }
@@ -53841,6 +54005,7 @@
           "saved_search",
           "status.lead",
           "status.opportunity",
+          "task.agent_handled_call",
           "task.answered_detached_call",
           "task.email_followup",
           "task.incoming_email",
@@ -54423,6 +54588,7 @@
         "properties": {
           "created_by": {
             "title": "Created By ID",
+            "description": "ID of the user who created the Pipeline.",
             "anyOf": [
               {
                 "type": "string"
@@ -54434,28 +54600,34 @@
           },
           "date_created": {
             "title": "Date Created",
+            "description": "When the Pipeline was created.",
             "type": "string",
             "format": "date-time"
           },
           "date_updated": {
             "title": "Date Updated",
+            "description": "When the Pipeline was last updated.",
             "type": "string",
             "format": "date-time"
           },
           "id": {
             "title": "ID",
+            "description": "ID of the Pipeline.",
             "type": "string"
           },
           "name": {
             "title": "Name",
+            "description": "Name of the Pipeline.",
             "type": "string"
           },
           "organization_id": {
             "title": "Organization ID",
+            "description": "ID of the organization that owns the Pipeline.",
             "type": "string"
           },
           "statuses": {
             "title": "Statuses",
+            "description": "Opportunity Statuses of the Pipeline, in the order shown in Close.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PipelineOpportunityStatus"
@@ -54463,6 +54635,7 @@
           },
           "updated_by": {
             "title": "Updated By ID",
+            "description": "ID of the user who last updated the Pipeline.",
             "anyOf": [
               {
                 "type": "string"
@@ -54490,13 +54663,16 @@
         "properties": {
           "id": {
             "title": "ID",
+            "description": "ID of the Opportunity Status.",
             "type": "string"
           },
           "label": {
             "title": "Label",
+            "description": "Label of the Opportunity Status.",
             "type": "string"
           },
           "type": {
+            "description": "Type of the Opportunity Status.",
             "$ref": "#/components/schemas/OpportunityStatusType"
           }
         },
@@ -54935,6 +55111,7 @@
           "saved_search",
           "status.lead",
           "status.opportunity",
+          "task.agent_handled_call",
           "task.answered_detached_call",
           "task.email_followup",
           "task.incoming_email",
@@ -55104,6 +55281,9 @@
             "$ref": "#/components/schemas/SubscriptionHistorySearchField"
           },
           {
+            "$ref": "#/components/schemas/TaskAgentHandledCallSearchField"
+          },
+          {
             "$ref": "#/components/schemas/TaskAnsweredDetachedCallSearchField"
           },
           {
@@ -55186,6 +55366,7 @@
             "status.lead": "#/components/schemas/StatusLeadSearchField",
             "status.opportunity": "#/components/schemas/StatusOpportunitySearchField",
             "subscription_history": "#/components/schemas/SubscriptionHistorySearchField",
+            "task.agent_handled_call": "#/components/schemas/TaskAgentHandledCallSearchField",
             "task.answered_detached_call": "#/components/schemas/TaskAnsweredDetachedCallSearchField",
             "task.draft_email": "#/components/schemas/TaskDraftEmailSearchField",
             "task.draft_sms": "#/components/schemas/TaskDraftSmsSearchField",
@@ -56715,6 +56896,7 @@
           "saved_search",
           "status.lead",
           "status.opportunity",
+          "task.agent_handled_call",
           "task.answered_detached_call",
           "task.email_followup",
           "task.incoming_email",
@@ -56746,6 +56928,7 @@
       "SearchQuery": {
         "title": "SearchQuery",
         "description": "A search query. Queries are distinguished by their `type`.\n\nCombine queries with `and` and `or`, and use `negate` on any query to\nexclude what it matches.",
+        "type": "object",
         "oneOf": [
           {
             "$ref": "#/components/schemas/AndQuery"
@@ -56897,6 +57080,7 @@
             "status.lead": "#/components/schemas/OtherSearchResult",
             "status.opportunity": "#/components/schemas/OtherSearchResult",
             "subscription_history": "#/components/schemas/OtherSearchResult",
+            "task.agent_handled_call": "#/components/schemas/OtherSearchResult",
             "task.answered_detached_call": "#/components/schemas/OtherSearchResult",
             "task.draft_email": "#/components/schemas/OtherSearchResult",
             "task.draft_sms": "#/components/schemas/OtherSearchResult",
@@ -57570,6 +57754,59 @@
           "enabled",
           "disabled",
           "blocked"
+        ]
+      },
+      "TaskAgentHandledCallSearchField": {
+        "title": "TaskAgentHandledCallSearchField",
+        "description": "A built-in field of `task.agent_handled_call` objects.",
+        "type": "object",
+        "properties": {
+          "field_name": {
+            "description": "Name of the field. See the [fields of each object type](https://developer.close.com/api/resources/advanced-filtering-fields).",
+            "$ref": "#/components/schemas/TaskAgentHandledCallSearchFieldName"
+          },
+          "object_type": {
+            "title": "Object Type",
+            "description": "The object type the field belongs to.",
+            "type": "string",
+            "enum": [
+              "task.agent_handled_call"
+            ],
+            "const": "task.agent_handled_call"
+          },
+          "type": {
+            "title": "Type",
+            "description": "Type of the field. Must be `regular_field`.",
+            "type": "string",
+            "const": "regular_field"
+          }
+        },
+        "required": [
+          "field_name",
+          "object_type",
+          "type"
+        ]
+      },
+      "TaskAgentHandledCallSearchFieldName": {
+        "title": "TaskAgentHandledCallSearchFieldName",
+        "description": "Built-in fields of `task.agent_handled_call` objects and their value types. The value type decides which conditions apply, see `FieldCondition`. For `... ID` fields, use a `reference` condition with that `reference_type`.\n\n- `assigned_to`: Assigned to (`user` ID)\n- `contact_id`: Contact (`contact` ID)\n- `created_by`: Created by (`user` ID)\n- `date`: Due date (datetime)\n- `date_created`: Date created (datetime)\n- `date_updated`: Date last updated (datetime)\n- `is_complete`: Complete (boolean)\n- `is_new`: Not archived (boolean)\n- `is_primary_lead_notification`: For the primary lead (boolean)\n- `lead_id`: Lead (`lead` ID)\n- `object_type`: Type of referenced object (fixed value)\n- `updated_by`: Last updated by (`user` ID)\n- `user_id`: `user` ID\n- `users`: `user` ID\n- `view`: Inbox view (one of `inbox`, `future`, `archive`)",
+        "type": "string",
+        "enum": [
+          "assigned_to",
+          "contact_id",
+          "created_by",
+          "date",
+          "date_created",
+          "date_updated",
+          "is_complete",
+          "is_new",
+          "is_primary_lead_notification",
+          "lead_id",
+          "object_type",
+          "updated_by",
+          "user_id",
+          "users",
+          "view"
         ]
       },
       "TaskAnsweredDetachedCallSearchField": {
@@ -58873,9 +59110,13 @@
           "opportunity_due",
           "answered_detached_call",
           "email_followup",
-          "opportunities_awaiting_action_notification"
+          "opportunities_awaiting_action_notification",
+          "agent_handled_call"
         ],
         "x-fern-enum": {
+          "agent_handled_call": {
+            "description": "A call to your Close number that a voice agent handled."
+          },
           "all": {
             "description": "Every type of task."
           },
@@ -60593,12 +60834,13 @@
         "properties": {
           "name": {
             "title": "Name",
+            "description": "New name of the Pipeline. Must be unique within your organization, ignoring case, and at most 200 characters long. Leave out or pass an empty string to keep the current name.",
             "type": "string",
             "default": ""
           },
           "statuses": {
             "title": "Statuses",
-            "description": "Opportunity Statuses of this Pipeline, in the desired order.",
+            "description": "Opportunity Statuses of this Pipeline, in the desired order. Any current statuses you don't include are kept and placed after the ones you list, in their existing order.",
             "default": null,
             "anyOf": [
               {

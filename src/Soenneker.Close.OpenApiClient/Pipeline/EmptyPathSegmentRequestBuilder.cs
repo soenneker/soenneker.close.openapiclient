@@ -34,7 +34,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
         {
         }
         /// <summary>
-        /// List Pipelines for your organization
+        /// List every Pipeline in your organization, oldest first, with its Opportunity Statuses in the order shown in Close. The list isn&apos;t paginated, so every Pipeline is returned in one response and `has_more` is always false.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.PipelinesList200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.PipelinesList200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.PipelinesList200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a Pipeline
+        /// Create a Pipeline. You can also create its Opportunity Statuses in the same request by passing `statuses`. Each new status has a `type` of `active` unless you set one.Returns 400 if the name is blank or already used, if two statuses share a label, or if you pass more than 250 statuses. Returns 402 if your plan doesn&apos;t allow more Pipelines. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Pipeline"/></returns>
         /// <param name="body">The request body</param>
@@ -73,6 +73,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.ErrorMessage">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.ErrorMessage">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.ForbiddenResponseError">When receiving a 403 status code</exception>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -90,6 +91,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
             {
                 { "400", global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Close.OpenApiClient.Models.ErrorMessage.CreateFromDiscriminatorValue },
+                { "402", global::Soenneker.Close.OpenApiClient.Models.ErrorMessage.CreateFromDiscriminatorValue },
                 { "403", global::Soenneker.Close.OpenApiClient.Models.ForbiddenResponseError.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Close.OpenApiClient.Models.RateLimitError.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -98,7 +100,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.Pipeline>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.Pipeline.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List Pipelines for your organization
+        /// List every Pipeline in your organization, oldest first, with its Opportunity Statuses in the order shown in Close. The list isn&apos;t paginated, so every Pipeline is returned in one response and `has_more` is always false.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -117,7 +119,7 @@ namespace Soenneker.Close.OpenApiClient.Pipeline
             return requestInfo;
         }
         /// <summary>
-        /// Create a Pipeline
+        /// Create a Pipeline. You can also create its Opportunity Statuses in the same request by passing `statuses`. Each new status has a `type` of `active` unless you set one.Returns 400 if the name is blank or already used, if two statuses share a label, or if you pass more than 250 statuses. Returns 402 if your plan doesn&apos;t allow more Pipelines. Requires the Manage Customizations permission, otherwise returns 403.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
