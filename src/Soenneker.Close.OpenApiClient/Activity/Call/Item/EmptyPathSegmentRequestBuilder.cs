@@ -100,10 +100,10 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.CallActivity>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.CallActivity.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Most commonly used to update `note_html` or `outcome_id`. Some fields (`status`, `duration`, `direction`) cannot be updated for internal calls made through Close&apos;s VoIP system.**`note_html` and `note`**: setting one overwrites the other. If both are provided, `note_html` takes precedence. `note_html` supports rich-text HTML; `note` is plaintext only.**Deleting recordings**: for internal calls, setting `recording_url`, `voicemail_url`, or `recording_transcript` to `null` permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the `delete_own_activities` permission for your own calls, or `manage_others_activities` for other users&apos; calls and calls not assigned to a user. Without the required permission, the request fails with a `400` error. Any other new value for `recording_url` or `voicemail_url` also fails with a `400` error.
+        /// Update a call activity, most commonly its `note_html` or `outcome_id`. Only the fields you send change.`direction`, `source`, `created_by` and `date_created` can&apos;t be changed after the call is created, and a call&apos;s user can only be set if it has none. For calls made through Close, `status` and `duration` can&apos;t be set. Once a call&apos;s `status` is anything other than `created` or `in-progress`, it can&apos;t change.**`note_html` and `note`**: setting one overwrites the other. If both are provided, `note_html` takes precedence. `note_html` supports rich-text HTML; `note` is plaintext only.**Deleting recordings**: for internal calls, setting `recording_url`, `voicemail_url`, or `recording_transcript` to `null` permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the `delete_own_activities` permission for your own calls, or `manage_others_activities` for other users&apos; calls and calls not assigned to a user. Without the required permission, the request fails with a `400` error. Any other new value for `recording_url` or `voicemail_url` also fails with a `400` error.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.CallActivity"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to a call. Fields you leave out keep their value.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -113,11 +113,11 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call.Item
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity?> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity?> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity> PutAsync(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -173,18 +173,18 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call.Item
             return requestInfo;
         }
         /// <summary>
-        /// Most commonly used to update `note_html` or `outcome_id`. Some fields (`status`, `duration`, `direction`) cannot be updated for internal calls made through Close&apos;s VoIP system.**`note_html` and `note`**: setting one overwrites the other. If both are provided, `note_html` takes precedence. `note_html` supports rich-text HTML; `note` is plaintext only.**Deleting recordings**: for internal calls, setting `recording_url`, `voicemail_url`, or `recording_transcript` to `null` permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the `delete_own_activities` permission for your own calls, or `manage_others_activities` for other users&apos; calls and calls not assigned to a user. Without the required permission, the request fails with a `400` error. Any other new value for `recording_url` or `voicemail_url` also fails with a `400` error.
+        /// Update a call activity, most commonly its `note_html` or `outcome_id`. Only the fields you send change.`direction`, `source`, `created_by` and `date_created` can&apos;t be changed after the call is created, and a call&apos;s user can only be set if it has none. For calls made through Close, `status` and `duration` can&apos;t be set. Once a call&apos;s `status` is anything other than `created` or `in-progress`, it can&apos;t change.**`note_html` and `note`**: setting one overwrites the other. If both are provided, `note_html` takes precedence. `note_html` supports rich-text HTML; `note` is plaintext only.**Deleting recordings**: for internal calls, setting `recording_url`, `voicemail_url`, or `recording_transcript` to `null` permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the `delete_own_activities` permission for your own calls, or `manage_others_activities` for other users&apos; calls and calls not assigned to a user. Without the required permission, the request fails with a `400` error. Any other new value for `recording_url` or `voicemail_url` also fails with a `400` error.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to a call. Fields you leave out keep their value.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPutRequestInformation(global::Soenneker.Close.OpenApiClient.Models.UpdateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.Item.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPutQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -208,6 +208,23 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call.Item
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EmptyPathSegmentRequestBuilderGetQueryParameters 
+        {
+            /// <summary>Comma-separated list of fields to include in the response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("_fields")]
+            public string? Fields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("_fields")]
+            public string Fields { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Update a call activity, most commonly its `note_html` or `outcome_id`. Only the fields you send change.`direction`, `source`, `created_by` and `date_created` can&apos;t be changed after the call is created, and a call&apos;s user can only be set if it has none. For calls made through Close, `status` and `duration` can&apos;t be set. Once a call&apos;s `status` is anything other than `created` or `in-progress`, it can&apos;t change.**`note_html` and `note`**: setting one overwrites the other. If both are provided, `note_html` takes precedence. `note_html` supports rich-text HTML; `note` is plaintext only.**Deleting recordings**: for internal calls, setting `recording_url`, `voicemail_url`, or `recording_transcript` to `null` permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the `delete_own_activities` permission for your own calls, or `manage_others_activities` for other users&apos; calls and calls not assigned to a user. Without the required permission, the request fails with a `400` error. Any other new value for `recording_url` or `voicemail_url` also fails with a `400` error.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmptyPathSegmentRequestBuilderPutQueryParameters 
         {
             /// <summary>Comma-separated list of fields to include in the response.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

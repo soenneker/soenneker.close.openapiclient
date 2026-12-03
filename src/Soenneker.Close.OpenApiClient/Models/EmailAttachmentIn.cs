@@ -9,7 +9,7 @@ namespace Soenneker.Close.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class CreateEmailActivityAttachmentsItem : IAdditionalDataHolder, IParsable
+    public partial class EmailAttachmentIn : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -63,7 +63,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string Filename { get => _explicitNullValueFilename; set { _explicitNullValueFilename = value; AdditionalData?.Remove("filename"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filename"); else _explicitNullProperties?.Remove("filename"); } }
         private string _explicitNullValueFilename = default!;
 #endif
-        /// <summary>Whether the file is only shown inside the HTML body (e.g. a signature logo) instead of as a standalone attachment.</summary>
+        /// <summary>Whether the file is only shown inside the HTML body (e.g. a signature logo) instead of as a standalone attachment. `null` means `false`.</summary>
         public bool? InlineOnly { get => _explicitNullValueInlineOnly; set { _explicitNullValueInlineOnly = value; AdditionalData?.Remove("inline_only"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inline_only"); else _explicitNullProperties?.Remove("inline_only"); } }
         private bool? _explicitNullValueInlineOnly = default!;
         /// <summary>Size of the file in bytes.</summary>
@@ -80,21 +80,22 @@ namespace Soenneker.Close.OpenApiClient.Models
         private string _explicitNullValueUrl = default!;
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn"/> and sets the default values.
         /// </summary>
-        public CreateEmailActivityAttachmentsItem()
+        public EmailAttachmentIn()
         {
             AdditionalData = new Dictionary<string, object>();
+            InlineOnly = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

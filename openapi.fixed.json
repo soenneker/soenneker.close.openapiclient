@@ -626,24 +626,44 @@
           "activities.calls"
         ],
         "summary": "Log an external Call activity",
-        "description": "Use this endpoint to log calls made outside of the Close built-in VoIP system.\n\n*status*: defaults to \u0060completed\u0060\n\n*direction* (optional): \u0060outbound\u0060 or \u0060inbound\u0060\n\n*recording_url*: you can post a URL pointing to the MP3 recording of your call. For security reasons, we require the URL to be secure (i.e. starting with https://)\n\n*voicemail_url*: you can post a secure URL (starting with https://) that points to the voicemail that the caller left. The call must have \u0060direction\u0060 set to \u0060inbound\u0060.",
+        "description": "Log a call that happened outside of Close\u0027s built-in calling, for example in another phone system. The call\u0027s \u0060source\u0060 is \u0060External\u0060, its \u0060direction\u0060 defaults to \u0060outbound\u0060, and its \u0060status\u0060 defaults to \u0060completed\u0060.\n\nA logged call needs a lead. If you omit both \u0060lead_id\u0060 and \u0060contact_id\u0060, Close looks up the contact that has the \u0060phone\u0060 number and uses that contact and its lead. If no contact matches, the request fails with a 400.\n\n\u0060duration\u0060 must be 0 unless \u0060status\u0060 is \u0060completed\u0060. To attach a recording, set \u0060recording_url\u0060 to an HTTPS URL. To attach a voicemail, set \u0060voicemail_url\u0060 to an HTTPS URL on an inbound, completed call with a \u0060duration\u0060 of 0.\n\n\u0060outcome_id\u0060 must be an existing outcome that applies to calls, and your plan must include outcomes. \u0060playbook_id\u0060 must be an existing playbook. If you send both, the outcome must be one that the playbook allows. Set custom fields with \u0060custom.{custom_field_id}\u0060 keys.",
         "operationId": "ActivitiesCallsCreate",
+        "parameters": [
+          {
+            "description": "Comma-separated list of fields to include in the response.",
+            "$ref": "#/components/parameters/FieldsParam"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateCallActivity"
               },
-              "example": {
-                "contact_id": "cont_bulY73zoaAwTCLdjHrKzGkzZ942OwtEelJR7kNku9RK",
-                "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                "direction": "outbound",
-                "duration": 153,
-                "lead_id": "lead_fioU1Nk5LC0H0iei9XBGHW2CFZU0yeP2zZCJQP9pC4m",
-                "note_html": "\u003Cbody\u003E\u003Cp\u003Ecall notes go here\u003C/p\u003E\u003C/body\u003E",
-                "phone": "\u002B16505551234",
-                "status": "completed",
-                "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+              "examples": {
+                "default": {
+                  "value": {
+                    "contact_id": "cont_bulY73zoaAwTCLdjHrKzGkzZ942OwtEelJR7kNku9RK",
+                    "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                    "direction": "outbound",
+                    "duration": 153,
+                    "lead_id": "lead_fioU1Nk5LC0H0iei9XBGHW2CFZU0yeP2zZCJQP9pC4m",
+                    "note_html": "\u003Cbody\u003E\u003Cp\u003Ecall notes go here\u003C/p\u003E\u003C/body\u003E",
+                    "phone": "\u002B16505551234",
+                    "status": "completed",
+                    "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA"
+                  }
+                },
+                "lead_from_phone_with_custom_field": {
+                  "value": {
+                    "custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c": "Referral",
+                    "direction": "inbound",
+                    "duration": 95,
+                    "note": "Asked for a quote for 20 seats.",
+                    "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                    "phone": "\u002B16503334444"
+                  }
+                }
               }
             }
           },
@@ -657,70 +677,139 @@
                 "schema": {
                   "$ref": "#/components/schemas/CallActivity"
                 },
-                "example": {
-                  "_type": "Call",
-                  "activity_at": "2013-02-01T00:51:33\u002B00:00",
-                  "agent_config_id": null,
-                  "call_method": "external",
-                  "caller_id_reason": null,
-                  "contact_id": "cont_bulY73zoaAwTCLdjHrKzGkzZ942OwtEelJR7kNku9RK",
-                  "conversation_type_id": null,
-                  "conversation_type_reason": null,
-                  "cost": null,
-                  "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "created_by_agent_id": null,
-                  "created_by_name": "Stefan W\u00F3jcik",
-                  "date_answered": null,
-                  "date_created": "2014-05-22T17:39:04.509000\u002B00:00",
-                  "date_updated": "2014-05-22T17:39:04.509000\u002B00:00",
-                  "dialer_id": null,
-                  "dialer_saved_search_id": null,
-                  "direction": "outbound",
-                  "disposition": "answered",
-                  "duration": 153,
-                  "forwarded_to": null,
-                  "has_recording": false,
-                  "id": "acti_wJGiBIXXBCpBAQacZ7axeOhgTS7TWxyU7ml4WqAswOb",
-                  "is_forwarded": false,
-                  "is_joinable": false,
-                  "is_to_group_number": false,
-                  "lead_id": "lead_fioU1Nk5LC0H0iei9XBGHW2CFZU0yeP2zZCJQP9pC4m",
-                  "local_country_iso": "US",
-                  "local_phone": null,
-                  "local_phone_formatted": null,
-                  "note": "call notes go here",
-                  "note_date_updated": null,
-                  "note_html": "\u003Cbody\u003E\u003Cp\u003Ecall notes go here\u003C/p\u003E\u003C/body\u003E",
-                  "note_mentions": [],
-                  "notetaker_id": null,
-                  "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                  "outcome_autofill_confidence": null,
-                  "outcome_autofill_reasoning": null,
-                  "outcome_id": null,
-                  "outcome_reason": null,
-                  "parent_meeting_id": null,
-                  "phone": "\u002B16505551234",
-                  "playbook_id": null,
-                  "playbook_reason": null,
-                  "recording_duration": null,
-                  "recording_expires_at": null,
-                  "recording_history": [],
-                  "recording_url": null,
-                  "remote_country_iso": "US",
-                  "remote_phone": "\u002B16505551234",
-                  "remote_phone_formatted": "\u002B1 650-555-1234",
-                  "source": "External",
-                  "status": "completed",
-                  "transferred_from": null,
-                  "transferred_to": null,
-                  "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "updated_by_agent_id": null,
-                  "updated_by_name": "Phil Freo",
-                  "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "user_name": "Stefan W\u00F3jcik",
-                  "users": [],
-                  "voicemail_duration": 0,
-                  "voicemail_url": null
+                "examples": {
+                  "default": {
+                    "value": {
+                      "_type": "Call",
+                      "activity_at": "2013-02-01T00:51:33\u002B00:00",
+                      "agent_config_id": null,
+                      "call_method": "external",
+                      "caller_id_reason": null,
+                      "contact_id": "cont_bulY73zoaAwTCLdjHrKzGkzZ942OwtEelJR7kNku9RK",
+                      "conversation_type_id": null,
+                      "conversation_type_reason": null,
+                      "cost": null,
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "created_by_name": "Stefan W\u00F3jcik",
+                      "date_answered": null,
+                      "date_created": "2014-05-22T17:39:04.509000\u002B00:00",
+                      "date_updated": "2014-05-22T17:39:04.509000\u002B00:00",
+                      "dialer_id": null,
+                      "dialer_saved_search_id": null,
+                      "direction": "outbound",
+                      "disposition": "answered",
+                      "duration": 153,
+                      "forwarded_to": null,
+                      "has_recording": false,
+                      "id": "acti_wJGiBIXXBCpBAQacZ7axeOhgTS7TWxyU7ml4WqAswOb",
+                      "is_forwarded": false,
+                      "is_joinable": false,
+                      "is_to_group_number": false,
+                      "lead_id": "lead_fioU1Nk5LC0H0iei9XBGHW2CFZU0yeP2zZCJQP9pC4m",
+                      "local_country_iso": "US",
+                      "local_phone": null,
+                      "local_phone_formatted": null,
+                      "note": "call notes go here",
+                      "note_date_updated": null,
+                      "note_html": "\u003Cbody\u003E\u003Cp\u003Ecall notes go here\u003C/p\u003E\u003C/body\u003E",
+                      "note_mentions": [],
+                      "notetaker_id": null,
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "outcome_autofill_confidence": null,
+                      "outcome_autofill_reasoning": null,
+                      "outcome_id": null,
+                      "outcome_reason": null,
+                      "parent_meeting_id": null,
+                      "phone": "\u002B16505551234",
+                      "playbook_id": null,
+                      "playbook_reason": null,
+                      "recording_duration": null,
+                      "recording_expires_at": null,
+                      "recording_history": [],
+                      "recording_url": null,
+                      "remote_country_iso": "US",
+                      "remote_phone": "\u002B16505551234",
+                      "remote_phone_formatted": "\u002B1 650-555-1234",
+                      "source": "External",
+                      "status": "completed",
+                      "transferred_from": null,
+                      "transferred_to": null,
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "updated_by_name": "Phil Freo",
+                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "user_name": "Stefan W\u00F3jcik",
+                      "users": [],
+                      "voicemail_duration": 0,
+                      "voicemail_url": null
+                    }
+                  },
+                  "lead_from_phone_with_custom_field": {
+                    "value": {
+                      "_type": "Call",
+                      "activity_at": "2013-02-01T00:51:33\u002B00:00",
+                      "agent_config_id": null,
+                      "call_method": "external",
+                      "caller_id_reason": null,
+                      "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                      "conversation_type_id": null,
+                      "conversation_type_reason": null,
+                      "cost": null,
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c": "Referral",
+                      "date_answered": null,
+                      "date_created": "2013-02-20T06:34:33.637000\u002B00:00",
+                      "date_updated": "2013-02-20T06:34:35.656000\u002B00:00",
+                      "dialer_id": null,
+                      "dialer_saved_search_id": null,
+                      "direction": "inbound",
+                      "disposition": "answered",
+                      "duration": 95,
+                      "forwarded_to": null,
+                      "has_recording": false,
+                      "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                      "is_forwarded": false,
+                      "is_joinable": false,
+                      "is_to_group_number": false,
+                      "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                      "local_country_iso": "US",
+                      "local_phone": null,
+                      "local_phone_formatted": null,
+                      "note": "Asked for a quote for 20 seats.",
+                      "note_date_updated": null,
+                      "note_html": "\u003Cbody\u003E\u003Cp\u003EAsked for a quote for 20 seats.\u003C/p\u003E\u003C/body\u003E",
+                      "note_mentions": [],
+                      "notetaker_id": null,
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "outcome_autofill_confidence": null,
+                      "outcome_autofill_reasoning": null,
+                      "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                      "outcome_reason": "user-selected",
+                      "parent_meeting_id": null,
+                      "phone": "\u002B16503334444",
+                      "playbook_id": null,
+                      "playbook_reason": null,
+                      "recording_duration": null,
+                      "recording_expires_at": null,
+                      "recording_history": [],
+                      "recording_url": null,
+                      "remote_country_iso": "US",
+                      "remote_phone": "\u002B16503334444",
+                      "remote_phone_formatted": "\u002B1 650-333-4444",
+                      "source": "External",
+                      "status": "completed",
+                      "transferred_from": null,
+                      "transferred_to": null,
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "users": [],
+                      "voicemail_duration": 0,
+                      "voicemail_url": null
+                    }
+                  }
                 }
               }
             }
@@ -896,7 +985,7 @@
           "activities.calls"
         ],
         "summary": "Update a Call activity",
-        "description": "Most commonly used to update \u0060note_html\u0060 or \u0060outcome_id\u0060. Some fields (\u0060status\u0060, \u0060duration\u0060, \u0060direction\u0060) cannot be updated for internal calls made through Close\u0027s VoIP system.\n\n**\u0060note_html\u0060 and \u0060note\u0060**: setting one overwrites the other. If both are provided, \u0060note_html\u0060 takes precedence. \u0060note_html\u0060 supports rich-text HTML; \u0060note\u0060 is plaintext only.\n\n**Deleting recordings**: for internal calls, setting \u0060recording_url\u0060, \u0060voicemail_url\u0060, or \u0060recording_transcript\u0060 to \u0060null\u0060 permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the \u0060delete_own_activities\u0060 permission for your own calls, or \u0060manage_others_activities\u0060 for other users\u0027 calls and calls not assigned to a user. Without the required permission, the request fails with a \u0060400\u0060 error. Any other new value for \u0060recording_url\u0060 or \u0060voicemail_url\u0060 also fails with a \u0060400\u0060 error.",
+        "description": "Update a call activity, most commonly its \u0060note_html\u0060 or \u0060outcome_id\u0060. Only the fields you send change.\n\n\u0060direction\u0060, \u0060source\u0060, \u0060created_by\u0060 and \u0060date_created\u0060 can\u0027t be changed after the call is created, and a call\u0027s user can only be set if it has none. For calls made through Close, \u0060status\u0060 and \u0060duration\u0060 can\u0027t be set. Once a call\u0027s \u0060status\u0060 is anything other than \u0060created\u0060 or \u0060in-progress\u0060, it can\u0027t change.\n\n**\u0060note_html\u0060 and \u0060note\u0060**: setting one overwrites the other. If both are provided, \u0060note_html\u0060 takes precedence. \u0060note_html\u0060 supports rich-text HTML; \u0060note\u0060 is plaintext only.\n\n**Deleting recordings**: for internal calls, setting \u0060recording_url\u0060, \u0060voicemail_url\u0060, or \u0060recording_transcript\u0060 to \u0060null\u0060 permanently deletes the corresponding recording, voicemail, or transcript. A delete requires the \u0060delete_own_activities\u0060 permission for your own calls, or \u0060manage_others_activities\u0060 for other users\u0027 calls and calls not assigned to a user. Without the required permission, the request fails with a \u0060400\u0060 error. Any other new value for \u0060recording_url\u0060 or \u0060voicemail_url\u0060 also fails with a \u0060400\u0060 error.",
         "operationId": "ActivitiesCallsUpdate",
         "parameters": [
           {
@@ -906,6 +995,10 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Comma-separated list of fields to include in the response.",
+            "$ref": "#/components/parameters/FieldsParam"
           }
         ],
         "requestBody": {
@@ -914,9 +1007,18 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCallActivity"
               },
-              "example": {
-                "note_html": "\u003Cbody\u003E\u003Cp\u003EThis is some new call note.\u003C/p\u003E\u003C/body\u003E",
-                "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw"
+              "examples": {
+                "default": {
+                  "value": {
+                    "note_html": "\u003Cbody\u003E\u003Cp\u003EThis is some new call note.\u003C/p\u003E\u003C/body\u003E",
+                    "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw"
+                  }
+                },
+                "delete_transcript": {
+                  "value": {
+                    "recording_transcript": null
+                  }
+                }
               }
             }
           },
@@ -930,72 +1032,145 @@
                 "schema": {
                   "$ref": "#/components/schemas/CallActivity"
                 },
-                "example": {
-                  "_type": "Call",
-                  "activity_at": "2013-02-01T00:51:33\u002B00:00",
-                  "agent_config_id": null,
-                  "call_method": "regular",
-                  "caller_id_reason": null,
-                  "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
-                  "conversation_type_id": null,
-                  "conversation_type_reason": null,
-                  "cost": "2",
-                  "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "created_by_agent_id": null,
-                  "date_answered": "2013-02-01T00:51:23\u002B00:00",
-                  "date_created": "2013-02-20T06:34:33.637000\u002B00:00",
-                  "date_updated": "2013-02-20T06:34:35.656000\u002B00:00",
-                  "dialer_id": null,
-                  "dialer_saved_search_id": null,
-                  "direction": "outbound",
-                  "disposition": "answered",
-                  "duration": 10,
-                  "forwarded_to": null,
-                  "has_recording": true,
-                  "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
-                  "is_forwarded": false,
-                  "is_joinable": false,
-                  "is_to_group_number": false,
-                  "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
-                  "local_country_iso": "US",
-                  "local_phone": "\u002B16505556666",
-                  "local_phone_formatted": "\u002B1 650-555-6666",
-                  "note": "This is some new call note.",
-                  "note_date_updated": null,
-                  "note_html": "\u003Cbody\u003E\u003Cp\u003EThis is some new call note.\u003C/p\u003E\u003C/body\u003E",
-                  "note_mentions": [],
-                  "notetaker_id": null,
-                  "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                  "outcome_autofill_confidence": null,
-                  "outcome_autofill_reasoning": null,
-                  "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
-                  "outcome_reason": "user-selected",
-                  "parent_meeting_id": null,
-                  "phone": "\u002B16503334444",
-                  "playbook_id": null,
-                  "playbook_reason": null,
-                  "recording_duration": 9.4,
-                  "recording_expires_at": null,
-                  "recording_history": [
-                    {
-                      "action": "auto-started",
-                      "timestamp": "2013-02-01T00:51:24\u002B00:00"
+                "examples": {
+                  "default": {
+                    "value": {
+                      "_type": "Call",
+                      "activity_at": "2013-02-01T00:51:33\u002B00:00",
+                      "agent_config_id": null,
+                      "call_method": "regular",
+                      "caller_id_reason": null,
+                      "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                      "conversation_type_id": null,
+                      "conversation_type_reason": null,
+                      "cost": "2",
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "date_answered": "2013-02-01T00:51:23\u002B00:00",
+                      "date_created": "2013-02-20T06:34:33.637000\u002B00:00",
+                      "date_updated": "2013-02-20T06:34:35.656000\u002B00:00",
+                      "dialer_id": null,
+                      "dialer_saved_search_id": null,
+                      "direction": "outbound",
+                      "disposition": "answered",
+                      "duration": 10,
+                      "forwarded_to": null,
+                      "has_recording": true,
+                      "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                      "is_forwarded": false,
+                      "is_joinable": false,
+                      "is_to_group_number": false,
+                      "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                      "local_country_iso": "US",
+                      "local_phone": "\u002B16505556666",
+                      "local_phone_formatted": "\u002B1 650-555-6666",
+                      "note": "This is some new call note.",
+                      "note_date_updated": null,
+                      "note_html": "\u003Cbody\u003E\u003Cp\u003EThis is some new call note.\u003C/p\u003E\u003C/body\u003E",
+                      "note_mentions": [],
+                      "notetaker_id": null,
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "outcome_autofill_confidence": null,
+                      "outcome_autofill_reasoning": null,
+                      "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                      "outcome_reason": "user-selected",
+                      "parent_meeting_id": null,
+                      "phone": "\u002B16503334444",
+                      "playbook_id": null,
+                      "playbook_reason": null,
+                      "recording_duration": 9.4,
+                      "recording_expires_at": null,
+                      "recording_history": [
+                        {
+                          "action": "auto-started",
+                          "timestamp": "2013-02-01T00:51:24\u002B00:00"
+                        }
+                      ],
+                      "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
+                      "remote_country_iso": "US",
+                      "remote_phone": "\u002B16503334444",
+                      "remote_phone_formatted": "\u002B1 650-333-4444",
+                      "source": "Close.io",
+                      "status": "completed",
+                      "transferred_from": null,
+                      "transferred_to": null,
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "users": [],
+                      "voicemail_duration": 0,
+                      "voicemail_url": null
                     }
-                  ],
-                  "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
-                  "remote_country_iso": "US",
-                  "remote_phone": "\u002B16503334444",
-                  "remote_phone_formatted": "\u002B1 650-333-4444",
-                  "source": "Close.io",
-                  "status": "completed",
-                  "transferred_from": null,
-                  "transferred_to": null,
-                  "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "updated_by_agent_id": null,
-                  "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                  "users": [],
-                  "voicemail_duration": 0,
-                  "voicemail_url": null
+                  },
+                  "delete_transcript": {
+                    "value": {
+                      "_type": "Call",
+                      "activity_at": "2013-02-01T00:51:33\u002B00:00",
+                      "agent_config_id": null,
+                      "call_method": "regular",
+                      "caller_id_reason": null,
+                      "contact_id": "cont_q4xYmlGhA3060dEl0NDJuHRxPMuVjqLn30AFSzh1fRk",
+                      "conversation_type_id": null,
+                      "conversation_type_reason": null,
+                      "cost": "2",
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "date_answered": "2013-02-01T00:51:23\u002B00:00",
+                      "date_created": "2013-02-20T06:34:33.637000\u002B00:00",
+                      "date_updated": "2013-02-20T06:34:35.656000\u002B00:00",
+                      "dialer_id": null,
+                      "dialer_saved_search_id": null,
+                      "direction": "outbound",
+                      "disposition": "answered",
+                      "duration": 10,
+                      "forwarded_to": null,
+                      "has_recording": true,
+                      "id": "acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR",
+                      "is_forwarded": false,
+                      "is_joinable": false,
+                      "is_to_group_number": false,
+                      "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                      "local_country_iso": "US",
+                      "local_phone": "\u002B16505556666",
+                      "local_phone_formatted": "\u002B1 650-555-6666",
+                      "note": "",
+                      "note_date_updated": null,
+                      "note_html": "\u003Cbody\u003E\u003Cp\u003E\u003C/p\u003E\u003C/body\u003E",
+                      "note_mentions": [],
+                      "notetaker_id": null,
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "outcome_autofill_confidence": null,
+                      "outcome_autofill_reasoning": null,
+                      "outcome_id": "outcome_031uY9IKV1JxfNKM9n2qCw",
+                      "outcome_reason": "user-selected",
+                      "parent_meeting_id": null,
+                      "phone": "\u002B16503334444",
+                      "playbook_id": null,
+                      "playbook_reason": null,
+                      "recording_duration": 9.4,
+                      "recording_expires_at": null,
+                      "recording_history": [
+                        {
+                          "action": "auto-started",
+                          "timestamp": "2013-02-01T00:51:24\u002B00:00"
+                        }
+                      ],
+                      "recording_url": "https://api.close.com/call/acti_Ay0QqN91HKAHVQUesISYV8QlhDobGfWb1Ui3TE75pJR/recording/",
+                      "remote_country_iso": "US",
+                      "remote_phone": "\u002B16503334444",
+                      "remote_phone_formatted": "\u002B1 650-333-4444",
+                      "source": "Close.io",
+                      "status": "completed",
+                      "transferred_from": null,
+                      "transferred_to": null,
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "users": [],
+                      "voicemail_duration": 0,
+                      "voicemail_url": null
+                    }
+                  }
                 }
               }
             }
@@ -42585,99 +42760,137 @@
             "description": "Value of the custom field with ID \u0060custom_field_id\u0060, keyed as \u0060custom.{custom_field_id}\u0060 (e.g. \u0060custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\u0060). The shape depends on the field\u0027s type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. Set the value to null to clear the field. For fields that accept multiple values, append \u0060.add\u0060 or \u0060.remove\u0060 to the key (e.g. \u0060custom.{custom_field_id}.add\u0060) to add or remove a single value."
           }
         },
+        "title": "CreateCallActivity",
         "type": "object",
         "properties": {
           "activity_at": {
+            "title": "Activity At",
             "type": [
               "null",
               "string"
             ],
-            "format": "date-time"
+            "description": "When the call happened. Defaults to \u0060date_created\u0060, and \u0060null\u0060 also sets it to \u0060date_created\u0060.",
+            "format": "date-time",
+            "default": null
           },
           "contact_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "conversation_type_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "created_by": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "date_created": {
+            "title": "Contact ID",
             "type": [
               "null",
               "string"
             ],
-            "format": "date-time"
+            "description": "ID of the lead\u0027s contact the call is with. On create, if you omit both \u0060lead_id\u0060 and \u0060contact_id\u0060, Close fills it in from \u0060phone\u0060. \u0060null\u0060 removes the contact.",
+            "default": null
+          },
+          "conversation_type_id": {
+            "title": "Conversation Type ID",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Deprecated. Use \u0060playbook_id\u0060 instead. Send only one of the two.",
+            "default": null,
+            "deprecated": true
+          },
+          "created_by": {
+            "title": "Created By",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ID of the user to record as the creator of the call. Defaults to you, also when \u0060null\u0060.",
+            "default": null
+          },
+          "date_created": {
+            "title": "Date Created",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "When the call was created, for importing older calls. Defaults to now, also when \u0060null\u0060. Can\u0027t be changed later.",
+            "format": "date-time",
+            "default": null
           },
           "direction": {
             "$ref": "#/components/schemas/CreateCallActivityDirection"
           },
           "duration": {
+            "title": "Duration",
             "maximum": 604800,
             "type": [
               "null",
               "integer"
-            ]
+            ],
+            "description": "Length of the call, in seconds, up to 7 days. Must be 0 unless \u0060status\u0060 is \u0060completed\u0060, and 0 for a voicemail. Can\u0027t be set on a call made through Close. \u0060null\u0060 sets it to 0.",
+            "default": null
           },
           "lead_id": {
+            "title": "Lead ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "ID of the lead the call belongs to. On create, if you omit both \u0060lead_id\u0060 and \u0060contact_id\u0060, Close looks up the contact that has the \u0060phone\u0060 number and uses its lead. A call that you log through the API needs a lead, so \u0060null\u0060 fails unless it\u0027s a new call whose \u0060phone\u0060 matches a contact. A call can\u0027t be detached from its lead.",
+            "default": null
           },
           "note": {
+            "title": "Note",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Plain-text note on the call. Setting it also replaces \u0060note_html\u0060 with the same text. If you send both, \u0060note_html\u0060 wins. \u0060null\u0060 works like an empty string.",
+            "default": null
           },
           "note_html": {
+            "title": "Note HTML",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Rich-text note on the call, as HTML that starts with \u0060\u003Cbody\u003E\u0060 and ends with \u0060\u003C/body\u003E\u0060. Setting it also replaces \u0060note\u0060 with its plain text. \u0060null\u0060 works like an empty string.",
+            "default": null
           },
           "organization_id": {
-            "type": [
-              "null",
-              "string"
-            ]
+            "title": "Organization ID",
+            "type": "string",
+            "description": "ID of your organization. Defaults to the organization of your API key or OAuth token. Don\u0027t send \u0060null\u0060."
           },
           "outcome_id": {
+            "title": "Outcome ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "ID of the call\u0027s outcome, prefixed with \u0060outcome_\u0060. Must be an existing outcome. \u0060null\u0060 removes the outcome.",
+            "default": null
           },
           "phone": {
+            "title": "Phone",
             "type": [
               "null",
               "string"
             ],
-            "description": "Phone number in E.164 format"
+            "description": "Phone number of the other party, in E.164 format. \u0060null\u0060 removes it, except on an outbound call made through Close, which needs one.",
+            "default": null
           },
           "playbook_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "recording_url": {
+            "title": "Playbook ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "HTTPS URL of the recording of a call that you log through the API. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the recording.",
+            "description": "ID of the call\u0027s playbook, prefixed with \u0060convtyp_\u0060. Must be an existing playbook. \u0060null\u0060 removes the playbook.",
+            "default": null
+          },
+          "recording_url": {
+            "title": "Recording URL",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "HTTPS URL of the recording of a call that you log through the API, and \u0060null\u0060 removes it. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the recording.",
+            "default": null,
             "x-client-original-format": "uri"
           },
           "source": {
@@ -42687,20 +42900,26 @@
             "$ref": "#/components/schemas/CreateCallActivityStatus"
           },
           "user_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "voicemail_url": {
+            "title": "User ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "HTTPS URL of the voicemail that the caller left, for a call that you log through the API. The call must be inbound and completed, with a \u0060duration\u0060 of 0. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the voicemail.",
+            "description": "ID of the user who made or took the call. On create, it defaults to you, also when \u0060null\u0060. Setting another user requires the Manage Organization permission and is otherwise ignored. Once a call has a user, the user can\u0027t be changed, so \u0060null\u0060 fails.",
+            "default": null
+          },
+          "voicemail_url": {
+            "title": "Voicemail URL",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "HTTPS URL of the voicemail that the caller left, for a call that you log through the API. The call must be inbound and completed, with a \u0060duration\u0060 of 0, and \u0060null\u0060 removes it. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the voicemail.",
+            "default": null,
             "x-client-original-format": "uri"
           }
-        }
+        },
+        "description": "Data of a new call activity."
       },
       "CreateComment": {
         "title": "CreateComment",
@@ -42877,6 +43096,7 @@
         }
       },
       "CreateEmailActivity": {
+        "title": "CreateEmailActivity",
         "required": [
           "lead_id",
           "status"
@@ -42884,25 +43104,23 @@
         "type": "object",
         "properties": {
           "activity_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the email happened. Defaults to \u0060date_created\u0060, and is set to the send time when Close sends the email.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityActivityAt"
           },
           "attachments": {
+            "title": "Attachments",
             "maxItems": 1000,
             "type": [
               "null",
               "array"
             ],
             "items": {
-              "$ref": "#/components/schemas/CreateEmailActivityAttachmentsItem"
+              "$ref": "#/components/schemas/EmailAttachmentIn"
             },
-            "description": "Files to attach. Upload each file with the Files API first, then pass its \u0060download.url\u0060 as \u0060url\u0060."
+            "description": "Files to attach. Upload each file with the Files API first, then pass its \u0060download.url\u0060 as \u0060url\u0060.",
+            "default": null
           },
           "bcc": {
+            "title": "Bcc",
             "maxItems": 500,
             "type": [
               "null",
@@ -42910,27 +43128,38 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
-            "description": "Email addresses of the \u0060Bcc\u0060 recipients."
+            "description": "Email addresses of the \u0060Bcc\u0060 recipients.",
+            "default": [
+              null
+            ]
           },
           "body_html": {
+            "title": "Body HTML",
             "maxLength": 1048576,
             "type": [
               "null",
               "string"
             ],
-            "description": "HTML body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other."
+            "description": "HTML body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other.",
+            "default": null
           },
           "body_text": {
+            "title": "Body Text",
             "maxLength": 1048576,
             "type": [
               "null",
               "string"
             ],
-            "description": "Plain-text body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other."
+            "description": "Plain-text body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other.",
+            "default": null
           },
           "cc": {
+            "title": "Cc",
             "maxItems": 500,
             "type": [
               "null",
@@ -42938,135 +43167,156 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
-            "description": "Email addresses of the \u0060Cc\u0060 recipients."
+            "description": "Email addresses of the \u0060Cc\u0060 recipients.",
+            "default": [
+              null
+            ]
           },
           "contact_id": {
+            "title": "Contact ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the lead\u0027s contact the email is with."
+            "description": "ID of the lead\u0027s contact the email is with.",
+            "default": null
           },
           "created_by": {
+            "title": "Created By",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the user to record as the creator of the email."
+            "description": "ID of the user to record as the creator of the email.",
+            "default": null
           },
           "date_created": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the email was created, for importing older emails. Defaults to now. Can\u0027t be changed later.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityDateCreated"
           },
           "date_scheduled": {
-            "type": "string",
-            "description": "When to send the message. Required when \u0060status\u0060 is \u0060scheduled\u0060, and ignored otherwise.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityDateScheduled"
           },
           "email_account_id": {
+            "title": "Email Account ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the connected email account to send the email from, prefixed with \u0060emailacct_\u0060. If you leave it out for a draft or an email you send, Close picks the user\u0027s account that matches \u0060sender\u0060."
+            "description": "ID of the connected email account to send the email from, prefixed with \u0060emailacct_\u0060. If you leave it out for a draft or an email you send, Close picks the user\u0027s account that matches \u0060sender\u0060.",
+            "default": null
           },
           "followup_date": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Date to create a follow-up task on if the lead doesn\u0027t reply. Only used when \u0060status\u0060 is \u0060scheduled\u0060, \u0060outbox\u0060 or \u0060sent\u0060, and can\u0027t be before the email is sent.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityFollowupDate"
           },
           "followup_sequence_add_cc_bcc": {
+            "title": "Followup Sequence Add Cc Bcc",
             "type": [
               "null",
               "boolean"
             ],
-            "description": "Whether to also add the \u0060cc\u0060 and \u0060bcc\u0060 recipients to the \u0060followup_sequence_id\u0060 workflow. Requires \u0060followup_sequence_id\u0060."
+            "description": "Whether to also add the \u0060cc\u0060 and \u0060bcc\u0060 recipients to the \u0060followup_sequence_id\u0060 workflow. Requires \u0060followup_sequence_id\u0060. \u0060null\u0060 means \u0060false\u0060.",
+            "default": false
           },
           "followup_sequence_delay": {
+            "title": "Followup Sequence Delay",
             "minimum": 86400,
             "type": [
               "null",
               "integer"
             ],
-            "description": "Seconds to wait after the email is sent before the first step of the \u0060followup_sequence_id\u0060 workflow. At least 86,400 (one day). Required with \u0060followup_sequence_id\u0060."
+            "description": "Seconds to wait after the email is sent before the first step of the \u0060followup_sequence_id\u0060 workflow. At least 86,400 (one day). Required with \u0060followup_sequence_id\u0060.",
+            "default": null
           },
           "followup_sequence_id": {
+            "title": "Followup Sequence ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of a workflow to subscribe the recipients to after the email is sent, prefixed with \u0060seq_\u0060. Required with \u0060followup_sequence_delay\u0060."
+            "description": "ID of a workflow to subscribe the recipients to after the email is sent, prefixed with \u0060seq_\u0060. Required with \u0060followup_sequence_delay\u0060.",
+            "default": null
           },
           "in_reply_to_id": {
+            "title": "In Reply To ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the email activity this email replies to. Close sets the \u0060In-Reply-To\u0060 and \u0060References\u0060 headers from it."
+            "description": "ID of the email activity this email replies to. Close sets the \u0060In-Reply-To\u0060 and \u0060References\u0060 headers from it.",
+            "default": null
           },
           "lead_id": {
+            "title": "Lead ID",
             "type": "string",
             "description": "ID of the lead the email belongs to. Can\u0027t be changed later."
           },
           "opens": {
+            "title": "Opens",
             "type": [
               "null",
               "array"
             ],
             "items": {
-              "$ref": "#/components/schemas/CreateEmailActivityOpensItem"
+              "$ref": "#/components/schemas/EmailOpenIn"
             },
-            "description": "Opens to record. Only allowed when \u0060status\u0060 is \u0060sent\u0060."
+            "description": "Opens to record. Only allowed when \u0060status\u0060 is \u0060sent\u0060.",
+            "default": null
           },
           "organization_id": {
-            "type": [
-              "null",
-              "string"
-            ],
+            "title": "Organization ID",
+            "type": "string",
             "description": "ID of your organization. Defaults to the organization of your API key or OAuth token."
           },
           "send_in": {
+            "title": "Send In",
             "maximum": 60,
             "minimum": 0,
-            "type": "integer",
-            "description": "Seconds to delay sending, to allow undo. Only used when \u0060status\u0060 is \u0060outbox\u0060."
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Seconds to delay sending, to allow undo. Only used when \u0060status\u0060 is \u0060outbox\u0060, and ignored otherwise. Defaults to 0.",
+            "default": null
           },
           "sender": {
+            "title": "Sender",
             "type": [
               "null",
               "string"
             ],
-            "description": "Sender of the email, either a plain address like \u0060john@example.com\u0060 or a name and address like \u0060\u0022John Smith\u0022 \u003Cjohn@example.com\u003E\u0060. Required unless \u0060status\u0060 is \u0060draft\u0060 or \u0060sent\u0060. For \u0060sent\u0060, it defaults to the address of the email\u0027s user."
+            "description": "Sender of the email, either a plain address like \u0060john@example.com\u0060 or a name and address like \u0060\u0022John Smith\u0022 \u003Cjohn@example.com\u003E\u0060. Required unless \u0060status\u0060 is \u0060draft\u0060 or \u0060sent\u0060. For \u0060sent\u0060, it defaults to the address of the email\u0027s user.",
+            "default": null
           },
           "status": {
             "description": "Status of the email. Set \u0060outbox\u0060 to send it now, \u0060scheduled\u0060 to send it at \u0060date_scheduled\u0060, \u0060draft\u0060 to save a draft, or \u0060inbox\u0060, \u0060sent\u0060 or \u0060error\u0060 to log an email sent or received elsewhere. Only \u0060draft\u0060, \u0060scheduled\u0060, \u0060outbox\u0060 and \u0060error\u0060 emails can change status, and only to \u0060draft\u0060, \u0060scheduled\u0060 or \u0060outbox\u0060.",
             "$ref": "#/components/schemas/MessageStatus"
           },
           "subject": {
+            "title": "Subject",
             "maxLength": 1000,
             "type": [
               "null",
               "string"
             ],
-            "description": "Subject of the email."
+            "description": "Subject of the email.",
+            "default": null
           },
           "template_id": {
+            "title": "Template ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the email template to use, prefixed with \u0060tmpl_\u0060. On create, if you leave out \u0060body_text\u0060 and \u0060body_html\u0060, Close renders the template for \u0060contact_id\u0060, which is then required, and fills in \u0060subject\u0060, \u0060cc\u0060, \u0060bcc\u0060 and \u0060attachments\u0060 you leave empty."
+            "description": "ID of the email template to use, prefixed with \u0060tmpl_\u0060. On create, if you leave out \u0060body_text\u0060 and \u0060body_html\u0060, Close renders the template for \u0060contact_id\u0060, which is then required, and fills in \u0060subject\u0060, \u0060cc\u0060, \u0060bcc\u0060 and \u0060attachments\u0060 you leave empty.",
+            "default": null
           },
           "to": {
+            "title": "To",
             "maxItems": 500,
             "type": [
               "null",
@@ -43074,16 +43324,24 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
-            "description": "Email addresses of the \u0060To\u0060 recipients. At least one valid address is required to send the email."
+            "description": "Email addresses of the \u0060To\u0060 recipients. At least one valid address is required to send the email.",
+            "default": [
+              null
+            ]
           },
           "user_id": {
+            "title": "User ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the user the email belongs to. Defaults to you. Setting another user requires the Manage Organization permission and is otherwise ignored. Can only be changed while the email is a draft."
+            "description": "ID of the user the email belongs to. Defaults to you. Setting another user requires the Manage Organization permission and is otherwise ignored. Can only be changed while the email is a draft.",
+            "default": null
           }
         }
       },
@@ -45612,6 +45870,62 @@
           }
         }
       },
+      "EmailAttachmentIn": {
+        "title": "EmailAttachmentIn",
+        "required": [
+          "filename",
+          "size",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "content_id": {
+            "title": "Content ID",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "MIME Content-ID of the file, for an image that the HTML body references with a \u0060cid:\u0060 link.",
+            "default": null
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "MIME type of the file, e.g. \u0060application/pdf\u0060.",
+            "default": null
+          },
+          "filename": {
+            "title": "Filename",
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the file, e.g. \u0060contract.pdf\u0060."
+          },
+          "inline_only": {
+            "title": "Inline Only",
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether the file is only shown inside the HTML body (e.g. a signature logo) instead of as a standalone attachment. \u0060null\u0060 means \u0060false\u0060.",
+            "default": false
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer",
+            "description": "Size of the file in bytes."
+          },
+          "url": {
+            "title": "URL",
+            "minLength": 1,
+            "type": "string",
+            "description": "URL of the uploaded file, from the \u0060download.url\u0060 field of the Files API response. Must start with \u0060https://app.close.com/go/file/\u0060.",
+            "x-client-original-format": "uri"
+          }
+        }
+      },
       "EmailIdentity": {
         "title": "EmailIdentity",
         "required": [
@@ -46134,6 +46448,18 @@
               "string"
             ],
             "description": "User agent of the app that opened the email."
+          }
+        }
+      },
+      "EmailOpenIn": {
+        "title": "EmailOpenIn",
+        "required": [
+          "opened_at"
+        ],
+        "type": "object",
+        "properties": {
+          "opened_at": {
+            "$ref": "#/components/schemas/EmailOpenInOpenedAt"
           }
         }
       },
@@ -60190,97 +60516,128 @@
             "description": "Value of the custom field with ID \u0060custom_field_id\u0060, keyed as \u0060custom.{custom_field_id}\u0060 (e.g. \u0060custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\u0060). The shape depends on the field\u0027s type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. Set the value to null to clear the field. For fields that accept multiple values, append \u0060.add\u0060 or \u0060.remove\u0060 to the key (e.g. \u0060custom.{custom_field_id}.add\u0060) to add or remove a single value."
           }
         },
+        "title": "UpdateCallActivity",
         "type": "object",
         "properties": {
           "activity_at": {
+            "title": "Activity At",
             "type": [
               "null",
               "string"
             ],
+            "description": "When the call happened. Defaults to \u0060date_created\u0060, and \u0060null\u0060 also sets it to \u0060date_created\u0060.",
             "format": "date-time"
           },
           "contact_id": {
+            "title": "Contact ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "ID of the lead\u0027s contact the call is with. On create, if you omit both \u0060lead_id\u0060 and \u0060contact_id\u0060, Close fills it in from \u0060phone\u0060. \u0060null\u0060 removes the contact."
           },
           "conversation_type_id": {
+            "title": "Conversation Type ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Deprecated. Use \u0060playbook_id\u0060 instead. Send only one of the two.",
+            "deprecated": true
           },
           "duration": {
+            "title": "Duration",
             "maximum": 604800,
             "type": [
               "null",
               "integer"
-            ]
+            ],
+            "description": "Length of the call, in seconds, up to 7 days. Must be 0 unless \u0060status\u0060 is \u0060completed\u0060, and 0 for a voicemail. Can\u0027t be set on a call made through Close. \u0060null\u0060 sets it to 0."
           },
           "lead_id": {
+            "title": "Lead ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "ID of the lead the call belongs to. On create, if you omit both \u0060lead_id\u0060 and \u0060contact_id\u0060, Close looks up the contact that has the \u0060phone\u0060 number and uses its lead. A call that you log through the API needs a lead, so \u0060null\u0060 fails unless it\u0027s a new call whose \u0060phone\u0060 matches a contact. A call can\u0027t be detached from its lead."
           },
           "note": {
+            "title": "Note",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Plain-text note on the call. Setting it also replaces \u0060note_html\u0060 with the same text. If you send both, \u0060note_html\u0060 wins. \u0060null\u0060 works like an empty string."
           },
           "note_html": {
+            "title": "Note HTML",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "Rich-text note on the call, as HTML that starts with \u0060\u003Cbody\u003E\u0060 and ends with \u0060\u003C/body\u003E\u0060. Setting it also replaces \u0060note\u0060 with its plain text. \u0060null\u0060 works like an empty string."
           },
           "outcome_id": {
+            "title": "Outcome ID",
             "type": [
               "null",
               "string"
-            ]
+            ],
+            "description": "ID of the call\u0027s outcome, prefixed with \u0060outcome_\u0060. Must be an existing outcome. \u0060null\u0060 removes the outcome."
           },
           "phone": {
+            "title": "Phone",
             "type": [
               "null",
               "string"
             ],
-            "description": "Phone number in E.164 format"
+            "description": "Phone number of the other party, in E.164 format. \u0060null\u0060 removes it, except on an outbound call made through Close, which needs one."
           },
           "playbook_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "recording_url": {
+            "title": "Playbook ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "HTTPS URL of the recording of a call that you log through the API. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the recording.",
+            "description": "ID of the call\u0027s playbook, prefixed with \u0060convtyp_\u0060. Must be an existing playbook. \u0060null\u0060 removes the playbook."
+          },
+          "recording_transcript": {
+            "title": "Recording Transcript",
+            "type": "null",
+            "description": "Set to \u0060null\u0060 to delete the transcript of the recording of a call made through Close. This requires the same permissions as deleting the recording. Other values are ignored."
+          },
+          "recording_url": {
+            "title": "Recording URL",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "HTTPS URL of the recording of a call that you log through the API, and \u0060null\u0060 removes it. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the recording.",
             "x-client-original-format": "uri"
           },
           "status": {
             "$ref": "#/components/schemas/CreateCallActivityStatus"
           },
           "user_id": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "voicemail_url": {
+            "title": "User ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "HTTPS URL of the voicemail that the caller left, for a call that you log through the API. The call must be inbound and completed, with a \u0060duration\u0060 of 0. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the voicemail.",
+            "description": "ID of the user who made or took the call. On create, it defaults to you, also when \u0060null\u0060. Setting another user requires the Manage Organization permission and is otherwise ignored. Once a call has a user, the user can\u0027t be changed, so \u0060null\u0060 fails."
+          },
+          "voicemail_url": {
+            "title": "Voicemail URL",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "HTTPS URL of the voicemail that the caller left, for a call that you log through the API. The call must be inbound and completed, with a \u0060duration\u0060 of 0, and \u0060null\u0060 removes it. For a call made through Close, only \u0060null\u0060 can change this field, and it deletes the voicemail.",
             "x-client-original-format": "uri"
           }
-        }
+        },
+        "description": "Changes to a call. Fields you leave out keep their value."
       },
       "UpdateCommentThreads": {
         "title": "UpdateCommentThreads",
@@ -60402,28 +60759,26 @@
         }
       },
       "UpdateEmailActivity": {
+        "title": "UpdateEmailActivity",
         "type": "object",
         "properties": {
           "activity_at": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "When the email happened. Defaults to \u0060date_created\u0060, and is set to the send time when Close sends the email.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/UpdateEmailActivityActivityAt"
           },
           "attachments": {
+            "title": "Attachments",
             "maxItems": 1000,
             "type": [
               "null",
               "array"
             ],
             "items": {
-              "$ref": "#/components/schemas/UpdateEmailActivityAttachmentsItem"
+              "$ref": "#/components/schemas/EmailAttachmentIn"
             },
             "description": "Files to attach. Upload each file with the Files API first, then pass its \u0060download.url\u0060 as \u0060url\u0060."
           },
           "bcc": {
+            "title": "Bcc",
             "maxItems": 500,
             "type": [
               "null",
@@ -60431,11 +60786,15 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
             "description": "Email addresses of the \u0060Bcc\u0060 recipients."
           },
           "body_html": {
+            "title": "Body HTML",
             "maxLength": 1048576,
             "type": [
               "null",
@@ -60444,6 +60803,7 @@
             "description": "HTML body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other."
           },
           "body_text": {
+            "title": "Body Text",
             "maxLength": 1048576,
             "type": [
               "null",
@@ -60452,6 +60812,7 @@
             "description": "Plain-text body. If you send only one of \u0060body_text\u0060 and \u0060body_html\u0060, Close generates the other."
           },
           "cc": {
+            "title": "Cc",
             "maxItems": 500,
             "type": [
               "null",
@@ -60459,11 +60820,15 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
             "description": "Email addresses of the \u0060Cc\u0060 recipients."
           },
           "contact_id": {
+            "title": "Contact ID",
             "type": [
               "null",
               "string"
@@ -60471,11 +60836,10 @@
             "description": "ID of the lead\u0027s contact the email is with."
           },
           "date_scheduled": {
-            "type": "string",
-            "description": "When to send the message. Required when \u0060status\u0060 is \u0060scheduled\u0060, and ignored otherwise.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityDateScheduled"
           },
           "email_account_id": {
+            "title": "Email Account ID",
             "type": [
               "null",
               "string"
@@ -60483,21 +60847,18 @@
             "description": "ID of the connected email account to send the email from, prefixed with \u0060emailacct_\u0060. If you leave it out for a draft or an email you send, Close picks the user\u0027s account that matches \u0060sender\u0060."
           },
           "followup_date": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Date to create a follow-up task on if the lead doesn\u0027t reply. Only used when \u0060status\u0060 is \u0060scheduled\u0060, \u0060outbox\u0060 or \u0060sent\u0060, and can\u0027t be before the email is sent.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateEmailActivityFollowupDate"
           },
           "followup_sequence_add_cc_bcc": {
+            "title": "Followup Sequence Add Cc Bcc",
             "type": [
               "null",
               "boolean"
             ],
-            "description": "Whether to also add the \u0060cc\u0060 and \u0060bcc\u0060 recipients to the \u0060followup_sequence_id\u0060 workflow. Requires \u0060followup_sequence_id\u0060."
+            "description": "Whether to also add the \u0060cc\u0060 and \u0060bcc\u0060 recipients to the \u0060followup_sequence_id\u0060 workflow. Requires \u0060followup_sequence_id\u0060. \u0060null\u0060 means \u0060false\u0060."
           },
           "followup_sequence_delay": {
+            "title": "Followup Sequence Delay",
             "minimum": 86400,
             "type": [
               "null",
@@ -60506,6 +60867,7 @@
             "description": "Seconds to wait after the email is sent before the first step of the \u0060followup_sequence_id\u0060 workflow. At least 86,400 (one day). Required with \u0060followup_sequence_id\u0060."
           },
           "followup_sequence_id": {
+            "title": "Followup Sequence ID",
             "type": [
               "null",
               "string"
@@ -60513,6 +60875,7 @@
             "description": "ID of a workflow to subscribe the recipients to after the email is sent, prefixed with \u0060seq_\u0060. Required with \u0060followup_sequence_delay\u0060."
           },
           "in_reply_to_id": {
+            "title": "In Reply To ID",
             "type": [
               "null",
               "string"
@@ -60520,33 +60883,40 @@
             "description": "ID of the email activity this email replies to. Close sets the \u0060In-Reply-To\u0060 and \u0060References\u0060 headers from it."
           },
           "opens": {
+            "title": "Opens",
             "type": [
               "null",
               "array"
             ],
             "items": {
-              "$ref": "#/components/schemas/UpdateEmailActivityOpensItem"
+              "$ref": "#/components/schemas/EmailOpenIn"
             },
             "description": "Opens to record. Only allowed when \u0060status\u0060 is \u0060sent\u0060."
           },
           "send_in": {
+            "title": "Send In",
             "maximum": 60,
             "minimum": 0,
-            "type": "integer",
-            "description": "Seconds to delay sending, to allow undo. Only used when \u0060status\u0060 is \u0060outbox\u0060."
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Seconds to delay sending, to allow undo. Only used when \u0060status\u0060 is \u0060outbox\u0060, and ignored otherwise. Defaults to 0."
           },
           "sender": {
+            "title": "Sender",
             "type": [
               "null",
               "string"
             ],
-            "description": "Sender of the email, either a plain address like \u0060john@example.com\u0060 or a name and address like \u0060\u0022John Smith\u0022 \u003Cjohn@example.com\u003E\u0060. Required unless \u0060status\u0060 is \u0060draft\u0060 or \u0060sent\u0060. For \u0060sent\u0060, it defaults to the address of the email\u0027s user."
+            "description": "Sender of the email, either a plain address like \u0060john@example.com\u0060 or a name and address like \u0060\u0022John Smith\u0022 \u003Cjohn@example.com\u003E\u0060. Required to send the email."
           },
           "status": {
-            "description": "Status of the email. Set \u0060outbox\u0060 to send it now, \u0060scheduled\u0060 to send it at \u0060date_scheduled\u0060, \u0060draft\u0060 to save a draft, or \u0060inbox\u0060, \u0060sent\u0060 or \u0060error\u0060 to log an email sent or received elsewhere. Only \u0060draft\u0060, \u0060scheduled\u0060, \u0060outbox\u0060 and \u0060error\u0060 emails can change status, and only to \u0060draft\u0060, \u0060scheduled\u0060 or \u0060outbox\u0060.",
+            "description": "New status of the email. Leave it out to keep the current one. Set \u0060outbox\u0060 to send a draft now, \u0060scheduled\u0060 to send it at \u0060date_scheduled\u0060, or \u0060draft\u0060 to cancel sending a \u0060scheduled\u0060 or \u0060outbox\u0060 email. Only \u0060draft\u0060, \u0060scheduled\u0060, \u0060outbox\u0060 and \u0060error\u0060 emails can change status, and only to \u0060draft\u0060, \u0060scheduled\u0060 or \u0060outbox\u0060.",
             "$ref": "#/components/schemas/MessageStatus"
           },
           "subject": {
+            "title": "Subject",
             "maxLength": 1000,
             "type": [
               "null",
@@ -60555,6 +60925,7 @@
             "description": "Subject of the email."
           },
           "template_id": {
+            "title": "Template ID",
             "type": [
               "null",
               "string"
@@ -60562,6 +60933,7 @@
             "description": "ID of the email template to use, prefixed with \u0060tmpl_\u0060. On create, if you leave out \u0060body_text\u0060 and \u0060body_html\u0060, Close renders the template for \u0060contact_id\u0060, which is then required, and fills in \u0060subject\u0060, \u0060cc\u0060, \u0060bcc\u0060 and \u0060attachments\u0060 you leave empty."
           },
           "to": {
+            "title": "To",
             "maxItems": 500,
             "type": [
               "null",
@@ -60569,18 +60941,23 @@
             ],
             "items": {
               "maxLength": 1000,
-              "type": "string"
+              "type": [
+                "null",
+                "string"
+              ]
             },
             "description": "Email addresses of the \u0060To\u0060 recipients. At least one valid address is required to send the email."
           },
           "user_id": {
+            "title": "User ID",
             "type": [
               "null",
               "string"
             ],
-            "description": "ID of the user the email belongs to. Defaults to you. Setting another user requires the Manage Organization permission and is otherwise ignored. Can only be changed while the email is a draft."
+            "description": "ID of the user the email belongs to. Can only be changed while the email is a draft."
           }
-        }
+        },
+        "description": "Changes to an email. Fields you leave out keep their value."
       },
       "UpdateIntegrationLink": {
         "title": "UpdateIntegrationLink",
@@ -61383,7 +61760,7 @@
               "null",
               "string"
             ],
-            "description": "ID of the user who sent or received the SMS. Defaults to you. Setting another user requires the \u0060manage_organization\u0060 permission, otherwise you are used instead."
+            "description": "ID of the user who sent or received the SMS. Can only be changed while the SMS is a draft."
           }
         },
         "description": "Changes to an SMS activity. Fields you leave out keep their value."
@@ -61503,7 +61880,7 @@
           "lead_id": {
             "title": "Lead ID",
             "type": "string",
-            "description": "ID of the lead to link the task to. Only \u0060missed_call\u0060, \u0060incoming_sms\u0060, \u0060voicemail\u0060 and \u0060answered_detached_call\u0060 tasks can change their lead. This also moves the related call or message to the lead."
+            "description": "ID of the lead to link the task to. Only \u0060missed_call\u0060, \u0060incoming_sms\u0060, \u0060voicemail\u0060, \u0060answered_detached_call\u0060 and \u0060agent_handled_call\u0060 tasks can change their lead. This also moves the related call or message to the lead."
           },
           "priority": {
             "description": "Priority of the task. Only \u0060lead\u0060 and \u0060outgoing_call\u0060 tasks have a priority.",
@@ -62522,7 +62899,8 @@
           {
             "type": "null"
           }
-        ]
+        ],
+        "description": "Direction of the call. Defaults to \u0060outbound\u0060, also when \u0060null\u0060. Can\u0027t be changed later."
       },
       "CreateCallActivitySource": {
         "anyOf": [
@@ -62532,7 +62910,8 @@
           {
             "type": "null"
           }
-        ]
+        ],
+        "description": "\u0060External\u0060 for a call that you log through the API, or \u0060Close.io\u0060 for a call made through Close, which requires the Telephony permission. Defaults to \u0060External\u0060, also when \u0060null\u0060. Can\u0027t be changed later."
       },
       "CreateCallActivityStatus": {
         "anyOf": [
@@ -62542,7 +62921,8 @@
           {
             "type": "null"
           }
-        ]
+        ],
+        "description": "Status of the call. Can\u0027t be set on a call made through Close. On create, it defaults to \u0060completed\u0060 for a call that you log and to \u0060created\u0060 for a call made through Close, also when \u0060null\u0060. Once the status is anything other than \u0060created\u0060 or \u0060in-progress\u0060, it can\u0027t change. On update, \u0060null\u0060 leaves it unchanged."
       },
       "CreateCallTaskDate": {
         "title": "Date",
@@ -62557,6 +62937,74 @@
           }
         ],
         "description": "When the task is due, in ISO 8601. A date, e.g. \u00602024-01-31\u0060, makes the task due that day. A date and time, e.g. \u00602024-01-31T09:00:00Z\u0060, makes it due at that time. Defaults to today in your time zone."
+      },
+      "CreateEmailActivityActivityAt": {
+        "title": "Activity At",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "When the email happened. Defaults to \u0060date_created\u0060, and is set to the send time when Close sends the email."
+      },
+      "CreateEmailActivityDateCreated": {
+        "title": "Date Created",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "When the email was created, for importing older emails. Defaults to now. Can\u0027t be changed later."
+      },
+      "CreateEmailActivityDateScheduled": {
+        "title": "Date Scheduled",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "When to send the message. Required when \u0060status\u0060 is \u0060scheduled\u0060, and ignored otherwise."
+      },
+      "CreateEmailActivityFollowupDate": {
+        "title": "Followup Date",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Date to create a follow-up task on if the lead doesn\u0027t reply. Only used when \u0060status\u0060 is \u0060scheduled\u0060, \u0060outbox\u0060 or \u0060sent\u0060, and can\u0027t be before the email is sent."
       },
       "CreateLeadTaskDateCreated": {
         "title": "Date Created",
@@ -62777,6 +63225,20 @@
           }
         ],
         "description": "Whether the email was sent to the lead (\u0060outgoing\u0060) or received from the lead (\u0060incoming\u0060)."
+      },
+      "EmailOpenInOpenedAt": {
+        "title": "Opened At",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          }
+        ],
+        "description": "When the email was opened."
       },
       "EmailPreviewEnvelope": {
         "title": "EmailEnvelope",
@@ -63883,6 +64345,23 @@
           ]
         }
       },
+      "UpdateEmailActivityActivityAt": {
+        "title": "Activity At",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "When the email happened. Close sets it to the send time when it sends the email."
+      },
       "UpdateIntegrationLinkType": {
         "anyOf": [
           {
@@ -63979,60 +64458,6 @@
           }
         }
       },
-      "CreateEmailActivityAttachmentsItem": {
-        "required": [
-          "filename",
-          "size",
-          "url"
-        ],
-        "type": "object",
-        "properties": {
-          "content_id": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "MIME Content-ID of the file, for an image that the HTML body references with a \u0060cid:\u0060 link."
-          },
-          "content_type": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "MIME type of the file, e.g. \u0060application/pdf\u0060."
-          },
-          "filename": {
-            "type": "string",
-            "description": "Name of the file, e.g. \u0060contract.pdf\u0060."
-          },
-          "inline_only": {
-            "type": "boolean",
-            "description": "Whether the file is only shown inside the HTML body (e.g. a signature logo) instead of as a standalone attachment."
-          },
-          "size": {
-            "type": "integer",
-            "description": "Size of the file in bytes."
-          },
-          "url": {
-            "type": "string",
-            "description": "URL of the uploaded file, from the \u0060download.url\u0060 field of the Files API response. Must start with \u0060https://app.close.com/go/file/\u0060.",
-            "x-client-original-format": "uri"
-          }
-        }
-      },
-      "CreateEmailActivityOpensItem": {
-        "required": [
-          "opened_at"
-        ],
-        "type": "object",
-        "properties": {
-          "opened_at": {
-            "type": "string",
-            "description": "When the email was opened.",
-            "format": "date-time"
-          }
-        }
-      },
       "RateLimitErrorError": {
         "required": [
           "message",
@@ -64107,60 +64532,6 @@
             "type": "string",
             "description": "The URL",
             "x-client-original-format": "uri"
-          }
-        }
-      },
-      "UpdateEmailActivityAttachmentsItem": {
-        "required": [
-          "filename",
-          "size",
-          "url"
-        ],
-        "type": "object",
-        "properties": {
-          "content_id": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "MIME Content-ID of the file, for an image that the HTML body references with a \u0060cid:\u0060 link."
-          },
-          "content_type": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "MIME type of the file, e.g. \u0060application/pdf\u0060."
-          },
-          "filename": {
-            "type": "string",
-            "description": "Name of the file, e.g. \u0060contract.pdf\u0060."
-          },
-          "inline_only": {
-            "type": "boolean",
-            "description": "Whether the file is only shown inside the HTML body (e.g. a signature logo) instead of as a standalone attachment."
-          },
-          "size": {
-            "type": "integer",
-            "description": "Size of the file in bytes."
-          },
-          "url": {
-            "type": "string",
-            "description": "URL of the uploaded file, from the \u0060download.url\u0060 field of the Files API response. Must start with \u0060https://app.close.com/go/file/\u0060.",
-            "x-client-original-format": "uri"
-          }
-        }
-      },
-      "UpdateEmailActivityOpensItem": {
-        "required": [
-          "opened_at"
-        ],
-        "type": "object",
-        "properties": {
-          "opened_at": {
-            "type": "string",
-            "description": "When the email was opened.",
-            "format": "date-time"
           }
         }
       },
@@ -93770,7 +94141,42 @@
         {
           "type": "null"
         }
-      ]
+      ],
+      "description": "Status of the call. Can\u0027t be set on a call made through Close. On create, it defaults to \u0060completed\u0060 for a call that you log and to \u0060created\u0060 for a call made through Close, also when \u0060null\u0060. Once the status is anything other than \u0060created\u0060 or \u0060in-progress\u0060, it can\u0027t change. On update, \u0060null\u0060 leaves it unchanged."
+    },
+    "UpdateEmailActivityDateScheduled": {
+      "title": "Date Scheduled",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When to send the message. Required when \u0060status\u0060 is \u0060scheduled\u0060, and ignored otherwise."
+    },
+    "UpdateEmailActivityFollowupDate": {
+      "title": "Followup Date",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date to create a follow-up task on if the lead doesn\u0027t reply. Only used when \u0060status\u0060 is \u0060scheduled\u0060, \u0060outbox\u0060 or \u0060sent\u0060, and can\u0027t be before the email is sent."
     },
     "UpdateNoteActivityActivityAt": {
       "title": "Activity At",

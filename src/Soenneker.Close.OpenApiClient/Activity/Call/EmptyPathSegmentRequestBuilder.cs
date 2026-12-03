@@ -65,10 +65,10 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.ActivitiesCallsList200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.ActivitiesCallsList200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Use this endpoint to log calls made outside of the Close built-in VoIP system.*status*: defaults to `completed`*direction* (optional): `outbound` or `inbound`*recording_url*: you can post a URL pointing to the MP3 recording of your call. For security reasons, we require the URL to be secure (i.e. starting with https://)*voicemail_url*: you can post a secure URL (starting with https://) that points to the voicemail that the caller left. The call must have `direction` set to `inbound`.
+        /// Log a call that happened outside of Close&apos;s built-in calling, for example in another phone system. The call&apos;s `source` is `External`, its `direction` defaults to `outbound`, and its `status` defaults to `completed`.A logged call needs a lead. If you omit both `lead_id` and `contact_id`, Close looks up the contact that has the `phone` number and uses that contact and its lead. If no contact matches, the request fails with a 400.`duration` must be 0 unless `status` is `completed`. To attach a recording, set `recording_url` to an HTTPS URL. To attach a voicemail, set `voicemail_url` to an HTTPS URL on an inbound, completed call with a `duration` of 0.`outcome_id` must be an existing outcome that applies to calls, and your plan must include outcomes. `playbook_id` must be an existing playbook. If you send both, the outcome must be one that the playbook allows. Set custom fields with `custom.{custom_field_id}` keys.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.CallActivity"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Data of a new call activity.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -77,11 +77,11 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.CallActivity> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -117,18 +117,18 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call
             return requestInfo;
         }
         /// <summary>
-        /// Use this endpoint to log calls made outside of the Close built-in VoIP system.*status*: defaults to `completed`*direction* (optional): `outbound` or `inbound`*recording_url*: you can post a URL pointing to the MP3 recording of your call. For security reasons, we require the URL to be secure (i.e. starting with https://)*voicemail_url*: you can post a secure URL (starting with https://) that points to the voicemail that the caller left. The call must have `direction` set to `inbound`.
+        /// Log a call that happened outside of Close&apos;s built-in calling, for example in another phone system. The call&apos;s `source` is `External`, its `direction` defaults to `outbound`, and its `status` defaults to `completed`.A logged call needs a lead. If you omit both `lead_id` and `contact_id`, Close looks up the contact that has the `phone` number and uses that contact and its lead. If no contact matches, the request fails with a 400.`duration` must be 0 unless `status` is `completed`. To attach a recording, set `recording_url` to an HTTPS URL. To attach a voicemail, set `voicemail_url` to an HTTPS URL on an inbound, completed call with a `duration` of 0.`outcome_id` must be an existing outcome that applies to calls, and your plan must include outcomes. `playbook_id` must be an existing playbook. If you send both, the outcome must be one that the playbook allows. Set custom fields with `custom.{custom_field_id}` keys.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Data of a new call activity.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Close.OpenApiClient.Models.CreateCallActivity body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Activity.Call.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -338,6 +338,23 @@ namespace Soenneker.Close.OpenApiClient.Activity.Call
 #else
             [QueryParameter("user_id__in")]
             public string UserIdIn { get; set; }
+#endif
+        }
+        /// <summary>
+        /// Log a call that happened outside of Close&apos;s built-in calling, for example in another phone system. The call&apos;s `source` is `External`, its `direction` defaults to `outbound`, and its `status` defaults to `completed`.A logged call needs a lead. If you omit both `lead_id` and `contact_id`, Close looks up the contact that has the `phone` number and uses that contact and its lead. If no contact matches, the request fails with a 400.`duration` must be 0 unless `status` is `completed`. To attach a recording, set `recording_url` to an HTTPS URL. To attach a voicemail, set `voicemail_url` to an HTTPS URL on an inbound, completed call with a `duration` of 0.`outcome_id` must be an existing outcome that applies to calls, and your plan must include outcomes. `playbook_id` must be an existing playbook. If you send both, the outcome must be one that the playbook allows. Set custom fields with `custom.{custom_field_id}` keys.
+        /// </summary>
+        [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+        public partial class EmptyPathSegmentRequestBuilderPostQueryParameters 
+        {
+            /// <summary>Comma-separated list of fields to include in the response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("_fields")]
+            public string? Fields { get; set; }
+#nullable restore
+#else
+            [QueryParameter("_fields")]
+            public string Fields { get; set; }
 #endif
         }
     }

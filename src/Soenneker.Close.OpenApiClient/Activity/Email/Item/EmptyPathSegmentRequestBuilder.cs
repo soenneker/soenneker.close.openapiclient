@@ -103,7 +103,7 @@ namespace Soenneker.Close.OpenApiClient.Activity.Email.Item
         /// Update an email activity. Use it to edit a draft, then send it by changing its `status` to `outbox`, or schedule it with `scheduled` and `date_scheduled`. When you send or schedule a draft, `sender` is required if the email doesn&apos;t have one yet.Fields such as `subject`, the body, the recipients, `sender` and `attachments` can only be changed while the email is a draft, or in the same request that sends it, moves it back to `draft` or resends a failed email. To cancel a scheduled email, or an `outbox` email that hasn&apos;t been sent yet, set its `status` back to `draft`. The status of `inbox` and `sent` emails can&apos;t be changed.Updating an email that belongs to another user requires the `manage_others_activities` permission.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.EmailActivity"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to an email. Fields you leave out keep their value.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -176,7 +176,7 @@ namespace Soenneker.Close.OpenApiClient.Activity.Email.Item
         /// Update an email activity. Use it to edit a draft, then send it by changing its `status` to `outbox`, or schedule it with `scheduled` and `date_scheduled`. When you send or schedule a draft, `sender` is required if the email doesn&apos;t have one yet.Fields such as `subject`, the body, the recipients, `sender` and `attachments` can only be changed while the email is a draft, or in the same request that sends it, moves it back to `draft` or resends a failed email. To cancel a scheduled email, or an `outbox` email that hasn&apos;t been sent yet, set its `status` back to `draft`. The status of `inbox` and `sent` emails can&apos;t be changed.Updating an email that belongs to another user requires the `manage_others_activities` permission.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to an email. Fields you leave out keep their value.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

@@ -72,19 +72,26 @@ namespace Soenneker.Close.OpenApiClient.Models
         }
 
         /// <summary>When the email happened. Defaults to `date_created`, and is set to the send time when Close sends the email.</summary>
-        public DateTimeOffset? ActivityAt { get => _explicitNullValueActivityAt; set { _explicitNullValueActivityAt = value; AdditionalData?.Remove("activity_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("activity_at"); else _explicitNullProperties?.Remove("activity_at"); } }
-        private DateTimeOffset? _explicitNullValueActivityAt = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt? ActivityAt { get => _explicitNullValueActivityAt; set { _explicitNullValueActivityAt = value; AdditionalData?.Remove("activity_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("activity_at"); else _explicitNullProperties?.Remove("activity_at"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt? _explicitNullValueActivityAt = default!;
+#nullable restore
+#else
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt ActivityAt { get => _explicitNullValueActivityAt; set { _explicitNullValueActivityAt = value; AdditionalData?.Remove("activity_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("activity_at"); else _explicitNullProperties?.Remove("activity_at"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt _explicitNullValueActivityAt = default!;
+#endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Files to attach. Upload each file with the Files API first, then pass its `download.url` as `url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem>? Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; AdditionalData?.Remove("attachments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem>? _explicitNullValueAttachments = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn>? Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; AdditionalData?.Remove("attachments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn>? _explicitNullValueAttachments = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem> Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; AdditionalData?.Remove("attachments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem> _explicitNullValueAttachments = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn> Attachments { get => _explicitNullValueAttachments; set { _explicitNullValueAttachments = value; AdditionalData?.Remove("attachments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attachments"); else _explicitNullProperties?.Remove("attachments"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn> _explicitNullValueAttachments = default!;
 #endif
         /// <summary>Email addresses of the `Bcc` recipients.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -147,11 +154,25 @@ namespace Soenneker.Close.OpenApiClient.Models
         private string _explicitNullValueCreatedBy = default!;
 #endif
         /// <summary>When the email was created, for importing older emails. Defaults to now. Can&apos;t be changed later.</summary>
-        public DateTimeOffset? DateCreated { get => _explicitNullValueDateCreated; set { _explicitNullValueDateCreated = value; AdditionalData?.Remove("date_created"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_created"); else _explicitNullProperties?.Remove("date_created"); } }
-        private DateTimeOffset? _explicitNullValueDateCreated = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated? DateCreated { get => _explicitNullValueDateCreated; set { _explicitNullValueDateCreated = value; AdditionalData?.Remove("date_created"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_created"); else _explicitNullProperties?.Remove("date_created"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated? _explicitNullValueDateCreated = default!;
+#nullable restore
+#else
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated DateCreated { get => _explicitNullValueDateCreated; set { _explicitNullValueDateCreated = value; AdditionalData?.Remove("date_created"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_created"); else _explicitNullProperties?.Remove("date_created"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated _explicitNullValueDateCreated = default!;
+#endif
         /// <summary>When to send the message. Required when `status` is `scheduled`, and ignored otherwise.</summary>
-        public DateTimeOffset? DateScheduled { get => _explicitNullValueDateScheduled; set { _explicitNullValueDateScheduled = value; AdditionalData?.Remove("date_scheduled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_scheduled"); else _explicitNullProperties?.Remove("date_scheduled"); } }
-        private DateTimeOffset? _explicitNullValueDateScheduled = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled? DateScheduled { get => _explicitNullValueDateScheduled; set { _explicitNullValueDateScheduled = value; AdditionalData?.Remove("date_scheduled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_scheduled"); else _explicitNullProperties?.Remove("date_scheduled"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled? _explicitNullValueDateScheduled = default!;
+#nullable restore
+#else
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled DateScheduled { get => _explicitNullValueDateScheduled; set { _explicitNullValueDateScheduled = value; AdditionalData?.Remove("date_scheduled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_scheduled"); else _explicitNullProperties?.Remove("date_scheduled"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled _explicitNullValueDateScheduled = default!;
+#endif
         /// <summary>ID of the connected email account to send the email from, prefixed with `emailacct_`. If you leave it out for a draft or an email you send, Close picks the user&apos;s account that matches `sender`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -163,9 +184,16 @@ namespace Soenneker.Close.OpenApiClient.Models
         private string _explicitNullValueEmailAccountId = default!;
 #endif
         /// <summary>Date to create a follow-up task on if the lead doesn&apos;t reply. Only used when `status` is `scheduled`, `outbox` or `sent`, and can&apos;t be before the email is sent.</summary>
-        public DateTimeOffset? FollowupDate { get => _explicitNullValueFollowupDate; set { _explicitNullValueFollowupDate = value; AdditionalData?.Remove("followup_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followup_date"); else _explicitNullProperties?.Remove("followup_date"); } }
-        private DateTimeOffset? _explicitNullValueFollowupDate = default!;
-        /// <summary>Whether to also add the `cc` and `bcc` recipients to the `followup_sequence_id` workflow. Requires `followup_sequence_id`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate? FollowupDate { get => _explicitNullValueFollowupDate; set { _explicitNullValueFollowupDate = value; AdditionalData?.Remove("followup_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followup_date"); else _explicitNullProperties?.Remove("followup_date"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate? _explicitNullValueFollowupDate = default!;
+#nullable restore
+#else
+        public global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate FollowupDate { get => _explicitNullValueFollowupDate; set { _explicitNullValueFollowupDate = value; AdditionalData?.Remove("followup_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followup_date"); else _explicitNullProperties?.Remove("followup_date"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate _explicitNullValueFollowupDate = default!;
+#endif
+        /// <summary>Whether to also add the `cc` and `bcc` recipients to the `followup_sequence_id` workflow. Requires `followup_sequence_id`. `null` means `false`.</summary>
         public bool? FollowupSequenceAddCcBcc { get => _explicitNullValueFollowupSequenceAddCcBcc; set { _explicitNullValueFollowupSequenceAddCcBcc = value; AdditionalData?.Remove("followup_sequence_add_cc_bcc"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("followup_sequence_add_cc_bcc"); else _explicitNullProperties?.Remove("followup_sequence_add_cc_bcc"); } }
         private bool? _explicitNullValueFollowupSequenceAddCcBcc = default!;
         /// <summary>Seconds to wait after the email is sent before the first step of the `followup_sequence_id` workflow. At least 86,400 (one day). Required with `followup_sequence_id`.</summary>
@@ -204,12 +232,12 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>Opens to record. Only allowed when `status` is `sent`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem>? Opens { get => _explicitNullValueOpens; set { _explicitNullValueOpens = value; AdditionalData?.Remove("opens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opens"); else _explicitNullProperties?.Remove("opens"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem>? _explicitNullValueOpens = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn>? Opens { get => _explicitNullValueOpens; set { _explicitNullValueOpens = value; AdditionalData?.Remove("opens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opens"); else _explicitNullProperties?.Remove("opens"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn>? _explicitNullValueOpens = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem> Opens { get => _explicitNullValueOpens; set { _explicitNullValueOpens = value; AdditionalData?.Remove("opens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opens"); else _explicitNullProperties?.Remove("opens"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem> _explicitNullValueOpens = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn> Opens { get => _explicitNullValueOpens; set { _explicitNullValueOpens = value; AdditionalData?.Remove("opens"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("opens"); else _explicitNullProperties?.Remove("opens"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn> _explicitNullValueOpens = default!;
 #endif
         /// <summary>ID of your organization. Defaults to the organization of your API key or OAuth token.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -231,7 +259,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string Sender { get => _explicitNullValueSender; set { _explicitNullValueSender = value; AdditionalData?.Remove("sender"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sender"); else _explicitNullProperties?.Remove("sender"); } }
         private string _explicitNullValueSender = default!;
 #endif
-        /// <summary>Seconds to delay sending, to allow undo. Only used when `status` is `outbox`.</summary>
+        /// <summary>Seconds to delay sending, to allow undo. Only used when `status` is `outbox`, and ignored otherwise. Defaults to 0.</summary>
         public int? SendIn { get => _explicitNullValueSendIn; set { _explicitNullValueSendIn = value; AdditionalData?.Remove("send_in"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("send_in"); else _explicitNullProperties?.Remove("send_in"); } }
         private int? _explicitNullValueSendIn = default!;
         /// <summary>Status of the email. Set `outbox` to send it now, `scheduled` to send it at `date_scheduled`, `draft` to save a draft, or `inbox`, `sent` or `error` to log an email sent or received elsewhere. Only `draft`, `scheduled`, `outbox` and `error` emails can change status, and only to `draft`, `scheduled` or `outbox`.</summary>
@@ -283,6 +311,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public CreateEmailActivity()
         {
             AdditionalData = new Dictionary<string, object>();
+            FollowupSequenceAddCcBcc = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -302,24 +331,24 @@ namespace Soenneker.Close.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(26)
             {
-                { "activity_at", n => { ActivityAt = n.GetDateTimeOffsetValue(); } },
-                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "activity_at", n => { ActivityAt = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt.CreateFromDiscriminatorValue); } },
+                { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn>(global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "bcc", n => { Bcc = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "body_html", n => { BodyHtml = n.GetStringValue(); } },
                 { "body_text", n => { BodyText = n.GetStringValue(); } },
                 { "cc", n => { Cc = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "contact_id", n => { ContactId = n.GetStringValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
-                { "date_created", n => { DateCreated = n.GetDateTimeOffsetValue(); } },
-                { "date_scheduled", n => { DateScheduled = n.GetDateTimeOffsetValue(); } },
+                { "date_created", n => { DateCreated = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated.CreateFromDiscriminatorValue); } },
+                { "date_scheduled", n => { DateScheduled = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled.CreateFromDiscriminatorValue); } },
                 { "email_account_id", n => { EmailAccountId = n.GetStringValue(); } },
-                { "followup_date", n => { FollowupDate = n.GetDateTimeOffsetValue(); } },
+                { "followup_date", n => { FollowupDate = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate.CreateFromDiscriminatorValue); } },
                 { "followup_sequence_add_cc_bcc", n => { FollowupSequenceAddCcBcc = n.GetBoolValue(); } },
                 { "followup_sequence_delay", n => { FollowupSequenceDelay = n.GetIntValue(); } },
                 { "followup_sequence_id", n => { FollowupSequenceId = n.GetStringValue(); } },
                 { "in_reply_to_id", n => { InReplyToId = n.GetStringValue(); } },
                 { "lead_id", n => { LeadId = n.GetStringValue(); } },
-                { "opens", n => { Opens = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem>(global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "opens", n => { Opens = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn>(global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "send_in", n => { SendIn = n.GetIntValue(); } },
                 { "sender", n => { Sender = n.GetStringValue(); } },
@@ -337,24 +366,24 @@ namespace Soenneker.Close.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteDateTimeOffsetValue("activity_at", ActivityAt);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityAttachmentsItem>("attachments", Attachments);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityActivityAt>("activity_at", ActivityAt);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.EmailAttachmentIn>("attachments", Attachments);
             writer.WriteCollectionOfPrimitiveValues<string>("bcc", Bcc);
             writer.WriteStringValue("body_html", BodyHtml);
             writer.WriteStringValue("body_text", BodyText);
             writer.WriteCollectionOfPrimitiveValues<string>("cc", Cc);
             writer.WriteStringValue("contact_id", ContactId);
             writer.WriteStringValue("created_by", CreatedBy);
-            writer.WriteDateTimeOffsetValue("date_created", DateCreated);
-            writer.WriteDateTimeOffsetValue("date_scheduled", DateScheduled);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateCreated>("date_created", DateCreated);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityDateScheduled>("date_scheduled", DateScheduled);
             writer.WriteStringValue("email_account_id", EmailAccountId);
-            writer.WriteDateTimeOffsetValue("followup_date", FollowupDate);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityFollowupDate>("followup_date", FollowupDate);
             writer.WriteBoolValue("followup_sequence_add_cc_bcc", FollowupSequenceAddCcBcc);
             writer.WriteIntValue("followup_sequence_delay", FollowupSequenceDelay);
             writer.WriteStringValue("followup_sequence_id", FollowupSequenceId);
             writer.WriteStringValue("in_reply_to_id", InReplyToId);
             writer.WriteStringValue("lead_id", LeadId);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateEmailActivityOpensItem>("opens", Opens);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.EmailOpenIn>("opens", Opens);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("sender", Sender);
             writer.WriteIntValue("send_in", SendIn);

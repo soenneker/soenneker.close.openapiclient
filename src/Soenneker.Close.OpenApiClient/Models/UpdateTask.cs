@@ -100,7 +100,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>`true` if the task has no due date. Only applies to `lead` tasks, and is ignored on other types.</summary>
         public bool? IsDateless { get => _explicitNullValueIsDateless; set { _explicitNullValueIsDateless = value; AdditionalData?.Remove("is_dateless"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_dateless"); else _explicitNullProperties?.Remove("is_dateless"); } }
         private bool? _explicitNullValueIsDateless = default!;
-        /// <summary>ID of the lead to link the task to. Only `missed_call`, `incoming_sms`, `voicemail` and `answered_detached_call` tasks can change their lead. This also moves the related call or message to the lead.</summary>
+        /// <summary>ID of the lead to link the task to. Only `missed_call`, `incoming_sms`, `voicemail`, `answered_detached_call` and `agent_handled_call` tasks can change their lead. This also moves the related call or message to the lead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadId { get => _explicitNullValueLeadId; set { _explicitNullValueLeadId = value; AdditionalData?.Remove("lead_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lead_id"); else _explicitNullProperties?.Remove("lead_id"); } }
