@@ -103,7 +103,7 @@ namespace Soenneker.Close.OpenApiClient.Contact.Item
         /// Update a contact&apos;s information. Custom field values can be set by including `custom.cf_*` keys in the request body, e.g. `&quot;custom.cf_abc123&quot;: &quot;value&quot;`.For custom fields that accept multiple values, you can use `.add` or `.remove` suffixes to modify the existing list without replacing it:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.Contact"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to a contact. Fields you leave out keep their value.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -176,7 +176,7 @@ namespace Soenneker.Close.OpenApiClient.Contact.Item
         /// Update a contact&apos;s information. Custom field values can be set by including `custom.cf_*` keys in the request body, e.g. `&quot;custom.cf_abc123&quot;: &quot;value&quot;`.For custom fields that accept multiple values, you can use `.add` or `.remove` suffixes to modify the existing list without replacing it:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c.add&quot;: &quot;Wednesday&quot; }```
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">The request body</param>
+        /// <param name="body">Changes to a contact. Fields you leave out keep their value.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

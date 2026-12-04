@@ -36,7 +36,7 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
         /// <summary>
         /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.Set `format=ical` to get the tasks as an iCalendar feed instead of JSON.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.TasksList200Response"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.TaskList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -46,11 +46,11 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.TasksList200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.TaskList?> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.TasksList200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.TaskList> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -64,12 +64,12 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.TasksList200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.TasksList200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.TaskList>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.TaskList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a task. Set `_type` to `lead` for a task on a lead, or to `outgoing_call` for a task to call one of the lead&apos;s contacts. Other types of tasks can&apos;t be created. `_type` defaults to `lead`.Close emails the assignee about a new incomplete task, unless they&apos;re also its creator. Set `disable_notification` or `date_created` to skip the email. Returns 400 once the lead has more than 300 incomplete tasks.Returns 403 if the lead is one you can&apos;t see.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.TasksCreate200Response"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.TaskObject"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -80,11 +80,11 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.TasksCreate200Response?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateTask body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.TaskObject?> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateTask body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.TasksCreate200Response> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateTask body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.TaskObject> PostAsync(global::Soenneker.Close.OpenApiClient.Models.CreateTask body, Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderPostQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -99,7 +99,7 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.TasksCreate200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.TasksCreate200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.TaskObject>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.TaskObject.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Apply the same changes to every task that matches the filters, and return how many tasks were updated. Takes the same filters as `GET /task/`, as query params or in the `_params` body key. The other body fields are the changes to make, e.g.:```json{&quot;_params&quot;: {&quot;id__in&quot;: &quot;task_A,task_B,task_C&quot;}, &quot;is_complete&quot;: true}```One call updates at most `_limit` tasks, and the response doesn&apos;t say whether more tasks matched. Repeat the call to update the rest. Returns 400 if `id__in` lists 1000 or more IDs.Returns 400 if some tasks couldn&apos;t be updated, with `count` set to the number that were, and the reasons in `errors`. Also returns 400 if any of the tasks is assigned to someone else and you don&apos;t have the permission to manage other users&apos; tasks.

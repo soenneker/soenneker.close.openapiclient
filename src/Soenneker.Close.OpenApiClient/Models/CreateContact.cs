@@ -55,12 +55,12 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>Email addresses of the contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem>? Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem>? _explicitNullValueEmails = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn>? Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn>? _explicitNullValueEmails = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem> Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem> _explicitNullValueEmails = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn> Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; AdditionalData?.Remove("emails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn> _explicitNullValueEmails = default!;
 #endif
         /// <summary>ID of the lead to add the contact to. If omitted, a new lead is created for the contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -75,22 +75,22 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>Full name of the contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string? _explicitNullValueName = default!;
+        public global::Soenneker.Close.OpenApiClient.Models.CreateContactName? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateContactName? _explicitNullValueName = default!;
 #nullable restore
 #else
-        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string _explicitNullValueName = default!;
+        public global::Soenneker.Close.OpenApiClient.Models.CreateContactName Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateContactName _explicitNullValueName = default!;
 #endif
         /// <summary>Phone numbers of the contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem>? Phones { get => _explicitNullValuePhones; set { _explicitNullValuePhones = value; AdditionalData?.Remove("phones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phones"); else _explicitNullProperties?.Remove("phones"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem>? _explicitNullValuePhones = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn>? Phones { get => _explicitNullValuePhones; set { _explicitNullValuePhones = value; AdditionalData?.Remove("phones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phones"); else _explicitNullProperties?.Remove("phones"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn>? _explicitNullValuePhones = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem> Phones { get => _explicitNullValuePhones; set { _explicitNullValuePhones = value; AdditionalData?.Remove("phones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phones"); else _explicitNullProperties?.Remove("phones"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem> _explicitNullValuePhones = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn> Phones { get => _explicitNullValuePhones; set { _explicitNullValuePhones = value; AdditionalData?.Remove("phones"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phones"); else _explicitNullProperties?.Remove("phones"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn> _explicitNullValuePhones = default!;
 #endif
         /// <summary>IANA timezone ID to set manually for the contact, e.g. `America/New_York`. If omitted or null, the timezone is inferred from the contact&apos;s phone numbers</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -105,22 +105,22 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>Job title of the contact, e.g. `CEO`</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
-        private string? _explicitNullValueTitle = default!;
+        public global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle? _explicitNullValueTitle = default!;
 #nullable restore
 #else
-        public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
-        private string _explicitNullValueTitle = default!;
+        public global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle _explicitNullValueTitle = default!;
 #endif
         /// <summary>URLs associated with the contact</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem>? Urls { get => _explicitNullValueUrls; set { _explicitNullValueUrls = value; AdditionalData?.Remove("urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urls"); else _explicitNullProperties?.Remove("urls"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem>? _explicitNullValueUrls = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn>? Urls { get => _explicitNullValueUrls; set { _explicitNullValueUrls = value; AdditionalData?.Remove("urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urls"); else _explicitNullProperties?.Remove("urls"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn>? _explicitNullValueUrls = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem> Urls { get => _explicitNullValueUrls; set { _explicitNullValueUrls = value; AdditionalData?.Remove("urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urls"); else _explicitNullProperties?.Remove("urls"); } }
-        private List<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem> _explicitNullValueUrls = default!;
+        public List<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn> Urls { get => _explicitNullValueUrls; set { _explicitNullValueUrls = value; AdditionalData?.Remove("urls"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("urls"); else _explicitNullProperties?.Remove("urls"); } }
+        private List<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn> _explicitNullValueUrls = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Close.OpenApiClient.Models.CreateContact"/> and sets the default values.
@@ -149,13 +149,13 @@ namespace Soenneker.Close.OpenApiClient.Models
             {
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "date_created", n => { DateCreated = n.GetDateTimeOffsetValue(); } },
-                { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem>(global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn>(global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "lead_id", n => { LeadId = n.GetStringValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
-                { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem>(global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "name", n => { Name = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateContactName>(global::Soenneker.Close.OpenApiClient.Models.CreateContactName.CreateFromDiscriminatorValue); } },
+                { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn>(global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "timezone", n => { Timezone = n.GetStringValue(); } },
-                { "title", n => { Title = n.GetStringValue(); } },
-                { "urls", n => { Urls = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem>(global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "title", n => { Title = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle>(global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle.CreateFromDiscriminatorValue); } },
+                { "urls", n => { Urls = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn>(global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -167,13 +167,13 @@ namespace Soenneker.Close.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("created_by", CreatedBy);
             writer.WriteDateTimeOffsetValue("date_created", DateCreated);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactEmailsItem>("emails", Emails);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactEmailIn>("emails", Emails);
             writer.WriteStringValue("lead_id", LeadId);
-            writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactPhonesItem>("phones", Phones);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateContactName>("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactPhoneIn>("phones", Phones);
             writer.WriteStringValue("timezone", Timezone);
-            writer.WriteStringValue("title", Title);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.CreateContactUrlsItem>("urls", Urls);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateContactTitle>("title", Title);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.ContactUrlIn>("urls", Urls);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
