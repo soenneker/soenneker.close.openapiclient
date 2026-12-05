@@ -21666,7 +21666,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LeadsList200Response"
+                  "$ref": "#/components/schemas/LeadList"
                 },
                 "example": {
                   "data": [
@@ -48879,6 +48879,38 @@
           ]
         }
       },
+      "LeadList": {
+        "title": "LeadList",
+        "required": [
+          "data",
+          "has_more",
+          "total_results"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "title": "Data",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Lead"
+            },
+            "description": "The results on this page."
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "description": "Whether more results exist after this page."
+          },
+          "total_results": {
+            "title": "Total Results",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Number of results that match the filters, on all pages. Can be \u0060null\u0060 if the count isn\u0027t available."
+          }
+        }
+      },
       "LeadMergeActivity": {
         "title": "LeadMergeActivity",
         "required": [
@@ -69979,26 +70011,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/IntegrationLink"
-            },
-            "description": "The results on this page."
-          },
-          "has_more": {
-            "type": "boolean",
-            "description": "Whether more results exist after this page."
-          }
-        }
-      },
-      "LeadsList200Response": {
-        "required": [
-          "data",
-          "has_more"
-        ],
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Lead"
             },
             "description": "The results on this page."
           },

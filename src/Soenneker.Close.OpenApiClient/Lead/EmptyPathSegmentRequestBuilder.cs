@@ -36,7 +36,7 @@ namespace Soenneker.Close.OpenApiClient.Lead
         /// <summary>
         /// List the leads in your organization, most recently updated first. Only leads you have access to are returned.Results come from the search index, so a lead you just created or updated may not appear immediately.Use `_fields` to return only the fields you need, or `_fields=_all` to also include optional fields such as `primary_email`, `primary_phone` and `contact_ids`. Custom field values appear as `custom.{custom_field_id}` keys.Results are paginated with `_limit` and `_skip`.To filter leads, use [Advanced Filtering](https://developer.close.com/api/resources/advanced-filtering).To retrieve more leads than this endpoint allows, use [Exports](https://developer.close.com/api/resources/exports).
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.LeadsList200Response"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.LeadList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.BadRequestResponseError">When receiving a 400 status code</exception>
@@ -45,11 +45,11 @@ namespace Soenneker.Close.OpenApiClient.Lead
         /// <exception cref="global::Soenneker.Close.OpenApiClient.Models.RateLimitError">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.LeadsList200Response?> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Lead.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.LeadList?> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Lead.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Close.OpenApiClient.Models.LeadsList200Response> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Lead.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Close.OpenApiClient.Models.LeadList> GetAsync(Action<RequestConfiguration<global::Soenneker.Close.OpenApiClient.Lead.EmptyPathSegmentRequestBuilder.EmptyPathSegmentRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -62,7 +62,7 @@ namespace Soenneker.Close.OpenApiClient.Lead
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.LeadsList200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.LeadsList200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.LeadList>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.LeadList.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Create a lead. You can include its contacts, addresses and custom fields in the same request. Activities, tasks and opportunities must be created separately.Returns the created lead.**Custom fields**: set a custom field by setting `custom.{custom_field_id}` to its value, e.g.:```json{ &quot;custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c&quot;: &quot;value&quot;, &quot;custom.cf_8wtBWsdRU2Fur7GDnEeXQ7ra2Vu7R4hG1SNYdiEhh0F&quot;: &quot;other value&quot; }```For a custom field with `accepts_multiple_values: true`, pass the full list of values, e.g. `[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]`.See [Custom Fields](https://developer.close.com/api/resources/custom-fields) for more details.

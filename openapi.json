@@ -19176,24 +19176,7 @@
                   "total_results": 1
                 },
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "data": {
-                      "description": "The results on this page.",
-                      "items": {
-                        "$ref": "#/components/schemas/Lead"
-                      },
-                      "type": "array"
-                    },
-                    "has_more": {
-                      "description": "Whether more results exist after this page.",
-                      "type": "boolean"
-                    }
-                  },
-                  "required": [
-                    "data",
-                    "has_more"
-                  ]
+                  "$ref": "#/components/schemas/LeadList"
                 }
               }
             },
@@ -50822,6 +50805,42 @@
             "description": "Value of the custom field with ID `custom_field_id`, keyed as `custom.{custom_field_id}` (e.g. `custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c`). The shape depends on the field's type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value."
           }
         }
+      },
+      "LeadList": {
+        "title": "LeadList",
+        "type": "object",
+        "properties": {
+          "data": {
+            "title": "Data",
+            "description": "The results on this page.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Lead"
+            }
+          },
+          "has_more": {
+            "title": "Has More",
+            "description": "Whether more results exist after this page.",
+            "type": "boolean"
+          },
+          "total_results": {
+            "title": "Total Results",
+            "description": "Number of results that match the filters, on all pages. Can be `null` if the count isn't available.",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "has_more",
+          "total_results"
+        ]
       },
       "LeadMergeActivity": {
         "title": "LeadMergeActivity",
