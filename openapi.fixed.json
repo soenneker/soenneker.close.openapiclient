@@ -22425,6 +22425,13 @@
                     ],
                     "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk"
                   }
+                },
+                "custom_fields": {
+                  "summary": "Set a custom field and add a value to a multi-value custom field",
+                  "value": {
+                    "custom.cf_ORxgoOQ5YH1p7lDQzFJ88b4z0j7PLLTRaG66m8bmcKv": "Referral",
+                    "custom.cf_nenE344jkwrjyRRezwsf8b4V1MCoXWIDHIStmFavZks.add": "Choice 3"
+                  }
                 }
               }
             }
@@ -22596,6 +22603,80 @@
                       "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
                       "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
                       "status_label": "Qualified",
+                      "tasks": [],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "updated_by_name": "John Doe",
+                      "url": "http://thebluthcompany.tumblr.com/"
+                    }
+                  },
+                  "custom_fields": {
+                    "summary": "Set a custom field and add a value to a multi-value custom field",
+                    "value": {
+                      "addresses": [],
+                      "contacts": [
+                        {
+                          "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "created_by_agent_id": null,
+                          "date_created": "2013-02-20T05:30:24.844000\u002B00:00",
+                          "date_updated": "2013-02-20T05:30:24.844000\u002B00:00",
+                          "display_name": "Gob",
+                          "emails": [
+                            {
+                              "email": "gob@example.com",
+                              "is_unsubscribed": false,
+                              "type": "office"
+                            }
+                          ],
+                          "id": "cont_qpjDKxbN3WWsuhaJjg2Qr9pkqHqe1yviZ5BS0dEyz05",
+                          "integration_links": [
+                            {
+                              "name": "Google search",
+                              "url": "https://www.google.com/search?q=Gob"
+                            }
+                          ],
+                          "lead_id": "lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty",
+                          "name": "Gob",
+                          "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                          "phones": [
+                            {
+                              "country": "US",
+                              "phone": "\u002B18004445555",
+                              "phone_formatted": "\u002B1 800-444-5555",
+                              "type": "office"
+                            }
+                          ],
+                          "timezone": null,
+                          "timezone_source": null,
+                          "title": "sr. vice president",
+                          "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "updated_by_agent_id": null,
+                          "urls": []
+                        }
+                      ],
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "created_by_name": "John Doe",
+                      "custom.cf_FSYEbxYJFsnY9tN1OTAPIF33j7Sw5Lb7Eawll7JzoNh": "Segway",
+                      "custom.cf_ORxgoOQ5YH1p7lDQzFJ88b4z0j7PLLTRaG66m8bmcKv": "Referral",
+                      "custom.cf_bA7SU4vqaefQLuK5UjZMVpbfHK4SVujTJ9unKCIlTvI": "Real Estate",
+                      "custom.cf_nenE344jkwrjyRRezwsf8b4V1MCoXWIDHIStmFavZks": [
+                        "Choice 1",
+                        "Choice 2",
+                        "Choice 3"
+                      ],
+                      "date_created": "2013-02-20T05:30:24.854000\u002B00:00",
+                      "date_updated": "2013-02-20T05:43:41.622000\u002B00:00",
+                      "description": "Best. Show. Ever.",
+                      "display_name": "Bluth Company",
+                      "html_url": "https://app.close.com/lead/lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty/",
+                      "id": "lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty",
+                      "integration_links": [],
+                      "name": "Bluth Company",
+                      "opportunities": [],
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "status_id": "stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                      "status_label": "Potential",
                       "tasks": [],
                       "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
                       "updated_by_agent_id": null,
@@ -43677,8 +43758,8 @@
       },
       "CreateLead": {
         "patternProperties": {
-          "^custom\\.(cf|lcf|ccf|acf|gcf|scf)_[A-Za-z0-9]\u002B(\\.(add|remove))?$": {
-            "description": "Value of the custom field with ID \u0060custom_field_id\u0060, keyed as \u0060custom.{custom_field_id}\u0060 (e.g. \u0060custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\u0060). The shape depends on the field\u0027s type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. Set the value to null to clear the field. For fields that accept multiple values, append \u0060.add\u0060 or \u0060.remove\u0060 to the key (e.g. \u0060custom.{custom_field_id}.add\u0060) to add or remove a single value."
+          "^custom\\.(cf|lcf|ccf|acf|gcf|scf)_[A-Za-z0-9]\u002B$": {
+            "description": "Value of the custom field with ID \u0060custom_field_id\u0060, keyed as \u0060custom.{custom_field_id}\u0060 (e.g. \u0060custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c\u0060). The shape depends on the field\u0027s type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. A null value is ignored and leaves the field unset."
           }
         },
         "title": "CreateLead",
@@ -61462,7 +61543,7 @@
             "items": {
               "$ref": "#/components/schemas/UpdateLeadAddress"
             },
-            "description": "Addresses of the lead, up to 100. Replaces all of the lead\u0027s addresses: include its current addresses to keep them, or pass \u0060[]\u0060 to remove them all."
+            "description": "Addresses of the lead, up to 100. Replaces all of the lead\u0027s addresses: include its current addresses to keep them, or pass \u0060[]\u0060 or \u0060null\u0060 to remove them all."
           },
           "contacts": {
             "title": "Contacts",
@@ -61473,7 +61554,7 @@
             "items": {
               "$ref": "#/components/schemas/UpdateLeadContact"
             },
-            "description": "Contacts to update or add, up to 300 in total. A contact with an \u0060id\u0060 updates that existing contact, and one without an \u0060id\u0060 is added. Existing contacts that aren\u0027t listed are kept."
+            "description": "Contacts to update or add, up to 300 in total. A contact with an \u0060id\u0060 updates that existing contact, and one without an \u0060id\u0060 is added. Existing contacts that aren\u0027t listed are kept. \u0060null\u0060 is ignored."
           },
           "description": {
             "title": "Description",
@@ -61497,7 +61578,7 @@
               "null",
               "string"
             ],
-            "description": "Label of the lead\u0027s status, e.g. \u0060Potential\u0060, matched ignoring case. Using \u0060status_id\u0060 instead is recommended, so renaming a status doesn\u0027t break your integration. Pass either \u0060status\u0060 or \u0060status_id\u0060, not both."
+            "description": "Label of the lead\u0027s status, e.g. \u0060Potential\u0060, matched ignoring case. Using \u0060status_id\u0060 instead is recommended, so renaming a status doesn\u0027t break your integration. Pass either \u0060status\u0060 or \u0060status_id\u0060, not both. \u0060null\u0060 is ignored and keeps the current status."
           },
           "status_id": {
             "title": "Status ID",
@@ -61505,7 +61586,7 @@
               "null",
               "string"
             ],
-            "description": "ID of the lead\u0027s status, e.g. \u0060stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk\u0060. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses)."
+            "description": "ID of the lead\u0027s status, e.g. \u0060stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk\u0060. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses). \u0060null\u0060 is ignored and keeps the current status."
           },
           "url": {
             "title": "URL",

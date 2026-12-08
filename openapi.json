@@ -19713,6 +19713,13 @@
                     ],
                     "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk"
                   }
+                },
+                "custom_fields": {
+                  "summary": "Set a custom field and add a value to a multi-value custom field",
+                  "value": {
+                    "custom.cf_ORxgoOQ5YH1p7lDQzFJ88b4z0j7PLLTRaG66m8bmcKv": "Referral",
+                    "custom.cf_nenE344jkwrjyRRezwsf8b4V1MCoXWIDHIStmFavZks.add": "Choice 3"
+                  }
                 }
               },
               "schema": {
@@ -19889,6 +19896,80 @@
                       "updated_by_name": "John Doe",
                       "url": "http://thebluthcompany.tumblr.com/"
                     }
+                  },
+                  "custom_fields": {
+                    "summary": "Set a custom field and add a value to a multi-value custom field",
+                    "value": {
+                      "addresses": [],
+                      "contacts": [
+                        {
+                          "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "created_by_agent_id": null,
+                          "date_created": "2013-02-20T05:30:24.844000+00:00",
+                          "date_updated": "2013-02-20T05:30:24.844000+00:00",
+                          "display_name": "Gob",
+                          "emails": [
+                            {
+                              "email": "gob@example.com",
+                              "is_unsubscribed": false,
+                              "type": "office"
+                            }
+                          ],
+                          "id": "cont_qpjDKxbN3WWsuhaJjg2Qr9pkqHqe1yviZ5BS0dEyz05",
+                          "integration_links": [
+                            {
+                              "name": "Google search",
+                              "url": "https://www.google.com/search?q=Gob"
+                            }
+                          ],
+                          "lead_id": "lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty",
+                          "name": "Gob",
+                          "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                          "phones": [
+                            {
+                              "country": "US",
+                              "phone": "+18004445555",
+                              "phone_formatted": "+1 800-444-5555",
+                              "type": "office"
+                            }
+                          ],
+                          "timezone": null,
+                          "timezone_source": null,
+                          "title": "sr. vice president",
+                          "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "updated_by_agent_id": null,
+                          "urls": []
+                        }
+                      ],
+                      "created_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "created_by_agent_id": null,
+                      "created_by_name": "John Doe",
+                      "custom.cf_FSYEbxYJFsnY9tN1OTAPIF33j7Sw5Lb7Eawll7JzoNh": "Segway",
+                      "custom.cf_ORxgoOQ5YH1p7lDQzFJ88b4z0j7PLLTRaG66m8bmcKv": "Referral",
+                      "custom.cf_bA7SU4vqaefQLuK5UjZMVpbfHK4SVujTJ9unKCIlTvI": "Real Estate",
+                      "custom.cf_nenE344jkwrjyRRezwsf8b4V1MCoXWIDHIStmFavZks": [
+                        "Choice 1",
+                        "Choice 2",
+                        "Choice 3"
+                      ],
+                      "date_created": "2013-02-20T05:30:24.854000+00:00",
+                      "date_updated": "2013-02-20T05:43:41.622000+00:00",
+                      "description": "Best. Show. Ever.",
+                      "display_name": "Bluth Company",
+                      "html_url": "https://app.close.com/lead/lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty/",
+                      "id": "lead_70jZ5hiVt5X31MZ3vJ0R0GJMqJEihkoF7TtSVFbN2ty",
+                      "integration_links": [],
+                      "name": "Bluth Company",
+                      "opportunities": [],
+                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                      "status_id": "stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                      "status_label": "Potential",
+                      "tasks": [],
+                      "updated_by": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                      "updated_by_agent_id": null,
+                      "updated_by_name": "John Doe",
+                      "url": "http://thebluthcompany.tumblr.com/"
+                    }
                   }
                 },
                 "schema": {
@@ -19936,6 +20017,7 @@
           "200": {
             "content": {
               "application/json": {
+                "example": {},
                 "schema": {
                   "$ref": "#/components/schemas/EmptyResponse"
                 }
@@ -40261,8 +40343,8 @@
           }
         },
         "patternProperties": {
-          "^custom\\.(cf|lcf|ccf|acf|gcf|scf)_[A-Za-z0-9]+(\\.(add|remove))?$": {
-            "description": "Value of the custom field with ID `custom_field_id`, keyed as `custom.{custom_field_id}` (e.g. `custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c`). The shape depends on the field's type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. Set the value to null to clear the field. For fields that accept multiple values, append `.add` or `.remove` to the key (e.g. `custom.{custom_field_id}.add`) to add or remove a single value."
+          "^custom\\.(cf|lcf|ccf|acf|gcf|scf)_[A-Za-z0-9]+$": {
+            "description": "Value of the custom field with ID `custom_field_id`, keyed as `custom.{custom_field_id}` (e.g. `custom.cf_v6S011I6MqcbVvB2FA5Nk8dr5MkL8sWuCiG8cUleO9c`). The shape depends on the field's type: a string, a number, or an array of strings for fields that accept multiple values. Hidden fields may hold any JSON value. A null value is ignored and leaves the field unset."
           }
         }
       },
@@ -65667,7 +65749,7 @@
         "properties": {
           "addresses": {
             "title": "Addresses",
-            "description": "Addresses of the lead, up to 100. Replaces all of the lead's addresses: include its current addresses to keep them, or pass `[]` to remove them all.",
+            "description": "Addresses of the lead, up to 100. Replaces all of the lead's addresses: include its current addresses to keep them, or pass `[]` or `null` to remove them all.",
             "anyOf": [
               {
                 "type": "array",
@@ -65682,7 +65764,7 @@
           },
           "contacts": {
             "title": "Contacts",
-            "description": "Contacts to update or add, up to 300 in total. A contact with an `id` updates that existing contact, and one without an `id` is added. Existing contacts that aren't listed are kept.",
+            "description": "Contacts to update or add, up to 300 in total. A contact with an `id` updates that existing contact, and one without an `id` is added. Existing contacts that aren't listed are kept. `null` is ignored.",
             "anyOf": [
               {
                 "type": "array",
@@ -65721,7 +65803,7 @@
           },
           "status": {
             "title": "Status",
-            "description": "Label of the lead's status, e.g. `Potential`, matched ignoring case. Using `status_id` instead is recommended, so renaming a status doesn't break your integration. Pass either `status` or `status_id`, not both.",
+            "description": "Label of the lead's status, e.g. `Potential`, matched ignoring case. Using `status_id` instead is recommended, so renaming a status doesn't break your integration. Pass either `status` or `status_id`, not both. `null` is ignored and keeps the current status.",
             "anyOf": [
               {
                 "type": "string"
@@ -65733,7 +65815,7 @@
           },
           "status_id": {
             "title": "Status ID",
-            "description": "ID of the lead's status, e.g. `stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk`. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses).",
+            "description": "ID of the lead's status, e.g. `stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk`. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses). `null` is ignored and keeps the current status.",
             "anyOf": [
               {
                 "type": "string"

@@ -35,7 +35,7 @@ namespace Soenneker.Close.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Addresses of the lead, up to 100. Replaces all of the lead&apos;s addresses: include its current addresses to keep them, or pass `[]` to remove them all.</summary>
+        /// <summary>Addresses of the lead, up to 100. Replaces all of the lead&apos;s addresses: include its current addresses to keep them, or pass `[]` or `null` to remove them all.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Close.OpenApiClient.Models.UpdateLeadAddress>? Addresses { get => _explicitNullValueAddresses; set { _explicitNullValueAddresses = value; AdditionalData?.Remove("addresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addresses"); else _explicitNullProperties?.Remove("addresses"); } }
@@ -45,7 +45,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public List<global::Soenneker.Close.OpenApiClient.Models.UpdateLeadAddress> Addresses { get => _explicitNullValueAddresses; set { _explicitNullValueAddresses = value; AdditionalData?.Remove("addresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("addresses"); else _explicitNullProperties?.Remove("addresses"); } }
         private List<global::Soenneker.Close.OpenApiClient.Models.UpdateLeadAddress> _explicitNullValueAddresses = default!;
 #endif
-        /// <summary>Contacts to update or add, up to 300 in total. A contact with an `id` updates that existing contact, and one without an `id` is added. Existing contacts that aren&apos;t listed are kept.</summary>
+        /// <summary>Contacts to update or add, up to 300 in total. A contact with an `id` updates that existing contact, and one without an `id` is added. Existing contacts that aren&apos;t listed are kept. `null` is ignored.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Close.OpenApiClient.Models.UpdateLeadContact>? Contacts { get => _explicitNullValueContacts; set { _explicitNullValueContacts = value; AdditionalData?.Remove("contacts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("contacts"); else _explicitNullProperties?.Remove("contacts"); } }
@@ -75,7 +75,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Label of the lead&apos;s status, e.g. `Potential`, matched ignoring case. Using `status_id` instead is recommended, so renaming a status doesn&apos;t break your integration. Pass either `status` or `status_id`, not both.</summary>
+        /// <summary>Label of the lead&apos;s status, e.g. `Potential`, matched ignoring case. Using `status_id` instead is recommended, so renaming a status doesn&apos;t break your integration. Pass either `status` or `status_id`, not both. `null` is ignored and keeps the current status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
@@ -85,7 +85,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private string _explicitNullValueStatus = default!;
 #endif
-        /// <summary>ID of the lead&apos;s status, e.g. `stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk`. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses).</summary>
+        /// <summary>ID of the lead&apos;s status, e.g. `stat_1ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk`. See [Lead Statuses](https://developer.close.com/api/resources/lead-statuses). `null` is ignored and keeps the current status.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StatusId { get => _explicitNullValueStatusId; set { _explicitNullValueStatusId = value; AdditionalData?.Remove("status_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_id"); else _explicitNullProperties?.Remove("status_id"); } }
