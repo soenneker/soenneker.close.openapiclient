@@ -314,6 +314,7 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
             public string LeadId { get; set; }
 #endif
             /// <summary>Deprecated: use [Advanced Filtering](https://developer.close.com/api/resources/advanced-filtering) instead. Search query in Close&apos;s search syntax. Only return opportunities on leads that match it. Can&apos;t be combined with `lead_saved_search_id`.</summary>
+            [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("lead_query")]
@@ -347,6 +348,7 @@ namespace Soenneker.Close.OpenApiClient.Opportunity
             public string OrderBy { get; set; }
 #endif
             /// <summary>Deprecated: use [Advanced Filtering](https://developer.close.com/api/resources/advanced-filtering) instead. Search query in Close&apos;s search syntax, matched against opportunity fields, e.g. `note:important` or `status_change(old_status:active new_status:won date:yesterday)`</summary>
+            [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("query")]

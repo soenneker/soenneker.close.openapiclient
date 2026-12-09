@@ -619,6 +619,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -1425,6 +1431,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -1721,6 +1733,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -2408,6 +2426,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -3580,6 +3604,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -4221,6 +4251,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -4534,6 +4570,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -4840,6 +4882,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -5234,6 +5282,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -6034,6 +6088,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -6725,6 +6785,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -7507,6 +7573,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -7925,6 +7997,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -8344,6 +8422,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -8671,6 +8755,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -9134,6 +9224,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -9678,6 +9774,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -10051,6 +10153,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -10444,6 +10552,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -10831,6 +10945,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -12280,6 +12400,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -19540,6 +19666,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -19677,6 +19809,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -20089,6 +20227,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -20613,6 +20757,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -21851,6 +22001,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -22894,6 +23050,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -24083,6 +24245,7 @@
             "name": "query",
             "in": "query",
             "description": "Deprecated: use [Advanced Filtering](https://developer.close.com/api/resources/advanced-filtering) instead. Search query in Close\u0027s search syntax, matched against opportunity fields, e.g. \u0060note:important\u0060 or \u0060status_change(old_status:active new_status:won date:yesterday)\u0060",
+            "deprecated": true,
             "schema": {
               "title": "Query",
               "type": [
@@ -24096,6 +24259,7 @@
             "name": "lead_query",
             "in": "query",
             "description": "Deprecated: use [Advanced Filtering](https://developer.close.com/api/resources/advanced-filtering) instead. Search query in Close\u0027s search syntax. Only return opportunities on leads that match it. Can\u0027t be combined with \u0060lead_saved_search_id\u0060.",
+            "deprecated": true,
             "schema": {
               "title": "Lead Query",
               "type": [
@@ -24339,6 +24503,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -25320,6 +25490,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -25913,6 +26089,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       }
     },
@@ -27095,6 +27277,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -29713,6 +29901,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -35476,6 +35670,12 @@
             "description": "Too many requests. The global API rate limiter returns an empty body. Other rate and operation limits return a \u0060RateLimitError\u0060 body. Wait for the number of seconds in the \u0060retry-after\u0060 header before retrying.",
             "$ref": "#/components/responses/TooManyRequests"
           }
+        },
+        "x-fern-pagination": {
+          "has-next-page": "$response.has_more",
+          "offset": "$request._skip",
+          "results": "$response.data",
+          "step": "$request._limit"
         }
       },
       "post": {
@@ -64806,7 +65006,8 @@
               "type": "null"
             }
           ],
-          "description": "Deprecated: use \u0060suggested_action\u0060 instead. Why the opportunity is stalled and a suggested next step. Only returned when requested in \u0060_fields\u0060."
+          "description": "Deprecated: use \u0060suggested_action\u0060 instead. Why the opportunity is stalled and a suggested next step. Only returned when requested in \u0060_fields\u0060.",
+          "deprecated": true
         }
       },
       "OpportunitySearchResultSuggestedAction": {
@@ -101449,7 +101650,8 @@
             "type": "null"
           }
         ],
-        "description": "Deprecated: use \u0060suggested_action\u0060 instead. Why the opportunity is stalled and a suggested next step. Only returned when requested in \u0060_fields\u0060."
+        "description": "Deprecated: use \u0060suggested_action\u0060 instead. Why the opportunity is stalled and a suggested next step. Only returned when requested in \u0060_fields\u0060.",
+        "deprecated": true
       }
     },
     "OpportunitySuggestedActionComposed": {
