@@ -36,7 +36,7 @@ namespace Soenneker.Close.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>When newer emails made the summary out of date, or `null` if it hasn&apos;t expired.</summary>
+        /// <summary>When the summary was marked out of date, or `null` if no expiration date was recorded before the feature was retired.</summary>
         public DateTimeOffset? ExpiredAt { get => _explicitNullValueExpiredAt; set { _explicitNullValueExpiredAt = value; AdditionalData?.Remove("expired_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expired_at"); else _explicitNullProperties?.Remove("expired_at"); } }
         private DateTimeOffset? _explicitNullValueExpiredAt = default!;
         /// <summary>Your rating of the summary. Left out if you haven&apos;t rated it.</summary>
@@ -52,7 +52,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <summary>When the summary was generated, or `null` if it hasn&apos;t been generated yet.</summary>
         public DateTimeOffset? GeneratedAt { get => _explicitNullValueGeneratedAt; set { _explicitNullValueGeneratedAt = value; AdditionalData?.Remove("generated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("generated_at"); else _explicitNullProperties?.Remove("generated_at"); } }
         private DateTimeOffset? _explicitNullValueGeneratedAt = default!;
-        /// <summary>Status of the summary.</summary>
+        /// <summary>Always `expired` because email thread summary generation has been retired.</summary>
         public global::Soenneker.Close.OpenApiClient.Models.SummaryStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Close.OpenApiClient.Models.SummaryStatus? _explicitNullValueStatus = default!;
         /// <summary>`summary_text` rendered as HTML, or `null`.</summary>

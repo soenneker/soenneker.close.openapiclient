@@ -23889,7 +23889,7 @@
           "opportunities"
         ],
         "summary": "List or filter opportunities",
-        "description": "List the opportunities in your organization, most recently created first. Only opportunities you have access to are returned.\n\n* All opportunity list responses contain the following aggregate values about all the matching objects (regardless of pagination / limits):\n    * \u0060total_results\u0060: the total number of objects,\n    * \u0060count_by_value_period\u0060: a dictionary containing the number of opportunities by value period, e.g. \u0060{ \u0027one_time\u0027: 2, \u0027annual\u0027: 1, \u0027monthly\u0027: 1 }\u0060,\n    * \u0060total_value_one_time\u0060: the sum of the values of all one time opportunities,\n    * \u0060total_value_monthly\u0060: the sum of the values of all monthly opportunities,\n    * \u0060total_value_annual\u0060: the sum of the values of all annual opportunities,\n    * \u0060total_value_annualized\u0060: the sum of the values of all opportunities where monthly opportunity values are multiplied by 12,\n    * \u0060expected_value_one_time\u0060: the sum of the values of all one time opportunities multiplied by their confidence,\n    * \u0060expected_value_monthly\u0060: the sum of the values of all monthly opportunities multiplied by their confidence,\n    * \u0060expected_value_annual\u0060: the sum of the values of all annual opportunities multiplied by their confidence,\n    * \u0060expected_value_annualized\u0060: the sum of the values of all opportunities multiplied by their confidence where monthly opportunity values are multiplied by 12,\n* When grouping results with \u0060_group_by\u0060, the \u0060data\u0060 array contains a list of groups instead of objects. A group consists of the following fields:\n    * \u0060key\u0060 containing a unique group key,\n    * \u0060objects\u0060 containing the list of objects for the given group,\n    * \u0060total_results\u0060 containing the number of total objects for the given group,\n    * all aggregate values for the given group,\n    * if grouping by year: \u0060year\u0060, containing the year for the given group,\n    * if grouping by month: \u0060year\u0060 and \u0060month\u0060, containing the year and month (1-12) for the given group,\n    * if grouping by quarter: \u0060year\u0060 and \u0060quarter\u0060, containing the year and quarter (1-4) for the given group,\n    * if grouping by week: \u0060weekyear\u0060 and \u0060week\u0060, containing the ISO week year and ISO week number for the given group,\n    * if grouping by user: \u0060user_id\u0060 and \u0060user_name\u0060, containing the user ID and full name of the user for the given group.\n\n    Note that pagination still applies to objects and not groups. The last or first group may be cut off during pagination, therefore \u0060total_results\u0060 may not match the length of \u0060objects\u0060. When paginating, the \u0060key\u0060 value may be used to combine groups across multiple pages. Sorting using \u0060_order_by\u0060 may be applied and sorts the items within each of the groups. When grouping by \u0060user_id\u0060, results are ordered by the user\u0027s full name.",
+        "description": "List the opportunities in your organization, most recently created first. Only opportunities you have access to are returned.\n\n* Every response also carries aggregates over all the matching opportunities, regardless of pagination: \u0060total_results\u0060, \u0060count_by_value_period\u0060, the value sums \u0060total_value_*\u0060 and \u0060expected_value_*\u0060, and their \u0060*_formatted\u0060 versions. See the response schema for each one.\n* With \u0060_group_by\u0060, \u0060data\u0060 holds groups of opportunities instead of opportunities: see \u0060OpportunityGroup\u0060 for the fields of a group. \u0060_limit\u0060 and \u0060_skip\u0060 count opportunities, not groups: a page holds up to \u0060_limit\u0060 opportunities, grouped. So a group can start on one page and continue on the next, with the same \u0060key\u0060 on both pages, and its \u0060objects\u0060 then hold only the opportunities on that page. A group\u0027s \u0060total_results\u0060 and aggregates always cover all of its opportunities, on all pages. \u0060_order_by\u0060 sorts the opportunities within each group. Groups by user are ordered by the user\u0027s full name. When grouping by \u0060date_won\u0060, opportunities without \u0060date_won\u0060 come first, in a group whose period fields are \u0060null\u0060.",
         "operationId": "OpportunitiesList",
         "parameters": [
           {
@@ -24314,9 +24314,13 @@
             "description": "Group results by \u0060user_id\u0060, \u0060date_won__week\u0060, \u0060date_won__month\u0060, \u0060date_won__quarter\u0060 or \u0060date_won__year\u0060. Prefix with \u0060-\u0060 to reverse the order of the groups. When set, \u0060data\u0060 holds groups of opportunities instead of opportunities.",
             "schema": {
               "title": "Group By",
-              "type": [
-                "null",
-                "string"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OpportunityGroupBy"
+                },
+                {
+                  "type": "null"
+                }
               ],
               "default": null
             }
@@ -24328,149 +24332,620 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/OpportunitiesList200Response"
+                  "$ref": "#/components/schemas/OpportunityList"
                 },
-                "example": {
-                  "count_by_value_period": {
-                    "annual": 1,
-                    "monthly": 1,
-                    "one_time": 1
-                  },
-                  "data": [
-                    {
-                      "annualized_expected_value": 225000,
-                      "annualized_value": 300000,
-                      "attachments": [],
-                      "confidence": 75,
-                      "contact_id": null,
-                      "contact_name": null,
-                      "created_by": null,
-                      "created_by_agent_id": null,
-                      "created_by_name": null,
-                      "date_created": "2013-02-01T00:54:51.321000\u002B00:00",
-                      "date_lost": null,
-                      "date_updated": "2013-02-01T00:54:51.321000\u002B00:00",
-                      "date_won": null,
-                      "expected_value": 225000,
-                      "id": "oppo_KXyJj2PT74U1wOPvhBDO37jCC89mmrnoW0DylcDDWrL",
-                      "integration_links": [],
-                      "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
-                      "lead_name": "Bluth Company (Sample Lead)",
-                      "note": "Gob\u0027s ready to buy a $3,000 suit.",
-                      "note_html": "\u003Cbody\u003E\u003Cp\u003EGob\u0027s ready to buy a $3,000 suit.\u003C/p\u003E\u003C/body\u003E",
-                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                      "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
-                      "pipeline_name": "Sales",
-                      "status_display_name": "Active",
-                      "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
-                      "status_label": "Active",
-                      "status_type": "active",
-                      "updated_by": null,
-                      "updated_by_agent_id": null,
-                      "updated_by_name": null,
-                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                      "user_name": "John Doe",
-                      "value": 300000,
-                      "value_currency": "USD",
-                      "value_formatted": "$3,000",
-                      "value_period": "one_time"
-                    },
-                    {
-                      "annualized_expected_value": 37500,
-                      "annualized_value": 50000,
-                      "attachments": [],
-                      "confidence": 75,
-                      "contact_id": "cont_o0kP3Nqyq0wxr5DLWIEm8mVr6ZpI0AhonKLDG0V5Qjh",
-                      "contact_name": "Bruce Wayne",
-                      "created_by": null,
-                      "created_by_agent_id": null,
-                      "created_by_name": null,
-                      "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
-                      "date_lost": null,
-                      "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
-                      "date_won": null,
-                      "expected_value": 37500,
-                      "id": "oppo_8eB77gAdf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
-                      "integration_links": [],
-                      "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
-                      "lead_name": "Wayne Enterprises (Sample Lead)",
-                      "note": "Bruce needs new software for the Bat Cave.",
-                      "note_html": "\u003Cbody\u003E\u003Cp\u003EBruce needs new software for the Bat Cave.\u003C/p\u003E\u003C/body\u003E",
-                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                      "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
-                      "pipeline_name": "Sales",
-                      "status_display_name": "Active",
-                      "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
-                      "status_label": "Active",
-                      "status_type": "active",
-                      "updated_by": null,
-                      "updated_by_agent_id": null,
-                      "updated_by_name": null,
-                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                      "user_name": "John Doe",
-                      "value": 50000,
-                      "value_currency": "USD",
-                      "value_formatted": "$500",
-                      "value_period": "annual"
-                    },
-                    {
-                      "annualized_expected_value": 30000,
-                      "annualized_value": 60000,
-                      "attachments": [],
-                      "confidence": 50,
-                      "contact_id": null,
-                      "contact_name": null,
-                      "created_by": null,
-                      "created_by_agent_id": null,
-                      "created_by_name": null,
-                      "custom.cf_j0P7kHmgFTZZnYBFtyPSZ3uQw4dpW8xKcW7Krps8atj": "https://www.example.com/contract.pdf",
-                      "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
-                      "date_lost": null,
-                      "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
-                      "date_won": null,
-                      "expected_value": 2500,
-                      "id": "oppo_klajsdflf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
-                      "integration_links": [],
-                      "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
-                      "lead_name": "Wayne Enterprises (Sample Lead)",
-                      "note": "Bat Cave monthly maintenance cost",
-                      "note_html": "\u003Cbody\u003E\u003Cp\u003EBat Cave monthly maintenance cost\u003C/p\u003E\u003C/body\u003E",
-                      "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
-                      "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
-                      "pipeline_name": "Sales",
-                      "status_display_name": "Active",
-                      "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
-                      "status_label": "Active",
-                      "status_type": "active",
-                      "updated_by": null,
-                      "updated_by_agent_id": null,
-                      "updated_by_name": null,
-                      "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
-                      "user_name": "John Doe",
-                      "value": 5000,
-                      "value_currency": "USD",
-                      "value_formatted": "$50 monthly",
-                      "value_period": "monthly"
+                "examples": {
+                  "default": {
+                    "value": {
+                      "count_by_value_period": {
+                        "annual": 1,
+                        "monthly": 1,
+                        "one_time": 1
+                      },
+                      "data": [
+                        {
+                          "annualized_expected_value": 225000,
+                          "annualized_value": 300000,
+                          "attachments": [],
+                          "confidence": 75,
+                          "contact_id": null,
+                          "contact_name": null,
+                          "created_by": null,
+                          "created_by_agent_id": null,
+                          "created_by_name": null,
+                          "date_created": "2013-02-01T00:54:51.321000\u002B00:00",
+                          "date_lost": null,
+                          "date_updated": "2013-02-01T00:54:51.321000\u002B00:00",
+                          "date_won": null,
+                          "expected_value": 225000,
+                          "id": "oppo_KXyJj2PT74U1wOPvhBDO37jCC89mmrnoW0DylcDDWrL",
+                          "integration_links": [],
+                          "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                          "lead_name": "Bluth Company (Sample Lead)",
+                          "note": "Gob\u0027s ready to buy a $3,000 suit.",
+                          "note_html": "\u003Cbody\u003E\u003Cp\u003EGob\u0027s ready to buy a $3,000 suit.\u003C/p\u003E\u003C/body\u003E",
+                          "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                          "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                          "pipeline_name": "Sales",
+                          "status_display_name": "Active",
+                          "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                          "status_label": "Active",
+                          "status_type": "active",
+                          "updated_by": null,
+                          "updated_by_agent_id": null,
+                          "updated_by_name": null,
+                          "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "user_name": "John Doe",
+                          "value": 300000,
+                          "value_currency": "USD",
+                          "value_formatted": "$3,000",
+                          "value_period": "one_time"
+                        },
+                        {
+                          "annualized_expected_value": 37500,
+                          "annualized_value": 50000,
+                          "attachments": [],
+                          "confidence": 75,
+                          "contact_id": "cont_o0kP3Nqyq0wxr5DLWIEm8mVr6ZpI0AhonKLDG0V5Qjh",
+                          "contact_name": "Bruce Wayne",
+                          "created_by": null,
+                          "created_by_agent_id": null,
+                          "created_by_name": null,
+                          "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                          "date_lost": null,
+                          "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                          "date_won": null,
+                          "expected_value": 37500,
+                          "id": "oppo_8eB77gAdf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                          "integration_links": [],
+                          "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                          "lead_name": "Wayne Enterprises (Sample Lead)",
+                          "note": "Bruce needs new software for the Bat Cave.",
+                          "note_html": "\u003Cbody\u003E\u003Cp\u003EBruce needs new software for the Bat Cave.\u003C/p\u003E\u003C/body\u003E",
+                          "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                          "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                          "pipeline_name": "Sales",
+                          "status_display_name": "Active",
+                          "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                          "status_label": "Active",
+                          "status_type": "active",
+                          "updated_by": null,
+                          "updated_by_agent_id": null,
+                          "updated_by_name": null,
+                          "user_id": "user_Rk3Wq8ZpL5nT0vYxB2cM9dHs7jFgE4aUoN1iKe6VtQr",
+                          "user_name": "Jane Smith",
+                          "value": 50000,
+                          "value_currency": "USD",
+                          "value_formatted": "$500",
+                          "value_period": "annual"
+                        },
+                        {
+                          "annualized_expected_value": 30000,
+                          "annualized_value": 60000,
+                          "attachments": [],
+                          "confidence": 50,
+                          "contact_id": null,
+                          "contact_name": null,
+                          "created_by": null,
+                          "created_by_agent_id": null,
+                          "created_by_name": null,
+                          "custom.cf_j0P7kHmgFTZZnYBFtyPSZ3uQw4dpW8xKcW7Krps8atj": "https://www.example.com/contract.pdf",
+                          "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                          "date_lost": null,
+                          "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                          "date_won": "2026-07-31",
+                          "expected_value": 2500,
+                          "id": "oppo_klajsdflf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                          "integration_links": [],
+                          "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                          "lead_name": "Wayne Enterprises (Sample Lead)",
+                          "note": "Bat Cave monthly maintenance cost",
+                          "note_html": "\u003Cbody\u003E\u003Cp\u003EBat Cave monthly maintenance cost\u003C/p\u003E\u003C/body\u003E",
+                          "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                          "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                          "pipeline_name": "Sales",
+                          "status_display_name": "Active",
+                          "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                          "status_label": "Active",
+                          "status_type": "active",
+                          "updated_by": null,
+                          "updated_by_agent_id": null,
+                          "updated_by_name": null,
+                          "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "user_name": "John Doe",
+                          "value": 5000,
+                          "value_currency": "USD",
+                          "value_formatted": "$50 monthly",
+                          "value_period": "monthly"
+                        }
+                      ],
+                      "expected_value_annual": 37500,
+                      "expected_value_annual_formatted": "$375",
+                      "expected_value_annualized": 292500,
+                      "expected_value_annualized_formatted": "$2,925",
+                      "expected_value_monthly": 2500,
+                      "expected_value_monthly_formatted": "$25",
+                      "expected_value_one_time": 225000,
+                      "expected_value_one_time_formatted": "$2,250",
+                      "has_more": false,
+                      "total_results": 3,
+                      "total_value_annual": 50000,
+                      "total_value_annual_formatted": "$500",
+                      "total_value_annualized": 410000,
+                      "total_value_annualized_formatted": "$4,100",
+                      "total_value_monthly": 5000,
+                      "total_value_monthly_formatted": "$50",
+                      "total_value_one_time": 300000,
+                      "total_value_one_time_formatted": "$3,000"
                     }
-                  ],
-                  "expected_value_annual": 37500,
-                  "expected_value_annual_formatted": "$375",
-                  "expected_value_annualized": 292500,
-                  "expected_value_annualized_formatted": "$2,925",
-                  "expected_value_monthly": 2500,
-                  "expected_value_monthly_formatted": "$25",
-                  "expected_value_one_time": 225000,
-                  "expected_value_one_time_formatted": "$2,250",
-                  "has_more": false,
-                  "total_results": 3,
-                  "total_value_annual": 50000,
-                  "total_value_annual_formatted": "$500",
-                  "total_value_annualized": 410000,
-                  "total_value_annualized_formatted": "$4,100",
-                  "total_value_monthly": 5000,
-                  "total_value_monthly_formatted": "$50",
-                  "total_value_one_time": 300000,
-                  "total_value_one_time_formatted": "$3,000"
+                  },
+                  "grouped_by_user": {
+                    "summary": "Grouped by user (\u0060_group_by=user_id\u0060)",
+                    "description": "Groups are ordered by the user\u0027s full name.",
+                    "value": {
+                      "count_by_value_period": {
+                        "annual": 1,
+                        "monthly": 1,
+                        "one_time": 1
+                      },
+                      "data": [
+                        {
+                          "count_by_value_period": {
+                            "annual": 1
+                          },
+                          "expected_value_annual": 37500,
+                          "expected_value_annual_formatted": "$375",
+                          "expected_value_annualized": 37500,
+                          "expected_value_annualized_formatted": "$375",
+                          "expected_value_monthly": 0,
+                          "expected_value_monthly_formatted": null,
+                          "expected_value_one_time": 0,
+                          "expected_value_one_time_formatted": null,
+                          "key": "user_Rk3Wq8ZpL5nT0vYxB2cM9dHs7jFgE4aUoN1iKe6VtQr",
+                          "objects": [
+                            {
+                              "annualized_expected_value": 37500,
+                              "annualized_value": 50000,
+                              "attachments": [],
+                              "confidence": 75,
+                              "contact_id": "cont_o0kP3Nqyq0wxr5DLWIEm8mVr6ZpI0AhonKLDG0V5Qjh",
+                              "contact_name": "Bruce Wayne",
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_won": null,
+                              "expected_value": 37500,
+                              "id": "oppo_8eB77gAdf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                              "integration_links": [],
+                              "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                              "lead_name": "Wayne Enterprises (Sample Lead)",
+                              "note": "Bruce needs new software for the Bat Cave.",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EBruce needs new software for the Bat Cave.\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_Rk3Wq8ZpL5nT0vYxB2cM9dHs7jFgE4aUoN1iKe6VtQr",
+                              "user_name": "Jane Smith",
+                              "value": 50000,
+                              "value_currency": "USD",
+                              "value_formatted": "$500",
+                              "value_period": "annual"
+                            }
+                          ],
+                          "total_results": 1,
+                          "total_value_annual": 50000,
+                          "total_value_annual_formatted": "$500",
+                          "total_value_annualized": 50000,
+                          "total_value_annualized_formatted": "$500",
+                          "total_value_monthly": 0,
+                          "total_value_monthly_formatted": null,
+                          "total_value_one_time": 0,
+                          "total_value_one_time_formatted": null,
+                          "user_id": "user_Rk3Wq8ZpL5nT0vYxB2cM9dHs7jFgE4aUoN1iKe6VtQr",
+                          "user_name": "Jane Smith"
+                        },
+                        {
+                          "count_by_value_period": {
+                            "monthly": 1,
+                            "one_time": 1
+                          },
+                          "expected_value_annual": 0,
+                          "expected_value_annual_formatted": null,
+                          "expected_value_annualized": 255000,
+                          "expected_value_annualized_formatted": "$2,550",
+                          "expected_value_monthly": 2500,
+                          "expected_value_monthly_formatted": "$25",
+                          "expected_value_one_time": 225000,
+                          "expected_value_one_time_formatted": "$2,250",
+                          "key": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "objects": [
+                            {
+                              "annualized_expected_value": 225000,
+                              "annualized_value": 300000,
+                              "attachments": [],
+                              "confidence": 75,
+                              "contact_id": null,
+                              "contact_name": null,
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "date_created": "2013-02-01T00:54:51.321000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.321000\u002B00:00",
+                              "date_won": null,
+                              "expected_value": 225000,
+                              "id": "oppo_KXyJj2PT74U1wOPvhBDO37jCC89mmrnoW0DylcDDWrL",
+                              "integration_links": [],
+                              "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                              "lead_name": "Bluth Company (Sample Lead)",
+                              "note": "Gob\u0027s ready to buy a $3,000 suit.",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EGob\u0027s ready to buy a $3,000 suit.\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                              "user_name": "John Doe",
+                              "value": 300000,
+                              "value_currency": "USD",
+                              "value_formatted": "$3,000",
+                              "value_period": "one_time"
+                            },
+                            {
+                              "annualized_expected_value": 30000,
+                              "annualized_value": 60000,
+                              "attachments": [],
+                              "confidence": 50,
+                              "contact_id": null,
+                              "contact_name": null,
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "custom.cf_j0P7kHmgFTZZnYBFtyPSZ3uQw4dpW8xKcW7Krps8atj": "https://www.example.com/contract.pdf",
+                              "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_won": "2026-07-31",
+                              "expected_value": 2500,
+                              "id": "oppo_klajsdflf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                              "integration_links": [],
+                              "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                              "lead_name": "Wayne Enterprises (Sample Lead)",
+                              "note": "Bat Cave monthly maintenance cost",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EBat Cave monthly maintenance cost\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                              "user_name": "John Doe",
+                              "value": 5000,
+                              "value_currency": "USD",
+                              "value_formatted": "$50 monthly",
+                              "value_period": "monthly"
+                            }
+                          ],
+                          "total_results": 2,
+                          "total_value_annual": 0,
+                          "total_value_annual_formatted": null,
+                          "total_value_annualized": 360000,
+                          "total_value_annualized_formatted": "$3,600",
+                          "total_value_monthly": 5000,
+                          "total_value_monthly_formatted": "$50",
+                          "total_value_one_time": 300000,
+                          "total_value_one_time_formatted": "$3,000",
+                          "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                          "user_name": "John Doe"
+                        }
+                      ],
+                      "expected_value_annual": 37500,
+                      "expected_value_annual_formatted": "$375",
+                      "expected_value_annualized": 292500,
+                      "expected_value_annualized_formatted": "$2,925",
+                      "expected_value_monthly": 2500,
+                      "expected_value_monthly_formatted": "$25",
+                      "expected_value_one_time": 225000,
+                      "expected_value_one_time_formatted": "$2,250",
+                      "has_more": false,
+                      "total_results": 3,
+                      "total_value_annual": 50000,
+                      "total_value_annual_formatted": "$500",
+                      "total_value_annualized": 410000,
+                      "total_value_annualized_formatted": "$4,100",
+                      "total_value_monthly": 5000,
+                      "total_value_monthly_formatted": "$50",
+                      "total_value_one_time": 300000,
+                      "total_value_one_time_formatted": "$3,000"
+                    }
+                  },
+                  "grouped_by_month": {
+                    "summary": "Grouped by month won (\u0060_group_by=date_won__month\u0060)",
+                    "description": "Opportunities without \u0060date_won\u0060 come first, in a group with \u0060null\u0060 \u0060year\u0060 and \u0060month\u0060.",
+                    "value": {
+                      "count_by_value_period": {
+                        "annual": 1,
+                        "monthly": 1,
+                        "one_time": 2
+                      },
+                      "data": [
+                        {
+                          "count_by_value_period": {
+                            "annual": 1,
+                            "one_time": 1
+                          },
+                          "expected_value_annual": 37500,
+                          "expected_value_annual_formatted": "$375",
+                          "expected_value_annualized": 262500,
+                          "expected_value_annualized_formatted": "$2,625",
+                          "expected_value_monthly": 0,
+                          "expected_value_monthly_formatted": null,
+                          "expected_value_one_time": 225000,
+                          "expected_value_one_time_formatted": "$2,250",
+                          "key": "0",
+                          "month": null,
+                          "objects": [
+                            {
+                              "annualized_expected_value": 225000,
+                              "annualized_value": 300000,
+                              "attachments": [],
+                              "confidence": 75,
+                              "contact_id": null,
+                              "contact_name": null,
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "date_created": "2013-02-01T00:54:51.321000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.321000\u002B00:00",
+                              "date_won": null,
+                              "expected_value": 225000,
+                              "id": "oppo_KXyJj2PT74U1wOPvhBDO37jCC89mmrnoW0DylcDDWrL",
+                              "integration_links": [],
+                              "lead_id": "lead_s6vHFTK1TSRoH6otXOexWDO9jM4xyb1kELHDoU7Fdsp",
+                              "lead_name": "Bluth Company (Sample Lead)",
+                              "note": "Gob\u0027s ready to buy a $3,000 suit.",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EGob\u0027s ready to buy a $3,000 suit.\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                              "user_name": "John Doe",
+                              "value": 300000,
+                              "value_currency": "USD",
+                              "value_formatted": "$3,000",
+                              "value_period": "one_time"
+                            },
+                            {
+                              "annualized_expected_value": 37500,
+                              "annualized_value": 50000,
+                              "attachments": [],
+                              "confidence": 75,
+                              "contact_id": "cont_o0kP3Nqyq0wxr5DLWIEm8mVr6ZpI0AhonKLDG0V5Qjh",
+                              "contact_name": "Bruce Wayne",
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_won": null,
+                              "expected_value": 37500,
+                              "id": "oppo_8eB77gAdf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                              "integration_links": [],
+                              "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                              "lead_name": "Wayne Enterprises (Sample Lead)",
+                              "note": "Bruce needs new software for the Bat Cave.",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EBruce needs new software for the Bat Cave.\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_Rk3Wq8ZpL5nT0vYxB2cM9dHs7jFgE4aUoN1iKe6VtQr",
+                              "user_name": "Jane Smith",
+                              "value": 50000,
+                              "value_currency": "USD",
+                              "value_formatted": "$500",
+                              "value_period": "annual"
+                            }
+                          ],
+                          "total_results": 2,
+                          "total_value_annual": 50000,
+                          "total_value_annual_formatted": "$500",
+                          "total_value_annualized": 350000,
+                          "total_value_annualized_formatted": "$3,500",
+                          "total_value_monthly": 0,
+                          "total_value_monthly_formatted": null,
+                          "total_value_one_time": 300000,
+                          "total_value_one_time_formatted": "$3,000",
+                          "year": null
+                        },
+                        {
+                          "count_by_value_period": {
+                            "one_time": 1
+                          },
+                          "expected_value_annual": 0,
+                          "expected_value_annual_formatted": null,
+                          "expected_value_annualized": 120000,
+                          "expected_value_annualized_formatted": "$1,200",
+                          "expected_value_monthly": 0,
+                          "expected_value_monthly_formatted": null,
+                          "expected_value_one_time": 120000,
+                          "expected_value_one_time_formatted": "$1,200",
+                          "key": "202606",
+                          "month": 6,
+                          "objects": [
+                            {
+                              "annualized_expected_value": 120000,
+                              "annualized_value": 120000,
+                              "attachments": [],
+                              "confidence": 100,
+                              "contact_id": null,
+                              "contact_name": null,
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "date_created": "2026-05-04T14:12:09.512000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2026-06-15T09:30:41.208000\u002B00:00",
+                              "date_won": "2026-06-15",
+                              "expected_value": 120000,
+                              "id": "oppo_7wF3qLzP0dV9eXkA2mJcY5uHbN8tRsGi4oQ1lWy6EhT",
+                              "integration_links": [],
+                              "lead_id": "lead_Qm2xR7vK9pLc4TnB8sWfY1gHdJ6uE0aZ3oXiV5kNrMt",
+                              "lead_name": "Acme Corp",
+                              "note": "Annual onboarding package",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EAnnual onboarding package\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Won",
+                              "status_id": "stat_bY4nE2kV8qPx6RcT0wLmJ3dHs9gA5fUoZ1iKt7NeCvW",
+                              "status_label": "Won",
+                              "status_type": "won",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                              "user_name": "John Doe",
+                              "value": 120000,
+                              "value_currency": "USD",
+                              "value_formatted": "$1,200",
+                              "value_period": "one_time"
+                            }
+                          ],
+                          "total_results": 1,
+                          "total_value_annual": 0,
+                          "total_value_annual_formatted": null,
+                          "total_value_annualized": 120000,
+                          "total_value_annualized_formatted": "$1,200",
+                          "total_value_monthly": 0,
+                          "total_value_monthly_formatted": null,
+                          "total_value_one_time": 120000,
+                          "total_value_one_time_formatted": "$1,200",
+                          "year": 2026
+                        },
+                        {
+                          "count_by_value_period": {
+                            "monthly": 1
+                          },
+                          "expected_value_annual": 0,
+                          "expected_value_annual_formatted": null,
+                          "expected_value_annualized": 30000,
+                          "expected_value_annualized_formatted": "$300",
+                          "expected_value_monthly": 2500,
+                          "expected_value_monthly_formatted": "$25",
+                          "expected_value_one_time": 0,
+                          "expected_value_one_time_formatted": null,
+                          "key": "202607",
+                          "month": 7,
+                          "objects": [
+                            {
+                              "annualized_expected_value": 30000,
+                              "annualized_value": 60000,
+                              "attachments": [],
+                              "confidence": 50,
+                              "contact_id": null,
+                              "contact_name": null,
+                              "created_by": null,
+                              "created_by_agent_id": null,
+                              "created_by_name": null,
+                              "custom.cf_j0P7kHmgFTZZnYBFtyPSZ3uQw4dpW8xKcW7Krps8atj": "https://www.example.com/contract.pdf",
+                              "date_created": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_lost": null,
+                              "date_updated": "2013-02-01T00:54:51.337000\u002B00:00",
+                              "date_won": "2026-07-31",
+                              "expected_value": 2500,
+                              "id": "oppo_klajsdflf8FMy6GsNHEy84f7uoeEWv55slvUjKQZpJt",
+                              "integration_links": [],
+                              "lead_id": "lead_IIDHIStmFcFQZZP0BRe99V1MCoXWz2PGCm6EDmR9v2O",
+                              "lead_name": "Wayne Enterprises (Sample Lead)",
+                              "note": "Bat Cave monthly maintenance cost",
+                              "note_html": "\u003Cbody\u003E\u003Cp\u003EBat Cave monthly maintenance cost\u003C/p\u003E\u003C/body\u003E",
+                              "organization_id": "orga_RbREgmiiwcr1w2b4cOnCMQaQPSIFxMqAD2Dh243uxcH",
+                              "pipeline_id": "pipe_04fC628PVB0HjK2Qq5EqEf",
+                              "pipeline_name": "Sales",
+                              "status_display_name": "Active",
+                              "status_id": "stat_4ZdiZqcSIkoGVnNOyxiEY58eTGQmFNG3LPlEVQ4V7Nk",
+                              "status_label": "Active",
+                              "status_type": "active",
+                              "updated_by": null,
+                              "updated_by_agent_id": null,
+                              "updated_by_name": null,
+                              "user_id": "user_N6KhMpzHRCYQHdn4gRNIFNN5JExnsrprKA6ekxM63XA",
+                              "user_name": "John Doe",
+                              "value": 5000,
+                              "value_currency": "USD",
+                              "value_formatted": "$50 monthly",
+                              "value_period": "monthly"
+                            }
+                          ],
+                          "total_results": 1,
+                          "total_value_annual": 0,
+                          "total_value_annual_formatted": null,
+                          "total_value_annualized": 60000,
+                          "total_value_annualized_formatted": "$600",
+                          "total_value_monthly": 5000,
+                          "total_value_monthly_formatted": "$50",
+                          "total_value_one_time": 0,
+                          "total_value_one_time_formatted": null,
+                          "year": 2026
+                        }
+                      ],
+                      "expected_value_annual": 37500,
+                      "expected_value_annual_formatted": "$375",
+                      "expected_value_annualized": 412500,
+                      "expected_value_annualized_formatted": "$4,125",
+                      "expected_value_monthly": 2500,
+                      "expected_value_monthly_formatted": "$25",
+                      "expected_value_one_time": 345000,
+                      "expected_value_one_time_formatted": "$3,450",
+                      "has_more": false,
+                      "total_results": 4,
+                      "total_value_annual": 50000,
+                      "total_value_annual_formatted": "$500",
+                      "total_value_annualized": 530000,
+                      "total_value_annualized_formatted": "$5,300",
+                      "total_value_monthly": 5000,
+                      "total_value_monthly_formatted": "$50",
+                      "total_value_one_time": 420000,
+                      "total_value_one_time_formatted": "$4,200"
+                    }
+                  }
                 }
               }
             }
@@ -34816,7 +35291,7 @@
           "tasks"
         ],
         "summary": "List or filter tasks",
-        "description": "List tasks that match the filters, newest first by default. \u0060total_results\u0060 holds the number of matching tasks.\n\nWithout a \u0060_type\u0060 or \u0060_type__in\u0060 filter, only \u0060lead\u0060 tasks are returned. Use \u0060_type=all\u0060 to also return the other items in your Close inbox, such as incoming emails and missed calls. Use \u0060view\u0060 for the inbox, future and archive views shown in Close.\n\nSet \u0060format=ical\u0060 to get the tasks as an iCalendar feed instead of JSON.\n\nIf you don\u0027t have the \u0022View All Leads\u0022 permission, results only include tasks on leads you can access. Filtering by your own \u0060assigned_to\u0060 returns all of your tasks.",
+        "description": "List tasks that match the filters, newest first by default. \u0060total_results\u0060 holds the number of matching tasks.\n\nWithout a \u0060_type\u0060 or \u0060_type__in\u0060 filter, only \u0060lead\u0060 tasks are returned. Use \u0060_type=all\u0060 to also return the other items in your Close inbox, such as incoming emails and missed calls. Use \u0060view\u0060 for the inbox, future and archive views shown in Close.\n\nThe iCalendar feed (\u0060format=ical\u0060 or an \u0060Accept: text/calendar\u0060 header) is deprecated and will be removed on 2027-01-15, with no replacement.\n\nIf you don\u0027t have the \u0022View All Leads\u0022 permission, results only include tasks on leads you can access. Filtering by your own \u0060assigned_to\u0060 returns all of your tasks.",
         "operationId": "TasksList",
         "parameters": [
           {
@@ -34854,7 +35329,8 @@
           {
             "name": "format",
             "in": "query",
-            "description": "Set to \u0060ical\u0060 to get the tasks as an iCalendar (\u0060text/calendar\u0060) feed instead of JSON. Sending an \u0060Accept: text/calendar\u0060 header does the same. The feed leaves out tasks with no due date.",
+            "description": "Deprecated: the iCalendar feed will be removed on 2027-01-15, with no replacement. Use the default JSON response instead. Until then, set to \u0060ical\u0060 to get the tasks as an iCalendar (\u0060text/calendar\u0060) feed instead of JSON. Sending an \u0060Accept: text/calendar\u0060 header does the same. The feed leaves out tasks with no due date.",
+            "deprecated": true,
             "schema": {
               "anyOf": [
                 {
@@ -53482,6 +53958,27 @@
           }
         }
       },
+      "OpportunityCountByValuePeriod": {
+        "title": "OpportunityCountByValuePeriod",
+        "type": "object",
+        "properties": {
+          "annual": {
+            "title": "Annual",
+            "type": "integer",
+            "description": "Number of matching \u0060annual\u0060 opportunities. Omitted if there are none."
+          },
+          "monthly": {
+            "title": "Monthly",
+            "type": "integer",
+            "description": "Number of matching \u0060monthly\u0060 opportunities. Omitted if there are none."
+          },
+          "one_time": {
+            "title": "One Time",
+            "type": "integer",
+            "description": "Number of matching \u0060one_time\u0060 opportunities. Omitted if there are none."
+          }
+        }
+      },
       "OpportunityFollowUpCallActionDetails": {
         "title": "OpportunityFollowUpCallActionDetails",
         "required": [
@@ -53545,6 +54042,441 @@
             "title": "Message Draft",
             "type": "string",
             "description": "Draft text of the follow-up SMS"
+          }
+        }
+      },
+      "OpportunityGroup": {
+        "title": "OpportunityGroup",
+        "required": [
+          "count_by_value_period",
+          "expected_value_annual",
+          "expected_value_annual_formatted",
+          "expected_value_annualized",
+          "expected_value_annualized_formatted",
+          "expected_value_monthly",
+          "expected_value_monthly_formatted",
+          "expected_value_one_time",
+          "expected_value_one_time_formatted",
+          "key",
+          "objects",
+          "total_results",
+          "total_value_annual",
+          "total_value_annual_formatted",
+          "total_value_annualized",
+          "total_value_annualized_formatted",
+          "total_value_monthly",
+          "total_value_monthly_formatted",
+          "total_value_one_time",
+          "total_value_one_time_formatted"
+        ],
+        "type": "object",
+        "properties": {
+          "count_by_value_period": {
+            "description": "Number of matching opportunities by \u0060value_period\u0060, on all pages, e.g. \u0060{\u0022one_time\u0022: 2, \u0022monthly\u0022: 1}\u0060. A period with no matching opportunities is omitted, so this is \u0060{}\u0060 if nothing matches.",
+            "$ref": "#/components/schemas/OpportunityCountByValuePeriod"
+          },
+          "expected_value_annual": {
+            "$ref": "#/components/schemas/OpportunityGroupExpectedValueAnnual"
+          },
+          "expected_value_annual_formatted": {
+            "title": "Expected Value Annual Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_annual\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_annualized": {
+            "$ref": "#/components/schemas/OpportunityGroupExpectedValueAnnualized"
+          },
+          "expected_value_annualized_formatted": {
+            "title": "Expected Value Annualized Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_annualized\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_monthly": {
+            "$ref": "#/components/schemas/OpportunityGroupExpectedValueMonthly"
+          },
+          "expected_value_monthly_formatted": {
+            "title": "Expected Value Monthly Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_monthly\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_one_time": {
+            "$ref": "#/components/schemas/OpportunityGroupExpectedValueOneTime"
+          },
+          "expected_value_one_time_formatted": {
+            "title": "Expected Value One Time Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_one_time\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "key": {
+            "title": "Key",
+            "type": "string",
+            "description": "Identifies the group, e.g. to merge a group that continues on the next page. With \u0060_group_by=user_id\u0060, the user ID. Otherwise the period as a string of digits: \u00602026\u0060 for a year, \u0060202606\u0060 for June 2026, \u006020264\u0060 for Q4 2026 and \u0060202624\u0060 for ISO week 24 of 2026. The group of opportunities without \u0060date_won\u0060 has \u00600\u0060 as its key, or with a \u0060-\u0060 prefix on \u0060_group_by\u0060, \u00609999\u0060 by year, \u006099999\u0060 by quarter and \u0060999999\u0060 by month or week."
+          },
+          "month": {
+            "title": "Month",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The month of \u0060date_won\u0060, from 1 to 12. Only with \u0060_group_by=date_won__month\u0060. \u0060null\u0060 for the group of opportunities without \u0060date_won\u0060."
+          },
+          "objects": {
+            "title": "Objects",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Opportunity"
+            },
+            "description": "The group\u0027s opportunities on this page. \u0060_fields\u0060 and \u0060_order_by\u0060 apply to them."
+          },
+          "quarter": {
+            "title": "Quarter",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The quarter of \u0060date_won\u0060, from 1 to 4. Only with \u0060_group_by=date_won__quarter\u0060. \u0060null\u0060 for the group of opportunities without \u0060date_won\u0060."
+          },
+          "total_results": {
+            "title": "Total Results",
+            "type": "integer",
+            "description": "Number of opportunities in the group, on all pages. It can be larger than the length of \u0060objects\u0060."
+          },
+          "total_value_annual": {
+            "$ref": "#/components/schemas/OpportunityGroupTotalValueAnnual"
+          },
+          "total_value_annual_formatted": {
+            "title": "Total Value Annual Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_annual\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_annualized": {
+            "$ref": "#/components/schemas/OpportunityGroupTotalValueAnnualized"
+          },
+          "total_value_annualized_formatted": {
+            "title": "Total Value Annualized Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_annualized\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_monthly": {
+            "$ref": "#/components/schemas/OpportunityGroupTotalValueMonthly"
+          },
+          "total_value_monthly_formatted": {
+            "title": "Total Value Monthly Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_monthly\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_one_time": {
+            "$ref": "#/components/schemas/OpportunityGroupTotalValueOneTime"
+          },
+          "total_value_one_time_formatted": {
+            "title": "Total Value One Time Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_one_time\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "user_id": {
+            "title": "User ID",
+            "type": "string",
+            "description": "The user the opportunities are assigned to. Only with \u0060_group_by=user_id\u0060."
+          },
+          "user_name": {
+            "title": "User Name",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The full name of that user. Only with \u0060_group_by=user_id\u0060. \u0060null\u0060 if the user can\u0027t be found."
+          },
+          "week": {
+            "title": "Week",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The ISO week number of \u0060date_won\u0060, from 1 to 53. Only with \u0060_group_by=date_won__week\u0060. \u0060null\u0060 for the group of opportunities without \u0060date_won\u0060."
+          },
+          "weekyear": {
+            "title": "Weekyear",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The ISO week-numbering year of \u0060date_won\u0060. Only with \u0060_group_by=date_won__week\u0060. \u0060null\u0060 for the group of opportunities without \u0060date_won\u0060."
+          },
+          "year": {
+            "title": "Year",
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The year of \u0060date_won\u0060. Only with \u0060_group_by\u0060 set to \u0060date_won__year\u0060, \u0060date_won__month\u0060 or \u0060date_won__quarter\u0060. \u0060null\u0060 for the group of opportunities without \u0060date_won\u0060."
+          }
+        },
+        "description": "A group of opportunities in the list response when \u0060_group_by\u0060 is set.\n\nThe aggregates cover every opportunity in the group, on all pages, not\nonly the \u0060objects\u0060 on this page. Only the fields of the requested grouping\nare present: \u0060user_id\u0060 and \u0060user_name\u0060; \u0060year\u0060; \u0060year\u0060 and \u0060month\u0060;\n\u0060year\u0060 and \u0060quarter\u0060; or \u0060weekyear\u0060 and \u0060week\u0060."
+      },
+      "OpportunityGroupBy": {
+        "title": "OpportunityGroupBy",
+        "enum": [
+          "user_id",
+          "-user_id",
+          "date_won__week",
+          "-date_won__week",
+          "date_won__month",
+          "-date_won__month",
+          "date_won__quarter",
+          "-date_won__quarter",
+          "date_won__year",
+          "-date_won__year"
+        ],
+        "type": "string",
+        "description": "How to group listed opportunities. A \u0060-\u0060 prefix reverses the order of the groups.",
+        "x-fern-enum": {
+          "-date_won__month": {
+            "name": "DateWonMonthDescending",
+            "description": "By month of \u0060date_won\u0060, latest first."
+          },
+          "-date_won__quarter": {
+            "name": "DateWonQuarterDescending",
+            "description": "By quarter of \u0060date_won\u0060, latest first."
+          },
+          "-date_won__week": {
+            "name": "DateWonWeekDescending",
+            "description": "By ISO week of \u0060date_won\u0060, latest first."
+          },
+          "-date_won__year": {
+            "name": "DateWonYearDescending",
+            "description": "By year of \u0060date_won\u0060, latest first."
+          },
+          "-user_id": {
+            "name": "UserIdDescending",
+            "description": "By assigned user, in reverse order of full name."
+          },
+          "date_won__month": {
+            "name": "DateWonMonth",
+            "description": "By month of \u0060date_won\u0060, earliest first."
+          },
+          "date_won__quarter": {
+            "name": "DateWonQuarter",
+            "description": "By quarter of \u0060date_won\u0060, earliest first."
+          },
+          "date_won__week": {
+            "name": "DateWonWeek",
+            "description": "By ISO week of \u0060date_won\u0060, earliest first."
+          },
+          "date_won__year": {
+            "name": "DateWonYear",
+            "description": "By year of \u0060date_won\u0060, earliest first."
+          },
+          "user_id": {
+            "name": "UserId",
+            "description": "By assigned user, ordered by the user\u0027s full name."
+          }
+        },
+        "x-ms-enum": {
+          "name": "OpportunityGroupBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user_id",
+              "name": "UserId"
+            },
+            {
+              "value": "-user_id",
+              "name": "UserId1"
+            },
+            {
+              "value": "date_won__week",
+              "name": "DateWonWeek"
+            },
+            {
+              "value": "-date_won__week",
+              "name": "DateWonWeek1"
+            },
+            {
+              "value": "date_won__month",
+              "name": "DateWonMonth"
+            },
+            {
+              "value": "-date_won__month",
+              "name": "DateWonMonth1"
+            },
+            {
+              "value": "date_won__quarter",
+              "name": "DateWonQuarter"
+            },
+            {
+              "value": "-date_won__quarter",
+              "name": "DateWonQuarter1"
+            },
+            {
+              "value": "date_won__year",
+              "name": "DateWonYear"
+            },
+            {
+              "value": "-date_won__year",
+              "name": "DateWonYear1"
+            }
+          ]
+        }
+      },
+      "OpportunityList": {
+        "title": "OpportunityList",
+        "required": [
+          "count_by_value_period",
+          "data",
+          "expected_value_annual",
+          "expected_value_annual_formatted",
+          "expected_value_annualized",
+          "expected_value_annualized_formatted",
+          "expected_value_monthly",
+          "expected_value_monthly_formatted",
+          "expected_value_one_time",
+          "expected_value_one_time_formatted",
+          "has_more",
+          "total_results",
+          "total_value_annual",
+          "total_value_annual_formatted",
+          "total_value_annualized",
+          "total_value_annualized_formatted",
+          "total_value_monthly",
+          "total_value_monthly_formatted",
+          "total_value_one_time",
+          "total_value_one_time_formatted"
+        ],
+        "type": "object",
+        "properties": {
+          "count_by_value_period": {
+            "description": "Number of matching opportunities by \u0060value_period\u0060, on all pages, e.g. \u0060{\u0022one_time\u0022: 2, \u0022monthly\u0022: 1}\u0060. A period with no matching opportunities is omitted, so this is \u0060{}\u0060 if nothing matches.",
+            "$ref": "#/components/schemas/OpportunityCountByValuePeriod"
+          },
+          "data": {
+            "title": "Data",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OpportunityListDataItem"
+            },
+            "description": "The opportunities on this page. With \u0060_group_by\u0060, the groups of opportunities on this page instead. A response never mixes the two."
+          },
+          "expected_value_annual": {
+            "$ref": "#/components/schemas/OpportunityListExpectedValueAnnual"
+          },
+          "expected_value_annual_formatted": {
+            "title": "Expected Value Annual Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_annual\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_annualized": {
+            "$ref": "#/components/schemas/OpportunityListExpectedValueAnnualized"
+          },
+          "expected_value_annualized_formatted": {
+            "title": "Expected Value Annualized Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_annualized\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_monthly": {
+            "$ref": "#/components/schemas/OpportunityListExpectedValueMonthly"
+          },
+          "expected_value_monthly_formatted": {
+            "title": "Expected Value Monthly Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_monthly\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "expected_value_one_time": {
+            "$ref": "#/components/schemas/OpportunityListExpectedValueOneTime"
+          },
+          "expected_value_one_time_formatted": {
+            "title": "Expected Value One Time Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060expected_value_one_time\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean",
+            "description": "Whether more results exist after this page."
+          },
+          "total_results": {
+            "title": "Total Results",
+            "type": "integer",
+            "description": "Number of opportunities that match the filters, on all pages."
+          },
+          "total_value_annual": {
+            "$ref": "#/components/schemas/OpportunityListTotalValueAnnual"
+          },
+          "total_value_annual_formatted": {
+            "title": "Total Value Annual Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_annual\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_annualized": {
+            "$ref": "#/components/schemas/OpportunityListTotalValueAnnualized"
+          },
+          "total_value_annualized_formatted": {
+            "title": "Total Value Annualized Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_annualized\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_monthly": {
+            "$ref": "#/components/schemas/OpportunityListTotalValueMonthly"
+          },
+          "total_value_monthly_formatted": {
+            "title": "Total Value Monthly Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_monthly\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
+          },
+          "total_value_one_time": {
+            "$ref": "#/components/schemas/OpportunityListTotalValueOneTime"
+          },
+          "total_value_one_time_formatted": {
+            "title": "Total Value One Time Formatted",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "\u0060total_value_one_time\u0060 formatted in the organization\u0027s currency, with fractional cents dropped and without \u0060.00\u0060 for whole amounts, e.g. \u0060$4,100\u0060 or \u0060$1,234.50\u0060. \u0060null\u0060 if the sum is 0."
           }
         }
       },
@@ -58810,10 +59742,10 @@
           "expired"
         ],
         "type": "string",
-        "description": "Status of an AI summary. \u0060expired\u0060 means newer activity made the summary out of date.",
+        "description": "Status of an AI summary.",
         "x-fern-enum": {
           "expired": {
-            "description": "Newer emails made the summary out of date."
+            "description": "The summary is no longer current."
           },
           "failure": {
             "description": "The summary couldn\u0027t be generated."
@@ -60255,7 +61187,7 @@
         "description": "Format to return tasks in, instead of JSON.",
         "x-fern-enum": {
           "ical": {
-            "description": "An iCalendar (\u0060text/calendar\u0060) feed, e.g. to subscribe to tasks from a calendar app."
+            "description": "Deprecated: an iCalendar (\u0060text/calendar\u0060) feed. It will be removed on 2027-01-15."
           }
         },
         "x-ms-enum": {
@@ -64281,7 +65213,7 @@
               "null",
               "string"
             ],
-            "description": "When newer emails made the summary out of date, or \u0060null\u0060 if it hasn\u0027t expired.",
+            "description": "When the summary was marked out of date, or \u0060null\u0060 if no expiration date was recorded before the feature was retired.",
             "format": "date-time"
           },
           "feedback": {
@@ -64299,7 +65231,7 @@
             "format": "date-time"
           },
           "status": {
-            "description": "Status of the summary.",
+            "description": "Always \u0060expired\u0060 because email thread summary generation has been retired.",
             "$ref": "#/components/schemas/SummaryStatus"
           },
           "summary_html": {
@@ -64973,6 +65905,96 @@
           }
         ],
         "description": "How often \u0060opportunity_value\u0060 is paid, or \u0060null\u0060."
+      },
+      "OpportunityGroupExpectedValueAnnual": {
+        "type": "number",
+        "title": "Expected Value Annual",
+        "description": "Like \u0060total_value_annual\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupExpectedValueAnnualized": {
+        "type": "number",
+        "title": "Expected Value Annualized",
+        "description": "Like \u0060total_value_annualized\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. Values of \u0060monthly\u0060 opportunities are multiplied by 12; \u0060one_time\u0060 and \u0060annual\u0060 values count once. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupExpectedValueMonthly": {
+        "type": "number",
+        "title": "Expected Value Monthly",
+        "description": "Like \u0060total_value_monthly\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupExpectedValueOneTime": {
+        "type": "number",
+        "title": "Expected Value One Time",
+        "description": "Like \u0060total_value_one_time\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupTotalValueAnnual": {
+        "type": "number",
+        "title": "Total Value Annual",
+        "description": "Sum of the values of matching \u0060annual\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupTotalValueAnnualized": {
+        "type": "number",
+        "title": "Total Value Annualized",
+        "description": "Sum of the yearly values of all matching opportunities, on all pages. Values of \u0060monthly\u0060 opportunities are multiplied by 12; \u0060one_time\u0060 and \u0060annual\u0060 values count once. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupTotalValueMonthly": {
+        "type": "number",
+        "title": "Total Value Monthly",
+        "description": "Sum of the monthly values of matching \u0060monthly\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityGroupTotalValueOneTime": {
+        "type": "number",
+        "title": "Total Value One Time",
+        "description": "Sum of the values of matching \u0060one_time\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListDataItem": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Opportunity"
+          },
+          {
+            "$ref": "#/components/schemas/OpportunityGroup"
+          }
+        ]
+      },
+      "OpportunityListExpectedValueAnnual": {
+        "type": "number",
+        "title": "Expected Value Annual",
+        "description": "Like \u0060total_value_annual\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListExpectedValueAnnualized": {
+        "type": "number",
+        "title": "Expected Value Annualized",
+        "description": "Like \u0060total_value_annualized\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. Values of \u0060monthly\u0060 opportunities are multiplied by 12; \u0060one_time\u0060 and \u0060annual\u0060 values count once. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListExpectedValueMonthly": {
+        "type": "number",
+        "title": "Expected Value Monthly",
+        "description": "Like \u0060total_value_monthly\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListExpectedValueOneTime": {
+        "type": "number",
+        "title": "Expected Value One Time",
+        "description": "Like \u0060total_value_one_time\u0060, weighted by confidence. Each opportunity\u0027s value is multiplied by its \u0060confidence\u0060 percentage, e.g. $1,000 at 75% counts as $750. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListTotalValueAnnual": {
+        "type": "number",
+        "title": "Total Value Annual",
+        "description": "Sum of the values of matching \u0060annual\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListTotalValueAnnualized": {
+        "type": "number",
+        "title": "Total Value Annualized",
+        "description": "Sum of the yearly values of all matching opportunities, on all pages. Values of \u0060monthly\u0060 opportunities are multiplied by 12; \u0060one_time\u0060 and \u0060annual\u0060 values count once. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListTotalValueMonthly": {
+        "type": "number",
+        "title": "Total Value Monthly",
+        "description": "Sum of the monthly values of matching \u0060monthly\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
+      },
+      "OpportunityListTotalValueOneTime": {
+        "type": "number",
+        "title": "Total Value One Time",
+        "description": "Sum of the values of matching \u0060one_time\u0060 opportunities, on all pages. In cents, in the organization\u0027s currency (e.g. \u0060410000\u0060 for $4,100). A whole number unless confidence makes it fractional, then rounded to 4 decimal places. \u00600\u0060 if no opportunity matches."
       },
       "OpportunitySearchResultStallStatus": {
         "title": "Stall Status",
@@ -70313,26 +71335,6 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/LeadFile"
-            },
-            "description": "The results on this page."
-          },
-          "has_more": {
-            "type": "boolean",
-            "description": "Whether more results exist after this page."
-          }
-        }
-      },
-      "OpportunitiesList200Response": {
-        "required": [
-          "data",
-          "has_more"
-        ],
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Opportunity"
             },
             "description": "The results on this page."
           },
@@ -94003,7 +95005,7 @@
             "null",
             "string"
           ],
-          "description": "When newer emails made the summary out of date, or \u0060null\u0060 if it hasn\u0027t expired.",
+          "description": "When the summary was marked out of date, or \u0060null\u0060 if no expiration date was recorded before the feature was retired.",
           "format": "date-time"
         },
         "feedback": {
@@ -94021,7 +95023,7 @@
           "format": "date-time"
         },
         "status": {
-          "description": "Status of the summary.",
+          "description": "Always \u0060expired\u0060 because email thread summary generation has been retired.",
           "$ref": "#/components/schemas/SummaryStatus"
         },
         "summary_html": {
@@ -101129,7 +102131,7 @@
             "null",
             "string"
           ],
-          "description": "When newer emails made the summary out of date, or \u0060null\u0060 if it hasn\u0027t expired.",
+          "description": "When the summary was marked out of date, or \u0060null\u0060 if no expiration date was recorded before the feature was retired.",
           "format": "date-time"
         },
         "feedback": {
@@ -101147,7 +102149,7 @@
           "format": "date-time"
         },
         "status": {
-          "description": "Status of the summary.",
+          "description": "Always \u0060expired\u0060 because email thread summary generation has been retired.",
           "$ref": "#/components/schemas/SummaryStatus"
         },
         "summary_html": {

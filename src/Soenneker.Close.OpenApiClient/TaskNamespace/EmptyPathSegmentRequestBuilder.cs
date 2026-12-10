@@ -34,7 +34,7 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
         {
         }
         /// <summary>
-        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.Set `format=ical` to get the tasks as an iCalendar feed instead of JSON.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
+        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.The iCalendar feed (`format=ical` or an `Accept: text/calendar` header) is deprecated and will be removed on 2027-01-15, with no replacement.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.TaskList"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -137,7 +137,7 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.BulkUpdateTasksResult>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.BulkUpdateTasksResult.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.Set `format=ical` to get the tasks as an iCalendar feed instead of JSON.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
+        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.The iCalendar feed (`format=ical` or an `Accept: text/calendar` header) is deprecated and will be removed on 2027-01-15, with no replacement.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -209,7 +209,7 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
             return new global::Soenneker.Close.OpenApiClient.TaskNamespace.EmptyPathSegmentRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.Set `format=ical` to get the tasks as an iCalendar feed instead of JSON.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
+        /// List tasks that match the filters, newest first by default. `total_results` holds the number of matching tasks.Without a `_type` or `_type__in` filter, only `lead` tasks are returned. Use `_type=all` to also return the other items in your Close inbox, such as incoming emails and missed calls. Use `view` for the inbox, future and archive views shown in Close.The iCalendar feed (`format=ical` or an `Accept: text/calendar` header) is deprecated and will be removed on 2027-01-15, with no replacement.If you don&apos;t have the &quot;View All Leads&quot; permission, results only include tasks on leads you can access. Filtering by your own `assigned_to` returns all of your tasks.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class EmptyPathSegmentRequestBuilderGetQueryParameters 
@@ -419,7 +419,8 @@ namespace Soenneker.Close.OpenApiClient.TaskNamespace
             [QueryParameter("_fields")]
             public string Fields { get; set; }
 #endif
-            /// <summary>Set to `ical` to get the tasks as an iCalendar (`text/calendar`) feed instead of JSON. Sending an `Accept: text/calendar` header does the same. The feed leaves out tasks with no due date.</summary>
+            /// <summary>Deprecated: the iCalendar feed will be removed on 2027-01-15, with no replacement. Use the default JSON response instead. Until then, set to `ical` to get the tasks as an iCalendar (`text/calendar`) feed instead of JSON. Sending an `Accept: text/calendar` header does the same. The feed leaves out tasks with no due date.</summary>
+            [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("format")]
