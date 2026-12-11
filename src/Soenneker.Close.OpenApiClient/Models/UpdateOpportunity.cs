@@ -65,8 +65,15 @@ namespace Soenneker.Close.OpenApiClient.Models
         private string _explicitNullValueContactId = default!;
 #endif
         /// <summary>Date the opportunity was won, or is expected to close if it&apos;s still active, e.g. `2013-02-20`. Any time part is ignored. If neither the opportunity nor the request sets it, it&apos;s set to today&apos;s date when the status changes to one with type `won`. Pass your UTC offset in the `x-tz-offset` header to use your local date.</summary>
-        public DateTimeOffset? DateWon { get => _explicitNullValueDateWon; set { _explicitNullValueDateWon = value; AdditionalData?.Remove("date_won"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_won"); else _explicitNullProperties?.Remove("date_won"); } }
-        private DateTimeOffset? _explicitNullValueDateWon = default!;
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon? DateWon { get => _explicitNullValueDateWon; set { _explicitNullValueDateWon = value; AdditionalData?.Remove("date_won"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_won"); else _explicitNullProperties?.Remove("date_won"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon? _explicitNullValueDateWon = default!;
+#nullable restore
+#else
+        public global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon DateWon { get => _explicitNullValueDateWon; set { _explicitNullValueDateWon = value; AdditionalData?.Remove("date_won"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("date_won"); else _explicitNullProperties?.Remove("date_won"); } }
+        private global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon _explicitNullValueDateWon = default!;
+#endif
         /// <summary>Plaintext/markdown version of the note. If `note_html` is also provided in the same request, this value is ignored and `note` is derived from the HTML instead.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,7 +148,7 @@ namespace Soenneker.Close.OpenApiClient.Models
                 { "attachments", n => { Attachments = n.GetCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.AttachmentIn>(global::Soenneker.Close.OpenApiClient.Models.AttachmentIn.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "confidence", n => { Confidence = n.GetIntValue(); } },
                 { "contact_id", n => { ContactId = n.GetStringValue(); } },
-                { "date_won", n => { DateWon = n.GetDateTimeOffsetValue(); } },
+                { "date_won", n => { DateWon = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon>(global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon.CreateFromDiscriminatorValue); } },
                 { "note", n => { Note = n.GetStringValue(); } },
                 { "note_html", n => { NoteHtml = n.GetStringValue(); } },
                 { "status_id", n => { StatusId = n.GetStringValue(); } },
@@ -160,7 +167,7 @@ namespace Soenneker.Close.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Close.OpenApiClient.Models.AttachmentIn>("attachments", Attachments);
             writer.WriteIntValue("confidence", Confidence);
             writer.WriteStringValue("contact_id", ContactId);
-            writer.WriteDateTimeOffsetValue("date_won", DateWon);
+            writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreateOpportunityDateWon>("date_won", DateWon);
             writer.WriteStringValue("note", Note);
             writer.WriteStringValue("note_html", NoteHtml);
             writer.WriteStringValue("status_id", StatusId);

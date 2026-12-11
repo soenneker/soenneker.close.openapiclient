@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Close.OpenApiClient.Models
 {
-    /// <summary>The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.</summary>
+    /// <summary>Why communication on the Opportunity has stalled. `no_issue` if there&apos;s no communication issue.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum StalledOpportunityCommunicationIssue
     {

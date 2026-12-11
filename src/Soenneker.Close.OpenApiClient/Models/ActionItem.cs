@@ -29,7 +29,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         private global::Soenneker.Close.OpenApiClient.Models.StalledOpportunityActionTypeV1? _explicitNullValueAction = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A short justification for the recommended action in the sales pipeline. Maximum 2 sentences.</summary>
+        /// <summary>Why the suggested action was recommended, in a sentence or two.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Justification { get => _explicitNullValueJustification; set { _explicitNullValueJustification = value; AdditionalData?.Remove("justification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("justification"); else _explicitNullProperties?.Remove("justification"); } }

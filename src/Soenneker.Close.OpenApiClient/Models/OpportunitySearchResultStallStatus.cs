@@ -27,7 +27,7 @@ namespace Soenneker.Close.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.</summary>
+        /// <summary>Why communication on the Opportunity has stalled. `no_issue` if there&apos;s no communication issue.</summary>
         public global::Soenneker.Close.OpenApiClient.Models.StalledOpportunityCommunicationIssue? CommunicationIssue { get => _explicitNullValueCommunicationIssue; set { _explicitNullValueCommunicationIssue = value; AdditionalData?.Remove("communication_issue"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("communication_issue"); else _explicitNullProperties?.Remove("communication_issue"); } }
         private global::Soenneker.Close.OpenApiClient.Models.StalledOpportunityCommunicationIssue? _explicitNullValueCommunicationIssue = default!;
         /// <summary>An action item recommended to progress or resolve the stalled opportunity.</summary>

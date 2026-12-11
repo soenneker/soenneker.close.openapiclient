@@ -22655,6 +22655,7 @@
           "200": {
             "content": {
               "application/json": {
+                "example": {},
                 "schema": {
                   "$ref": "#/components/schemas/EmptyResponse"
                 }
@@ -33788,7 +33789,7 @@
           },
           "justification": {
             "title": "Justification",
-            "description": "A short justification for the recommended action in the sales pipeline. Maximum 2 sentences.",
+            "description": "Why the suggested action was recommended, in a sentence or two.",
             "type": "string"
           }
         },
@@ -41559,7 +41560,8 @@
             "default": null,
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 1000000
               },
               {
                 "type": "null"
@@ -41572,7 +41574,8 @@
             "default": null,
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 1000000
               },
               {
                 "type": "null"
@@ -41611,7 +41614,8 @@
             "default": null,
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 500
               },
               {
                 "type": "null"
@@ -41714,6 +41718,10 @@
             "description": "Date the opportunity was won, or is expected to close if it's still active, e.g. `2013-02-20`. Any time part is ignored. If neither the opportunity nor the request sets it, it's set to today's date when the status changes to one with type `won`. Pass your UTC offset in the `x-tz-offset` header to use your local date.",
             "default": null,
             "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
               {
                 "type": "string",
                 "format": "date-time"
@@ -64131,7 +64139,7 @@
         "type": "object",
         "properties": {
           "communication_issue": {
-            "description": "The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.",
+            "description": "Why communication on the Opportunity has stalled. `no_issue` if there's no communication issue.",
             "$ref": "#/components/schemas/StalledOpportunityCommunicationIssue"
           },
           "next_action": {
@@ -64155,7 +64163,27 @@
           "adjust_close_date",
           "ask_someone_else_to_reach_out",
           "change_communication_method"
-        ]
+        ],
+        "x-fern-enum": {
+          "adjust_close_date": {
+            "description": "Set a more realistic close date."
+          },
+          "ask_someone_else_to_reach_out": {
+            "description": "No longer returned."
+          },
+          "change_communication_method": {
+            "description": "No longer returned."
+          },
+          "change_status": {
+            "description": "Move the Opportunity to a more accurate status."
+          },
+          "follow_up": {
+            "description": "Follow up with a contact by email, call or SMS."
+          },
+          "mark_as_lost": {
+            "description": "No longer returned."
+          }
+        }
       },
       "StalledOpportunityActionTypeV2": {
         "title": "StalledOpportunityActionTypeV2",
@@ -64194,7 +64222,18 @@
           "no_issue",
           "cant_get_in_touch",
           "no_communication_attempts"
-        ]
+        ],
+        "x-fern-enum": {
+          "cant_get_in_touch": {
+            "description": "Someone has tried to reach the contacts, but hasn't been able to get in touch."
+          },
+          "no_communication_attempts": {
+            "description": "Nobody has tried to communicate with the contacts."
+          },
+          "no_issue": {
+            "description": "No communication issue was found."
+          }
+        }
       },
       "StandardObjectLabel": {
         "title": "StandardObjectLabel",
@@ -67553,7 +67592,8 @@
             "description": "Plain-text content of the note. Ignored when `note_html` is set, since `note` is then derived from `note_html`.",
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 1000000
               },
               {
                 "type": "null"
@@ -67565,7 +67605,8 @@
             "description": "Rich-text content of the note as HTML. Takes precedence over `note`. To mention a user or group, add an element like `<span data-type=\"mention\" data-id=\"user_...\" class=\"mention\">@Name</span>`.",
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 1000000
               },
               {
                 "type": "null"
@@ -67589,7 +67630,8 @@
             "description": "Title of the note. An empty title is saved as `null`.",
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "maxLength": 500
               },
               {
                 "type": "null"
@@ -67624,6 +67666,10 @@
             "title": "Date Won",
             "description": "Date the opportunity was won, or is expected to close if it's still active, e.g. `2013-02-20`. Any time part is ignored. If neither the opportunity nor the request sets it, it's set to today's date when the status changes to one with type `won`. Pass your UTC offset in the `x-tz-offset` header to use your local date.",
             "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
               {
                 "type": "string",
                 "format": "date-time"

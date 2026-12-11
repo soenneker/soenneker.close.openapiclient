@@ -38387,7 +38387,7 @@
           "justification": {
             "title": "Justification",
             "type": "string",
-            "description": "A short justification for the recommended action in the sales pipeline. Maximum 2 sentences."
+            "description": "Why the suggested action was recommended, in a sentence or two."
           }
         },
         "deprecated": true
@@ -44833,6 +44833,7 @@
           },
           "note": {
             "title": "Note",
+            "maxLength": 1000000,
             "type": [
               "null",
               "string"
@@ -44842,6 +44843,7 @@
           },
           "note_html": {
             "title": "Note HTML",
+            "maxLength": 1000000,
             "type": [
               "null",
               "string"
@@ -44869,6 +44871,7 @@
           },
           "title": {
             "title": "Title",
+            "maxLength": 500,
             "type": [
               "null",
               "string"
@@ -44946,14 +44949,7 @@
             "default": null
           },
           "date_won": {
-            "title": "Date Won",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Date the opportunity was won, or is expected to close if it\u0027s still active, e.g. \u00602013-02-20\u0060. Any time part is ignored. If neither the opportunity nor the request sets it, it\u0027s set to today\u0027s date when the status changes to one with type \u0060won\u0060. Pass your UTC offset in the \u0060x-tz-offset\u0060 header to use your local date.",
-            "format": "date-time",
-            "default": null
+            "$ref": "#/components/schemas/CreateOpportunityDateWon"
           },
           "lead_id": {
             "title": "Lead ID",
@@ -59379,6 +59375,26 @@
         ],
         "type": "string",
         "description": "Deprecated. A suggested next step for a stalled Opportunity.",
+        "x-fern-enum": {
+          "adjust_close_date": {
+            "description": "Set a more realistic close date."
+          },
+          "ask_someone_else_to_reach_out": {
+            "description": "No longer returned."
+          },
+          "change_communication_method": {
+            "description": "No longer returned."
+          },
+          "change_status": {
+            "description": "Move the Opportunity to a more accurate status."
+          },
+          "follow_up": {
+            "description": "Follow up with a contact by email, call or SMS."
+          },
+          "mark_as_lost": {
+            "description": "No longer returned."
+          }
+        },
         "x-ms-enum": {
           "name": "StalledOpportunityActionTypeV1",
           "modelAsString": false,
@@ -59474,6 +59490,17 @@
         ],
         "type": "string",
         "description": "Why communication on a stalled Opportunity has stalled, or \u0060no_issue\u0060.",
+        "x-fern-enum": {
+          "cant_get_in_touch": {
+            "description": "Someone has tried to reach the contacts, but hasn\u0027t been able to get in touch."
+          },
+          "no_communication_attempts": {
+            "description": "Nobody has tried to communicate with the contacts."
+          },
+          "no_issue": {
+            "description": "No communication issue was found."
+          }
+        },
         "x-ms-enum": {
           "name": "StalledOpportunityCommunicationIssue",
           "modelAsString": false,
@@ -63023,6 +63050,7 @@
           },
           "note": {
             "title": "Note",
+            "maxLength": 1000000,
             "type": [
               "null",
               "string"
@@ -63031,6 +63059,7 @@
           },
           "note_html": {
             "title": "Note HTML",
+            "maxLength": 1000000,
             "type": [
               "null",
               "string"
@@ -63047,6 +63076,7 @@
           },
           "title": {
             "title": "Title",
+            "maxLength": 500,
             "type": [
               "null",
               "string"
@@ -63084,13 +63114,7 @@
             "description": "ID of the contact to associate the opportunity with, e.g. \u0060cont_o0kP3Nqyq0wxr5DLWIEm8mVr6ZpI0AhonKLDG0V5Qjh\u0060. The contact must belong to the opportunity\u0027s lead."
           },
           "date_won": {
-            "title": "Date Won",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Date the opportunity was won, or is expected to close if it\u0027s still active, e.g. \u00602013-02-20\u0060. Any time part is ignored. If neither the opportunity nor the request sets it, it\u0027s set to today\u0027s date when the status changes to one with type \u0060won\u0060. Pass your UTC offset in the \u0060x-tz-offset\u0060 header to use your local date.",
-            "format": "date-time"
+            "$ref": "#/components/schemas/CreateOpportunityDateWon"
           },
           "note": {
             "title": "Note",
@@ -64851,6 +64875,23 @@
         ],
         "description": "When the note was created, e.g. for notes imported from another system. Defaults to now. Can\u0027t be changed later."
       },
+      "CreateOpportunityDateWon": {
+        "title": "Date Won",
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "date"
+          },
+          {
+            "type": "string",
+            "format": "date-time"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Date the opportunity was won, or is expected to close if it\u0027s still active, e.g. \u00602013-02-20\u0060. Any time part is ignored. If neither the opportunity nor the request sets it, it\u0027s set to today\u0027s date when the status changes to one with type \u0060won\u0060. Pass your UTC offset in the \u0060x-tz-offset\u0060 header to use your local date."
+      },
       "CreateOpportunityValuePeriod": {
         "anyOf": [
           {
@@ -66008,7 +66049,7 @@
         ],
         "properties": {
           "communication_issue": {
-            "description": "The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.",
+            "description": "Why communication on the Opportunity has stalled. \u0060no_issue\u0060 if there\u0027s no communication issue.",
             "$ref": "#/components/schemas/StalledOpportunityCommunicationIssue"
           },
           "next_action": {
@@ -100420,7 +100461,7 @@
       "type": "object",
       "properties": {
         "communication_issue": {
-          "description": "The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.",
+          "description": "Why communication on the Opportunity has stalled. \u0060no_issue\u0060 if there\u0027s no communication issue.",
           "$ref": "#/components/schemas/StalledOpportunityCommunicationIssue"
         },
         "next_action": {
@@ -102632,7 +102673,7 @@
       ],
       "properties": {
         "communication_issue": {
-          "description": "The communication issue that is causing the stalled opportunity. If there is no issue, set to NoIssue.",
+          "description": "Why communication on the Opportunity has stalled. \u0060no_issue\u0060 if there\u0027s no communication issue.",
           "$ref": "#/components/schemas/StalledOpportunityCommunicationIssue"
         },
         "next_action": {
@@ -102917,6 +102958,23 @@
         }
       ],
       "description": "When the note was logged, which sets its place in the lead\u0027s activity timeline. Defaults to the time the note is created."
+    },
+    "UpdateOpportunityDateWon": {
+      "title": "Date Won",
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the opportunity was won, or is expected to close if it\u0027s still active, e.g. \u00602013-02-20\u0060. Any time part is ignored. If neither the opportunity nor the request sets it, it\u0027s set to today\u0027s date when the status changes to one with type \u0060won\u0060. Pass your UTC offset in the \u0060x-tz-offset\u0060 header to use your local date."
     },
     "UpdateSmsActivityCallerIdMode": {
       "anyOf": [
