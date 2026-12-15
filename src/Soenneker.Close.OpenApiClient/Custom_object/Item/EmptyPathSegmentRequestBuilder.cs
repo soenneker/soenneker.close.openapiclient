@@ -99,7 +99,7 @@ namespace Soenneker.Close.OpenApiClient.Custom_object.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.CustomObjectsGet200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.CustomObjectsGet200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A Custom Object can be updated to add, change or remove any Custom Fields, and to change the `name` property.
+        /// A Custom Object can be updated to add, change or remove any Custom Fields, and to change the `name` property.A Custom Field ID that isn&apos;t a field of the Custom Object&apos;s type returns a 400 error.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.CustomObjectsUpdate200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -172,7 +172,7 @@ namespace Soenneker.Close.OpenApiClient.Custom_object.Item
             return requestInfo;
         }
         /// <summary>
-        /// A Custom Object can be updated to add, change or remove any Custom Fields, and to change the `name` property.
+        /// A Custom Object can be updated to add, change or remove any Custom Fields, and to change the `name` property.A Custom Field ID that isn&apos;t a field of the Custom Object&apos;s type returns a 400 error.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

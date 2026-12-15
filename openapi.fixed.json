@@ -16873,7 +16873,7 @@
           "custom_objects"
         ],
         "summary": "Updating a Custom Object instance",
-        "description": "A Custom Object can be updated to add, change or remove any Custom Fields, and to change the \u0060name\u0060 property.",
+        "description": "A Custom Object can be updated to add, change or remove any Custom Fields, and to change the \u0060name\u0060 property.\n\nA Custom Field ID that isn\u0027t a field of the Custom Object\u0027s type returns a 400 error.",
         "operationId": "CustomObjectsUpdate",
         "parameters": [
           {
