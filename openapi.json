@@ -24169,7 +24169,8 @@
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
           }
-        }
+        },
+        "x-fern-cli-response": "record"
       }
     },
     "/pipeline/{id}/": {
@@ -24243,7 +24244,8 @@
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
           }
-        }
+        },
+        "x-fern-cli-response": "record"
       },
       "put": {
         "operationId": "pipelines_update",
@@ -24391,7 +24393,8 @@
           "429": {
             "$ref": "#/components/responses/TooManyRequests"
           }
-        }
+        },
+        "x-fern-cli-response": "record"
       },
       "delete": {
         "operationId": "pipelines_delete",
@@ -33716,7 +33719,7 @@
             }
           }
         },
-        "description": "Forbidden. Also returned when the API key lacks the required scope (`error_code` is `insufficient_scope`) or is inactive (`error_code` is `inactive_api_key`)."
+        "description": "Forbidden. Also returned when the API key or OAuth access token lacks the required scope (`error_code` is `insufficient_scope`) or the API key is inactive (`error_code` is `inactive_api_key`)."
       },
       "NotFound": {
         "content": {
@@ -35532,7 +35535,7 @@
         ]
       },
       "ApiKeyError": {
-        "description": "The API key lacks the scope the request requires, or is inactive.",
+        "description": "The API key or OAuth access token lacks the scope the request requires, or the API key is inactive.",
         "type": "object",
         "properties": {
           "error": {
@@ -35546,7 +35549,7 @@
             ]
           },
           "required_scope": {
-            "description": "API key scope the request requires. Present when `error_code` is `insufficient_scope`.",
+            "description": "Scope the request requires. Present when `error_code` is `insufficient_scope`.",
             "type": "string"
           }
         },

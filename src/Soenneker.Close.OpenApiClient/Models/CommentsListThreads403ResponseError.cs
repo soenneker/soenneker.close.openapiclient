@@ -43,7 +43,7 @@ namespace Soenneker.Close.OpenApiClient.Models
         private global::Soenneker.Close.OpenApiClient.Models.ApiKeyErrorErrorCode? _explicitNullValueErrorCode = default!;
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
-        /// <summary>API key scope the request requires. Present when `error_code` is `insufficient_scope`.</summary>
+        /// <summary>Scope the request requires. Present when `error_code` is `insufficient_scope`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequiredScope { get => _explicitNullValueRequiredScope; set { _explicitNullValueRequiredScope = value; AdditionalData?.Remove("required_scope"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_scope"); else _explicitNullProperties?.Remove("required_scope"); } }
