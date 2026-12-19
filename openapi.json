@@ -20858,7 +20858,7 @@
           "memberships"
         ],
         "summary": "Get pinned views for a membership",
-        "description": "Get the ordered list of pinned views for the given membership.",
+        "description": "Get the member's personal pins in order. To read another member's pins, you\nneed the `manage_team_smart_views` permission.\n\n`saved_view_ids` contains the IDs of the underlying objects visible to the\nmember. Depending on the view types available for pinning in the organization,\nthe list can include saved searches (`save_`), reports (`repo_`), and other\nsaved view types.",
         "parameters": [
           {
             "in": "path",
@@ -20875,8 +20875,8 @@
               "application/json": {
                 "example": {
                   "saved_view_ids": [
+                    "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                     "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                    "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                     "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                   ]
                 }
@@ -20907,7 +20907,7 @@
           "memberships"
         ],
         "summary": "Update pinned views for a membership",
-        "description": "Set the pinned views for the given membership. Provide an ordered list that will overwrite the entire current list.",
+        "description": "Replace the member's visible personal pins in the supplied order. To change\nanother member's pins, you need the `manage_team_smart_views` permission.\n\nUse the underlying object IDs returned by GET. These can include saved\nsearches (`save_`), reports (`repo_`), and other saved view types. Include\nevery ID you want to keep, even if you don't recognize its prefix. Omitting\nan ID unpins that view. This does not change shared pins.",
         "parameters": [
           {
             "in": "path",
@@ -20923,8 +20923,8 @@
             "application/json": {
               "example": {
                 "saved_view_ids": [
+                  "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                   "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                  "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                   "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                 ]
               },
@@ -20941,8 +20941,8 @@
               "application/json": {
                 "example": {
                   "saved_view_ids": [
+                    "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                     "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                    "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                     "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                   ]
                 }

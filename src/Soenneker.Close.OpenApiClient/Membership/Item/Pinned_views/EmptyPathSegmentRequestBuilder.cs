@@ -34,7 +34,7 @@ namespace Soenneker.Close.OpenApiClient.Membership.Item.Pinned_views
         {
         }
         /// <summary>
-        /// Get the ordered list of pinned views for the given membership.
+        /// Get the member&apos;s personal pins in order. To read another member&apos;s pins, youneed the `manage_team_smart_views` permission.`saved_view_ids` contains the IDs of the underlying objects visible to themember. Depending on the view types available for pinning in the organization,the list can include saved searches (`save_`), reports (`repo_`), and othersaved view types.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.MembershipsGetPinnedViews200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace Soenneker.Close.OpenApiClient.Membership.Item.Pinned_views
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.MembershipsGetPinnedViews200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.MembershipsGetPinnedViews200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Set the pinned views for the given membership. Provide an ordered list that will overwrite the entire current list.
+        /// Replace the member&apos;s visible personal pins in the supplied order. To changeanother member&apos;s pins, you need the `manage_team_smart_views` permission.Use the underlying object IDs returned by GET. These can include savedsearches (`save_`), reports (`repo_`), and other saved view types. Includeevery ID you want to keep, even if you don&apos;t recognize its prefix. Omittingan ID unpins that view. This does not change shared pins.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Close.OpenApiClient.Models.MembershipsUpdatePinnedViews200Response"/></returns>
         /// <param name="body">The request body</param>
@@ -102,7 +102,7 @@ namespace Soenneker.Close.OpenApiClient.Membership.Item.Pinned_views
             return await RequestAdapter.SendAsync<global::Soenneker.Close.OpenApiClient.Models.MembershipsUpdatePinnedViews200Response>(requestInfo, global::Soenneker.Close.OpenApiClient.Models.MembershipsUpdatePinnedViews200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the ordered list of pinned views for the given membership.
+        /// Get the member&apos;s personal pins in order. To read another member&apos;s pins, youneed the `manage_team_smart_views` permission.`saved_view_ids` contains the IDs of the underlying objects visible to themember. Depending on the view types available for pinning in the organization,the list can include saved searches (`save_`), reports (`repo_`), and othersaved view types.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -121,7 +121,7 @@ namespace Soenneker.Close.OpenApiClient.Membership.Item.Pinned_views
             return requestInfo;
         }
         /// <summary>
-        /// Set the pinned views for the given membership. Provide an ordered list that will overwrite the entire current list.
+        /// Replace the member&apos;s visible personal pins in the supplied order. To changeanother member&apos;s pins, you need the `manage_team_smart_views` permission.Use the underlying object IDs returned by GET. These can include savedsearches (`save_`), reports (`repo_`), and other saved view types. Includeevery ID you want to keep, even if you don&apos;t recognize its prefix. Omittingan ID unpins that view. This does not change shared pins.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

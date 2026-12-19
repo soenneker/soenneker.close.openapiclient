@@ -23730,7 +23730,7 @@
           "memberships"
         ],
         "summary": "Get pinned views for a membership",
-        "description": "Get the ordered list of pinned views for the given membership.",
+        "description": "Get the member\u0027s personal pins in order. To read another member\u0027s pins, you\nneed the \u0060manage_team_smart_views\u0060 permission.\n\n\u0060saved_view_ids\u0060 contains the IDs of the underlying objects visible to the\nmember. Depending on the view types available for pinning in the organization,\nthe list can include saved searches (\u0060save_\u0060), reports (\u0060repo_\u0060), and other\nsaved view types.",
         "operationId": "MembershipsGetPinnedViews",
         "parameters": [
           {
@@ -23752,8 +23752,8 @@
                 },
                 "example": {
                   "saved_view_ids": [
+                    "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                     "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                    "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                     "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                   ]
                 },
@@ -23800,7 +23800,7 @@
           "memberships"
         ],
         "summary": "Update pinned views for a membership",
-        "description": "Set the pinned views for the given membership. Provide an ordered list that will overwrite the entire current list.",
+        "description": "Replace the member\u0027s visible personal pins in the supplied order. To change\nanother member\u0027s pins, you need the \u0060manage_team_smart_views\u0060 permission.\n\nUse the underlying object IDs returned by GET. These can include saved\nsearches (\u0060save_\u0060), reports (\u0060repo_\u0060), and other saved view types. Include\nevery ID you want to keep, even if you don\u0027t recognize its prefix. Omitting\nan ID unpins that view. This does not change shared pins.",
         "operationId": "MembershipsUpdatePinnedViews",
         "parameters": [
           {
@@ -23820,8 +23820,8 @@
               },
               "example": {
                 "saved_view_ids": [
+                  "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                   "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                  "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                   "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                 ]
               }
@@ -23839,8 +23839,8 @@
                 },
                 "example": {
                   "saved_view_ids": [
+                    "repo_0ZO4knVUj7Ao9iKjj1Dh5b",
                     "save_LCt6QxYsDbdJfMiIkLjBFJBkJTwS9TufXu3nSkHopXM",
-                    "save_Ova4RKAzzFWejVEMUpDBFzB4YV3ObgCJUY1TpDK0ZGa",
                     "save_Ova689zHHpAVwvHthafS1NOatGFYsBGtyKxFt7Ujg7t"
                   ]
                 },
