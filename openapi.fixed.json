@@ -26589,8 +26589,7 @@
               },
               "example": {
                 "country": "US",
-                "prefix": "650",
-                "sharing": "personal"
+                "prefix": "650"
               }
             }
           },
@@ -45154,12 +45153,6 @@
             "description": "A string with the phone number prefix or area code, not including the country code.",
             "default": ""
           },
-          "sharing": {
-            "description": "Deprecated. \u0060personal\u0060 for a number that belongs to an individual user, or \u0060group\u0060 for a group number. The distinction between personal and group numbers is being removed, and this field will be removed in a future update. When omitted, defaults to \u0060personal\u0060.",
-            "default": "personal",
-            "deprecated": true,
-            "$ref": "#/components/schemas/PhoneNumberSharing"
-          },
           "with_mms": {
             "title": "With MMS",
             "type": [
@@ -55883,28 +55876,6 @@
             "title": "Was Ported",
             "type": "boolean"
           }
-        }
-      },
-      "PhoneNumberSharing": {
-        "title": "PhoneNumberSharing",
-        "enum": [
-          "personal",
-          "group"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PhoneNumberSharing",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "personal",
-              "name": "Personal"
-            },
-            {
-              "value": "group",
-              "name": "Group"
-            }
-          ]
         }
       },
       "PhoneNumberType": {

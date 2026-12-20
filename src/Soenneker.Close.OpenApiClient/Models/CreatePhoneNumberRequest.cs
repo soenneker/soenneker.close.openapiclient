@@ -27,8 +27,6 @@ namespace Soenneker.Close.OpenApiClient.Models
             else if (parseNode.GetChildNode("country") is { } nullNodeCountry && nullNodeCountry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Country = null;
             if (parseNode.GetChildNode("prefix") is null) { _explicitNullValuePrefix = default!; _explicitNullProperties?.Remove("prefix"); }
             else if (parseNode.GetChildNode("prefix") is { } nullNodePrefix && nullNodePrefix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prefix = null;
-            if (parseNode.GetChildNode("sharing") is null) { _explicitNullValueSharing = default!; _explicitNullProperties?.Remove("sharing"); }
-            else if (parseNode.GetChildNode("sharing") is { } nullNodeSharing && nullNodeSharing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sharing = null;
             if (parseNode.GetChildNode("with_mms") is null) { _explicitNullValueWithMms = default!; _explicitNullProperties?.Remove("with_mms"); }
             else if (parseNode.GetChildNode("with_mms") is { } nullNodeWithMms && nullNodeWithMms.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WithMms = null;
             if (parseNode.GetChildNode("with_sms") is null) { _explicitNullValueWithSms = default!; _explicitNullProperties?.Remove("with_sms"); }
@@ -87,10 +85,6 @@ namespace Soenneker.Close.OpenApiClient.Models
         public string Prefix { get => _explicitNullValuePrefix; set { _explicitNullValuePrefix = value; AdditionalData?.Remove("prefix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prefix"); else _explicitNullProperties?.Remove("prefix"); } }
         private string _explicitNullValuePrefix = default!;
 #endif
-        /// <summary>Deprecated. `personal` for a number that belongs to an individual user, or `group` for a group number. The distinction between personal and group numbers is being removed, and this field will be removed in a future update. When omitted, defaults to `personal`.</summary>
-        [Obsolete("")]
-        public global::Soenneker.Close.OpenApiClient.Models.PhoneNumberSharing? Sharing { get => _explicitNullValueSharing; set { _explicitNullValueSharing = value; AdditionalData?.Remove("sharing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sharing"); else _explicitNullProperties?.Remove("sharing"); } }
-        private global::Soenneker.Close.OpenApiClient.Models.PhoneNumberSharing? _explicitNullValueSharing = default!;
         /// <summary>By default, MMS-capable numbers are rented if Close supports MMS for the given country. Renting an MMS-capable number can be forced by setting this flag to `true`. If set to `false`, certain prefixes that don&apos;t support MMS can be rented in countries where Close supports MMS. In most scenarios, this flag should not be passed. When you request an MMS number, you must set `with_sms` to `true` as well.</summary>
         public bool? WithMms { get => _explicitNullValueWithMms; set { _explicitNullValueWithMms = value; AdditionalData?.Remove("with_mms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("with_mms"); else _explicitNullProperties?.Remove("with_mms"); } }
         private bool? _explicitNullValueWithMms = default!;
@@ -103,7 +97,6 @@ namespace Soenneker.Close.OpenApiClient.Models
         public CreatePhoneNumberRequest()
         {
             AdditionalData = new Dictionary<string, object>();
-            Sharing = global::Soenneker.Close.OpenApiClient.Models.PhoneNumberSharing.Personal;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -121,14 +114,13 @@ namespace Soenneker.Close.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "assign_to", n => { AssignTo = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "bundle_id", n => { BundleId = n.GetStringValue(); } },
                 { "carrier_type", n => { CarrierType = n.GetObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreatePhoneNumberRequestCarrierType>(global::Soenneker.Close.OpenApiClient.Models.CreatePhoneNumberRequestCarrierType.CreateFromDiscriminatorValue); } },
                 { "country", n => { Country = n.GetStringValue(); } },
                 { "prefix", n => { Prefix = n.GetStringValue(); } },
-                { "sharing", n => { var parsed = n.GetEnumValue<global::Soenneker.Close.OpenApiClient.Models.PhoneNumberSharing>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSharing = default; _explicitNullProperties?.Remove("sharing"); AdditionalData["sharing"] = unknown; } else { Sharing = parsed; AdditionalData.Remove("sharing"); } } },
                 { "with_mms", n => { WithMms = n.GetBoolValue(); } },
                 { "with_sms", n => { WithSms = n.GetBoolValue(); } },
             };
@@ -145,7 +137,6 @@ namespace Soenneker.Close.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Close.OpenApiClient.Models.CreatePhoneNumberRequestCarrierType>("carrier_type", CarrierType);
             writer.WriteStringValue("country", Country);
             writer.WriteStringValue("prefix", Prefix);
-            writer.WriteEnumValue<global::Soenneker.Close.OpenApiClient.Models.PhoneNumberSharing>("sharing", Sharing);
             writer.WriteBoolValue("with_mms", WithMms);
             writer.WriteBoolValue("with_sms", WithSms);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
