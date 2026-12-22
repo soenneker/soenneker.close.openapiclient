@@ -79816,6 +79816,7 @@
               },
               "contact_id": {
                 "title": "Contact ID",
+                "minLength": 1,
                 "type": "string",
                 "description": "ID of the contact to call. Must be on the lead."
               },
@@ -93065,6 +93066,7 @@
         },
         "contact_id": {
           "title": "Contact ID",
+          "minLength": 1,
           "type": "string",
           "description": "ID of the contact to call. Must be on the lead."
         },
@@ -103463,6 +103465,7 @@
         },
         "contact_id": {
           "title": "Contact ID",
+          "minLength": 1,
           "type": "string",
           "description": "ID of the contact to call. Must be on the lead."
         },
